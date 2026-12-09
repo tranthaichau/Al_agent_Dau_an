@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:search" content="Phòng ban 3D mô phỏng năm phòng ban agent chạy song song cùng phòng Giám đốc Trần Thái Châu và Phó Giám đốc Đoàn Thị Bảo Ngọc; bấm vào nhân vật để phóng to xem, mỗi phòng xử lý một file: nhân vật, sự kiện, con đường, trận chiến, địa danh; mỗi phòng có tên, bàn làm việc, tủ file và tự họp mỗi 100 dòng: tòa nhà có phòng, cửa, cây xanh; nhân vật làm việc tại bàn, họp bàn tròn, bàn giao tài liệu giữa các phòng.">
+<meta name="claude:search" content="Có chế độ dữ liệu thật khi mở từ localhost: nhận sự kiện từ máy chủ và tải xlsx. Công ty Trách nhiệm hữu hạn Dấu ấn Việt Nam; biển tên trước mỗi phòng. Phòng ban 3D mô phỏng năm phòng ban agent chạy song song cùng phòng Giám đốc Trần Thái Châu và Phó Giám đốc Đoàn Thị Bảo Ngọc; bấm vào nhân vật để xem góc nhìn của họ, mỗi phòng xử lý một file: nhân vật, sự kiện, con đường, trận chiến, địa danh; mỗi phòng có tên, bàn làm việc, tủ file và tự họp mỗi 100 dòng: tòa nhà có phòng, cửa, cây xanh; nhân vật làm việc tại bàn, họp bàn tròn, bàn giao tài liệu giữa các phòng.">
 <title>Phòng ban Agent 3D</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
@@ -18,11 +18,12 @@ button.alt{background:#4b5563}
 #title{position:fixed;top:12px;right:14px;font-weight:700;font-size:15px;z-index:2;background:var(--panel);padding:8px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #log{position:fixed;left:12px;bottom:12px;width:min(390px,92vw);max-height:34vh;overflow:auto;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:13px;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 #log div{padding:4px 0;border-bottom:1px solid rgba(128,128,128,.2)}
-#stats{position:fixed;top:56px;right:14px;width:min(230px,44vw);max-height:50vh;overflow:auto;z-index:2;background:var(--panel);padding:8px 12px;border-radius:10px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#stats{position:fixed;top:104px;right:14px;width:min(230px,44vw);max-height:50vh;overflow:auto;z-index:2;background:var(--panel);padding:8px 12px;border-radius:10px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #stats .hd{font-weight:700;font-size:13px}
 #stats .bar{height:7px;border-radius:4px;background:rgba(128,128,128,.25);margin:6px 0 4px;overflow:hidden}
 #stats .bar i{display:block;height:100%;background:var(--btn);transition:width .4s}
 #stats .sub{opacity:.75;margin-bottom:4px}
+#stats a{color:inherit;text-decoration:none;margin-left:4px}
 #stats .row{display:flex;justify-content:space-between;padding:2px 4px;border-radius:6px}
 #stats .bar.sm{height:4px;margin:0 0 5px}
 #stats .row.on{background:rgba(91,75,213,.18);font-weight:700}
@@ -34,13 +35,38 @@ button.alt{background:#4b5563}
 @media (max-width:760px){#chart{right:auto;left:12px;bottom:auto;top:56px;width:46vw}}
 #pick{padding:9px 10px;border:0;border-radius:10px;background:var(--panel);color:var(--ink);font-size:14px;max-width:210px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 #card{display:none;position:fixed;left:12px;top:56px;width:min(260px,70vw);z-index:3;background:var(--panel);padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-body.sel #card{display:block}
+body.sel #card.open{display:block}
 #card .x{position:absolute;top:6px;right:6px;padding:2px 8px;font-size:12px;background:#4b5563;box-shadow:none}
 #card .nm{font-weight:700;font-size:15px;padding-right:28px}
 #card .rl{opacity:.75;margin-bottom:4px}
 #card .st{background:rgba(91,75,213,.18);padding:4px 8px;border-radius:8px;margin:4px 0 6px}
 canvas{touch-action:none}
-@media (max-width:760px){body.sel #chart{display:none}}
+#stats,#chart,#log{display:none}
+#stats.open,#chart.open,#log.open{display:block}
+#dock{position:fixed;top:56px;right:14px;display:flex;gap:8px;z-index:3}
+#dock button{width:40px;height:40px;padding:0;border-radius:50%;font-size:19px;line-height:1;background:var(--panel);color:var(--ink)}
+#dock button.on{background:var(--btn);color:#fff}
+#dock [data-p=card]{display:none}
+body.sel #dock [data-p=card]{display:inline-block}
+#datap{display:none;position:fixed;left:12px;right:12px;top:104px;bottom:12px;max-width:1000px;margin:0 auto;z-index:4;background:var(--panel);border-radius:12px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.3);flex-direction:column;gap:8px;font-size:13px}
+#datap.open{display:flex}
+#datap .dph,#datap .dpb,#datap .dpp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#datap .sp{flex:1}
+#datap a.btn{padding:9px 14px;border-radius:10px;background:var(--btn);color:#fff;text-decoration:none;font-size:14px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#dpMsg{opacity:.75}
+#dpTabs{display:flex;gap:6px;flex-wrap:wrap}
+#dpTabs button{background:rgba(128,128,128,.25);color:var(--ink);box-shadow:none;padding:6px 10px;font-size:13px}
+#dpTabs button.on{background:var(--btn);color:#fff}
+#dpQ,#dpSheet{padding:8px 10px;border:1px solid rgba(128,128,128,.4);border-radius:8px;background:transparent;color:var(--ink);font-size:14px}
+#dpSheet option{background:var(--bg);color:var(--ink)}
+#dpQ{flex:1;min-width:120px;max-width:320px}
+#dpGrid{flex:1;overflow:auto;border:1px solid rgba(128,128,128,.3);border-radius:8px}
+#dpGrid table{border-collapse:collapse;width:max-content;min-width:100%}
+#dpGrid th{position:sticky;top:0;background:var(--panel);text-align:left;padding:6px 8px;border-bottom:2px solid rgba(128,128,128,.4);white-space:nowrap}
+#dpGrid td{padding:5px 8px;border-bottom:1px solid rgba(128,128,128,.2);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dpGrid td.n{opacity:.55}
+#dpGrid .empty{padding:18px;opacity:.7}
+#datap button:disabled{opacity:.4;cursor:default}
 #hint{position:fixed;right:12px;bottom:12px;font-size:12px;opacity:.75;z-index:2;background:var(--panel);padding:6px 10px;border-radius:8px}
 </style>
 </head>
@@ -52,16 +78,32 @@ canvas{touch-action:none}
   <button id="zin" class="alt" title="Phóng to">＋</button><button id="zout" class="alt" title="Thu nhỏ">－</button>
   <select id="pick"><option value="">Chọn nhân vật…</option></select>
 </div>
+<div id="dock">
+  <button data-p="datap" title="Xem & xuất dữ liệu Excel">🗂️</button>
+  <button data-p="card" title="Thông tin nhân vật">👤</button>
+  <button data-p="stats" title="Tiến độ các phòng">📊</button>
+  <button data-p="chart" title="Biểu đồ theo thời gian">📈</button>
+  <button data-p="log" title="Nhật ký hoạt động">📜</button>
+</div>
 <div id="title">Trung tâm Dữ liệu Lịch sử · Agent</div>
 <div id="stats"></div>
 <div id="chart"><div class="hd">Số lượng theo thời gian</div><canvas></canvas><div class="legend"></div></div>
 <div id="card"></div>
+<div id="datap">
+  <div class="dph"><b>Dữ liệu Excel theo từng file</b><span id="dpMsg"></span><span class="sp"></span><a id="dpAll" class="btn" href="/download-all" download>⬇ Tải tất cả (.zip)</a><button id="dpX" class="alt" title="Đóng (Esc)">✕</button></div>
+  <div id="dpTabs"></div>
+  <div class="dpb"><select id="dpSheet"></select><input id="dpQ" type="search" placeholder="Tìm trong bảng…"><span class="sp"></span><a id="dpDl" class="btn" download>⬇ Tải file này</a></div>
+  <div id="dpGrid"></div>
+  <div class="dpp"><button id="dpPrev" class="alt">‹ Trước</button><span id="dpInfo"></span><button id="dpNext" class="alt">Sau ›</button></div>
+</div>
 <div id="log"></div>
-<div id="hint">Kéo để xoay · Cuộn/chụm để phóng to · Bấm vào nhân vật để xem gần</div>
+<div id="hint">Kéo để xoay · Cuộn/chụm để phóng to · Bấm vào nhân vật để xem qua mắt họ · Esc để thoát</div>
 
 <script>
 // ================= Nền, ánh sáng, bóng đổ =================
 const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+// Chế độ dữ liệu thật: khi mở trang từ máy chủ trên máy bạn (localhost). Thêm ?sim=1 để chạy giả lập.
+const LIVE = !/[?&]sim=1/.test(location.search) && /^https?:$/.test(location.protocol) && ['localhost', '127.0.0.1'].includes(location.hostname);
 const SKY = dark ? 0x0f1217 : 0xbfe3f5;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
@@ -188,7 +230,7 @@ wall(-6, -22, 6, -22);
 wall(-6, -22, -6, -13);
 wall(6, -22, 6, -13, [[-19.5, -16.5]]);
 wall(6, -22, 18, -22);
-wall(18, -22, 18, -13);
+wall(18, -22, 18, -13, [[-19.5, -16.5]]);   // cửa Phòng Phó Giám đốc thông ra ngoài
 wall(-21, 13, 21, 13, [[-3, 3]]);
 wall(-21, -13, -21, 13);
 wall(21, -13, 21, 13);
@@ -249,10 +291,24 @@ function makeDesk(x, z) {
   box(0.5, 0.06, 0.3, 0x2d3436, 0, 0.86, -0.25, g);
   box(1.2, 0.75, 0.05, 0x1f272b, 0, 1.35, -0.25, g);
   const screen = box(1.1, 0.65, 0.02, 0x74b9ff, 0, 1.35, -0.22, g, { emissive: 0x0d2a44, emissiveIntensity: 0.6 });
+  screen.castShadow = false;
+  const dcv = document.createElement('canvas'); dcv.width = 768; dcv.height = 450;
+  const dctx = dcv.getContext('2d'); dctx.fillStyle = '#0b1220'; dctx.fillRect(0, 0, 768, 450);
+  const dtex = new THREE.CanvasTexture(dcv); dtex.anisotropy = 4;
+  const disp = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.6), new THREE.MeshBasicMaterial({ map: dtex }));
+  disp.position.set(0, 1.35, -0.208); g.add(disp);
+  screen.userData.disp = { ctx: dctx, tex: dtex };
   box(0.7, 0.02, 0.22, 0x3d4650, 0, 0.82, 0.1, g);
   cyl(0.06, 0.06, 0.12, 0xffffff, 0.9, 0.86, -0.2, g);
   cyl(0.1, 0.08, 0.12, 0xa0522d, -0.85, 0.84, -0.25, g);
   sph(0.12, 0x3fa34d, -0.85, 0.98, -0.25, g);
+  box(0.14, 0.03, 0.09, 0x2d3436, 0.55, 0.84, 0.12, g);                                   // chuột
+  box(0.34, 0.03, 0.42, 0xffffff, -0.6, 0.84, 0.12, g); box(0.32, 0.03, 0.4, 0xf1f3f5, -0.57, 0.87, 0.1, g).rotation.y = 0.15;   // tập giấy
+  box(0.22, 0.06, 0.16, 0x2d3436, 0.9, 0.85, 0.28, g); box(0.24, 0.04, 0.05, 0x2d3436, 0.9, 0.9, 0.28, g);   // điện thoại bàn
+  cyl(0.07, 0.06, 0.14, 0x1f77b4, -0.62, 0.9, -0.4, g, 12);                                // ống bút
+  [[0xd63031, -0.03], [0x0984e3, 0.02], [0x2d3436, 0.05]].forEach(([c, o], k) => { const pen = cyl(0.008, 0.008, 0.16, c, -0.62 + o, 1.0, -0.4, g, 6); pen.rotation.z = (k - 1) * 0.15; });
+  box(0.12, 0.12, 0.01, 0xfff176, 0.44, 1.58, -0.2, g); box(0.12, 0.12, 0.01, 0xff8a80, 0.3, 1.62, -0.2, g);   // giấy ghi chú
+  box(0.4, 0.07, 0.04, 0xd4af37, 0.35, 0.86, 0.42, g, { metalness: 0.6, roughness: 0.3 });  // bảng tên
   return { screen };
 }
 
@@ -366,10 +422,10 @@ function makeAgent(cfg) {
   box(0.72, 0.9, 0.46, cfg.color, 0, 1.0, 0, g);                 // áo
   box(0.22, 0.08, 0.05, 0xffffff, 0, 1.45, 0.24, g);              // cổ áo
   box(0.74, 0.1, 0.48, 0x2d3436, 0, 0.56, 0, g);                  // thắt lưng
-  sph(0.27, skin, 0, 1.78, 0, g);                                 // đầu
-  box(0.58, 0.16, 0.52, cfg.hair, 0, 1.98, -0.02, g);             // tóc
-  box(0.07, 0.07, 0.04, 0x222222, -0.09, 1.8, 0.26, g);           // mắt
-  box(0.07, 0.07, 0.04, 0x222222, 0.09, 1.8, 0.26, g);
+  const headParts = []; headParts.push(sph(0.27, skin, 0, 1.78, 0, g));                                 // đầu
+  headParts.push(box(0.58, 0.16, 0.52, cfg.hair, 0, 1.98, -0.02, g));             // tóc
+  headParts.push(box(0.07, 0.07, 0.04, 0x222222, -0.09, 1.8, 0.26, g));           // mắt
+  headParts.push(box(0.07, 0.07, 0.04, 0x222222, 0.09, 1.8, 0.26, g));
   const hipL = new THREE.Group(); hipL.position.set(-0.18, 0.8, 0); g.add(hipL);
   box(0.22, 0.8, 0.25, 0x2d3436, 0, -0.4, 0, hipL);
   box(0.24, 0.12, 0.32, 0x1e1e1e, 0, -0.84, 0.04, hipL);          // giày
@@ -384,11 +440,11 @@ function makeAgent(cfg) {
   sph(0.1, skin, 0, -0.75, 0, shR);
   const name = label(cfg.name, { size: 40, h: 0.85 });
   name.position.set(0, 2.5, 0);
-  g.add(name);
+  g.add(name); headParts.push(name);
   g.position.set(cfg.home[0], 0, cfg.home[1]);
   g.rotation.y = Math.PI;
   return {
-    ...cfg, group: g, hipL, hipR, shL, shR, bubble: null,
+    ...cfg, group: g, headParts, hipL, hipR, shL, shR, bubble: null,
     phase: 0, walking: false, seated: false, working: false, screen: null,
     speed: 3, home: { x: cfg.home[0], z: cfg.home[1] }
   };
@@ -407,7 +463,7 @@ const HAIRS = [0x2d1b10, 0x1f1f1f, 0x5a3825];
 DEPTS.forEach((d, di) => {
   const s = d.cx < 0 ? -1 : 1;
   const pool = Math.round(d.pool * (0.85 + Math.random() * 0.3));
-  Object.assign(d, { s, pool, max: pool, total: 0, mile: 0, scans: 0, dups: 0, state: 'work', parked: false, ag: [], tx: d.cx, tz: d.cz + 2.2, fx: d.cx - s * 5.8, fz: d.cz + 3 });
+  Object.assign(d, { s, pool: LIVE ? 1 : pool, max: LIVE ? 1 : pool, key: d.file.replace('.xlsx', ''), q: [], items: [], total: 0, mile: 0, scans: 0, dups: 0, state: LIVE ? 'idle' : 'work', parked: false, ag: [], tx: d.cx, tz: d.cz + 2.2, fx: d.cx - s * 5.8, fz: d.cz + 3 });
   zone(...d.rect, ZC[di], `Phòng ${d.name}`);
   ROLES.forEach((role, i) => {
     const hx = d.cx - s * 4.5 + i * s * 4.5, hz = d.cz - 1.0;   // trưởng phòng ngồi gần cửa
@@ -453,12 +509,305 @@ plant(17, -14.5, 1); plant(7, -21, 1);
 box(2.2, 0.55, 0.9, 0x6d597a, 15.4, 0.55, -15.6); box(2.2, 0.6, 0.2, 0x6d597a, 15.4, 1.0, -16.1);   // sofa
 box(2.4, 1.2, 0.06, 0x8d6e63, 12, 2.2, -21.8); box(2.2, 1.0, 0.05, 0xd7c4e6, 12, 2.2, -21.76);        // tranh
 
+// ================= Biển tên phòng (trước cửa mỗi phòng) và biển công ty =================
+function plaque(text, x, y, z, ry, w = 2.6) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
+  const h = 0.56;
+  box(w + 0.1, h + 0.1, 0.06, 0xd4af37, 0, 0, 0, g, { metalness: 0.5, roughness: 0.4 });
+  const tex = canvasTex(512, Math.round(512 * h / w), (c, cw, ch) => {
+    c.fillStyle = '#1f3a5f'; c.fillRect(0, 0, cw, ch);
+    c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    let fs = ch * 0.56; c.font = `700 ${fs}px system-ui, sans-serif`;
+    while (c.measureText(text).width > cw - 30 && fs > 10) { fs -= 2; c.font = `700 ${fs}px system-ui, sans-serif`; }
+    c.fillText(text, cw / 2, ch / 2 + 2);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+  m.position.z = 0.035; g.add(m);
+}
+DEPTS.forEach(d => {
+  const left = d.cx < 0;
+  plaque(`Phòng ${d.name}`, left ? -5.82 : 5.82, 2.8, d.cz, left ? Math.PI / 2 : -Math.PI / 2, 2.6);
+});
+plaque('Phòng Giám đốc', 4.2, 2.8, -12.82, 0, 1.9);
+plaque('Phòng Phó Giám đốc', 18.18, 2.8, -18, Math.PI / 2, 2.6);
+// Lối ra riêng của Phòng Phó Giám đốc: thảm chùi chân và bậc thềm
+box(1.4, 0.06, 2.4, 0x6d597a, 18.9, 0.33, -18);
+box(1.6, 0.14, 2.8, dark ? 0x555a64 : 0xcfc7b2, 19.0, 0.07, -18);
+
+// Biển tên công ty ngoài cổng chính
+(function companySign() {
+  const W = 12.4, H = 1.7, y = 4.1, z = 14.0;
+  [-6.3, 6.3].forEach(x => cyl(0.1, 0.12, y + H / 2, 0x37474f, x, (y + H / 2) / 2, z));
+  box(W + 0.3, H + 0.3, 0.2, 0x1b2a41, 0, y, z);
+  const tex = canvasTex(1860, 255, (c, cw, ch) => {
+    c.fillStyle = '#12233d'; c.fillRect(0, 0, cw, ch);
+    c.strokeStyle = '#d4af37'; c.lineWidth = 6; c.strokeRect(10, 10, cw - 20, ch - 20);
+    c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '700 54px system-ui, sans-serif';
+    c.fillText('CÔNG TY TRÁCH NHIỆM HỮU HẠN', cw / 2, ch * 0.31);
+    c.fillStyle = '#ffd54f'; c.font = '800 96px system-ui, sans-serif';
+    c.fillText('DẤU ẤN VIỆT NAM', cw / 2, ch * 0.7);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex }));
+  m.position.set(0, y, z + 0.11); scene.add(m);
+})();
+
+// ================= Trang trí & đồ dùng văn phòng =================
+function canvasTex(w, h, draw) {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  draw(cv.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(cv); t.anisotropy = 4; return t;
+}
+// Tranh / bảng treo tường: mặt hướng theo +z cục bộ, ry xoay vào phía trong phòng
+function wallArt(w, h, tex, x, y, z, ry, frame = 0x5d4037) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
+  box(w + 0.12, h + 0.12, 0.05, frame, 0, 0, 0, g);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
+  m.position.z = 0.03; m.receiveShadow = true; g.add(m);
+  return g;
+}
+const clocks = [], spinners = [];
+function wallClock(x, y, z, ry, r = 0.3) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
+  const body = cyl(r + 0.04, r + 0.04, 0.05, 0x263238, 0, 0, 0.025, g, 28); body.rotation.x = Math.PI / 2;
+  const tex = canvasTex(256, 256, c => {
+    c.fillStyle = '#fafafa'; c.beginPath(); c.arc(128, 128, 126, 0, 7); c.fill();
+    c.fillStyle = '#263238'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'bold 30px system-ui, sans-serif';
+    for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; c.fillText(String(i), 128 + Math.sin(a) * 98, 128 - Math.cos(a) * 98); }
+  });
+  const face = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({ map: tex }));
+  face.position.z = 0.055; g.add(face);
+  const hand = (len, wd, c, z) => { const p = new THREE.Group(); p.position.z = z; g.add(p); box(wd, len, 0.012, c, 0, len / 2 - 0.02, 0, p); return p; };
+  clocks.push({ h: hand(r * 0.5, 0.03, 0x263238, 0.065), m: hand(r * 0.75, 0.02, 0x263238, 0.07), s: hand(r * 0.8, 0.01, 0xd32f2f, 0.075) });
+}
+function updateClocks() {
+  const t = new Date(), s = t.getSeconds() + t.getMilliseconds() / 1000, m = t.getMinutes() + s / 60, h = (t.getHours() % 12) + m / 60;
+  for (const c of clocks) { c.s.rotation.z = -s / 60 * 6.2832; c.m.rotation.z = -m / 60 * 6.2832; c.h.rotation.z = -h / 12 * 6.2832; }
+  for (const m2 of spinners) m2.rotation.y += 0.004;
+}
+function aircon(x, y, z, ry) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
+  box(1.3, 0.38, 0.3, 0xf5f5f5, 0, 0, 0.15, g);
+  box(1.1, 0.03, 0.02, 0x90a4ae, 0, -0.1, 0.31, g);
+  box(0.06, 0.03, 0.02, 0x2ecc71, 0.5, 0.06, 0.31, g, { emissive: 0x2ecc71, emissiveIntensity: 0.8 });
+}
+function printer(x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+  box(1.0, 0.75, 0.6, 0xeceff1, 0, 0.375, 0, g);
+  box(0.7, 0.3, 0.5, 0xcfd8dc, 0, 0.9, 0, g);
+  box(0.64, 0.04, 0.42, 0x90a4ae, 0, 1.07, 0, g);
+  box(0.45, 0.02, 0.2, 0xffffff, 0, 0.97, 0.3, g);
+  sph(0.025, 0x2ecc71, 0.25, 1.0, 0.26, g, { emissive: 0x2ecc71, emissiveIntensity: 0.9 });
+}
+function bin(x, z) {
+  cyl(0.2, 0.16, 0.4, 0x455a64, x, 0.5, z, scene, 14);
+  sph(0.07, 0xffffff, x + 0.05, 0.72, z, scene); sph(0.06, 0xfafafa, x - 0.06, 0.7, z + 0.05, scene);
+}
+function carpet(w, d, color, x, z, border) {
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M(border)); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.335, z); p.receiveShadow = true; scene.add(p);
+  const q = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.4, d - 0.4), M(color)); q.rotation.x = -Math.PI / 2; q.position.set(x, 0.34, z); q.receiveShadow = true; scene.add(q);
+}
+function coffeeTable(x, z) {
+  box(1.3, 0.05, 0.6, 0x8d6e63, x, 0.55, z);
+  [[-0.55, -0.22], [0.55, -0.22], [-0.55, 0.22], [0.55, 0.22]].forEach(([a, b]) => box(0.06, 0.5, 0.06, 0x4e342e, x + a, 0.27, z + b));
+  box(0.32, 0.04, 0.24, 0xc0392b, x - 0.3, 0.6, z); box(0.3, 0.04, 0.22, 0x2980b9, x - 0.3, 0.64, z + 0.01);
+  cyl(0.06, 0.05, 0.1, 0xffffff, x + 0.35, 0.63, z + 0.05, scene, 12);
+}
+const GOLD = { metalness: 0.6, roughness: 0.3 };
+function trophy(x, y, z) {
+  box(0.28, 0.05, 0.28, 0x5d4037, x, y + 0.025, z);
+  cyl(0.03, 0.03, 0.16, 0xd4af37, x, y + 0.13, z, scene, 10, GOLD);
+  cyl(0.12, 0.05, 0.14, 0xd4af37, x, y + 0.28, z, scene, 14, GOLD);
+  sph(0.04, 0xd4af37, x - 0.13, y + 0.28, z, scene, GOLD); sph(0.04, 0xd4af37, x + 0.13, y + 0.28, z, scene, GOLD);
+}
+function globe(x, z) {
+  cyl(0.18, 0.2, 0.05, 0x37474f, x, 0.33, z, scene, 16); cyl(0.03, 0.03, 0.7, 0x37474f, x, 0.65, z, scene, 8);
+  const tex = canvasTex(256, 128, (c, W, H) => {
+    c.fillStyle = '#2f80c9'; c.fillRect(0, 0, W, H); c.fillStyle = '#5cb85c';
+    for (let i = 0; i < 16; i++) { c.beginPath(); c.ellipse((i * 97) % W, 20 + (i * 53) % 90, 14 + (i % 4) * 7, 8 + (i % 3) * 6, i, 0, 7); c.fill(); }
+  });
+  const grp = new THREE.Group(); grp.position.set(x, 1.25, z); grp.rotation.z = 0.4; scene.add(grp);
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.35, 24, 16), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 }));
+  sp.castShadow = true; grp.add(sp); spinners.push(sp);
+  const ringM = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.015, 8, 36), M(0xd4af37, GOLD)); ringM.rotation.x = Math.PI / 2 + 0.2; grp.add(ringM);
+}
+const flagTex = canvasTex(256, 170, (c, W, H) => {
+  c.fillStyle = '#da251d'; c.fillRect(0, 0, W, H); c.fillStyle = '#ffeb00'; c.beginPath();
+  const cx = W / 2, cy = H / 2, R = 52, r = R * 0.382;
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; c.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); }
+  c.closePath(); c.fill();
+});
+function flagPole(x, z, h, baseY, cw = 1.0) {
+  cyl(0.25, 0.28, 0.06, 0x37474f, x, baseY + 0.03, z, scene, 16);
+  cyl(0.035, 0.035, h, 0xb0bec5, x, baseY + h / 2, z, scene, 8, { metalness: 0.5 });
+  sph(0.07, 0xd4af37, x, baseY + h + 0.04, z, scene, GOLD);
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(cw, cw * 0.66), new THREE.MeshStandardMaterial({ map: flagTex, side: THREE.DoubleSide, roughness: 0.9 }));
+  f.position.set(x + cw / 2 + 0.04, baseY + h - cw * 0.33 - 0.05, z); f.castShadow = true; scene.add(f);
+}
+function floorLamp(x, z) {
+  cyl(0.22, 0.25, 0.05, 0x37474f, x, 0.33, z, scene, 16); cyl(0.025, 0.025, 1.7, 0x37474f, x, 1.2, z, scene, 8);
+  cyl(0.18, 0.3, 0.38, 0xfff3c4, x, 2.1, z, scene, 18, { emissive: 0xffe9a8, emissiveIntensity: 0.55 });
+}
+function coatRack(x, z) {
+  cyl(0.25, 0.28, 0.05, 0x5d4037, x, 0.33, z, scene, 14); cyl(0.03, 0.03, 1.8, 0x5d4037, x, 1.2, z, scene, 8);
+  box(0.5, 0.04, 0.04, 0x5d4037, x, 2.1, z); box(0.04, 0.04, 0.5, 0x5d4037, x, 2.1, z);
+  box(0.38, 0.8, 0.1, 0x37474f, x + 0.2, 1.65, z + 0.02); box(0.34, 0.6, 0.1, 0xb0452a, x - 0.2, 1.75, z - 0.02);
+}
+function umbrellaStand(x, z) {
+  cyl(0.18, 0.16, 0.5, 0x607d8b, x, 0.55, z, scene, 14);
+  [[0x1565c0, 0.15], [0xc62828, -0.12]].forEach(([c, tilt]) => { const u = cyl(0.02, 0.02, 0.9, c, x + tilt * 0.6, 1.0, z, scene, 6); u.rotation.z = tilt; });
+}
+function planter(x, z) {
+  box(2.0, 0.45, 0.7, 0x8d6e63, x, 0.225, z); box(1.8, 0.05, 0.5, 0x4e342e, x, 0.46, z);
+  [-0.6, 0, 0.6].forEach((o, i) => { sph(0.32, i === 1 ? 0x3fa34d : 0x2e8b57, x + o, 0.75, z); sph(0.08, [0xff6b81, 0xffd32a, 0xffffff][i], x + o + 0.15, 1.0, z + 0.12); sph(0.08, [0xffd32a, 0xff6b81, 0xffa502][i], x + o - 0.12, 1.02, z - 0.1); });
+}
+function bench(x, z, ry) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+  box(1.6, 0.08, 0.5, 0x8d6e63, 0, 0.5, 0, g); box(1.6, 0.5, 0.06, 0x8d6e63, 0, 0.85, -0.22, g);
+  [-0.7, 0.7].forEach(px => box(0.08, 0.5, 0.45, 0x37474f, px, 0.25, 0, g));
+}
+function car(x, z, color, ry) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+  box(4.2, 0.7, 1.8, color, 0, 0.7, 0, g); box(2.2, 0.55, 1.6, color, -0.1, 1.3, 0, g);
+  box(2.0, 0.38, 1.64, 0x9fd8f0, -0.1, 1.32, 0, g, { roughness: 0.15, metalness: 0.2 });
+  box(2.24, 0.05, 1.62, color, -0.1, 1.62, 0, g);
+  [[-1.3, -0.9], [1.3, -0.9], [-1.3, 0.9], [1.3, 0.9]].forEach(([a, b]) => { const w = cyl(0.36, 0.36, 0.25, 0x212121, a, 0.36, b, g, 16); w.rotation.x = Math.PI / 2; });
+  box(0.05, 0.18, 0.4, 0xfff3c4, 2.1, 0.8, -0.55, g, { emissive: 0xfff3c4, emissiveIntensity: 0.6 });
+  box(0.05, 0.18, 0.4, 0xfff3c4, 2.1, 0.8, 0.55, g, { emissive: 0xfff3c4, emissiveIntensity: 0.6 });
+  box(0.05, 0.16, 0.4, 0xd63031, -2.1, 0.8, -0.55, g); box(0.05, 0.16, 0.4, 0xd63031, -2.1, 0.8, 0.55, g);
+}
+
+// ---- Tranh chủ đề cho từng phòng ----
+const TITLES = ['NHÂN VẬT LỊCH SỬ', 'SỰ KIỆN', 'CON ĐƯỜNG', 'TRẬN CHIẾN', 'ĐỊA DANH'];
+const POSTERS = [
+  (c, W, H) => { c.fillStyle = '#efe0c2'; c.fillRect(0, 0, W, H);
+    [90, 256, 422].forEach(x => { c.fillStyle = '#5d4037'; c.fillRect(x - 62, 30, 124, 190); c.fillStyle = '#d7c3a0'; c.fillRect(x - 56, 36, 112, 178);
+      c.fillStyle = '#8d6e63'; c.beginPath(); c.arc(x, 100, 28, 0, 7); c.fill(); c.beginPath(); c.arc(x, 214, 56, Math.PI, 0); c.fill(); }); },
+  (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#d63031'; c.fillRect(0, 0, W, 64);
+    c.fillStyle = '#263238'; c.font = '600 22px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (let i = 0; i < 28; i++) { const x = 40 + (i % 7) * 72, y = 100 + Math.floor(i / 7) * 52;
+      if ([5, 13, 20].includes(i)) { c.fillStyle = '#d63031'; c.beginPath(); c.arc(x, y, 22, 0, 7); c.fill(); c.fillStyle = '#fff'; } else c.fillStyle = '#263238';
+      c.fillText(String(i + 1), x, y); } },
+  (c, W, H) => { c.fillStyle = '#cfe8d0'; c.fillRect(0, 0, W, H); c.fillStyle = '#9fd8f0'; c.fillRect(0, 150, 140, 60);
+    const pts = [[40, 270], [150, 190], [260, 240], [370, 120], [470, 170]];
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#8d6e63'; c.lineWidth = 18; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke();
+    c.strokeStyle = '#fff'; c.lineWidth = 3; c.setLineDash([14, 12]); c.stroke(); c.setLineDash([]);
+    pts.forEach(p => { c.fillStyle = '#d63031'; c.beginPath(); c.arc(p[0], p[1], 10, 0, 7); c.fill(); }); },
+  (c, W, H) => { c.fillStyle = '#f4d6d0'; c.fillRect(0, 0, W, H);
+    c.lineCap = 'round'; c.strokeStyle = '#607d8b'; c.lineWidth = 14; c.beginPath(); c.moveTo(150, 40); c.lineTo(360, 250); c.moveTo(360, 40); c.lineTo(150, 250); c.stroke();
+    c.strokeStyle = '#5d4037'; c.lineWidth = 12; c.beginPath(); c.moveTo(120, 215); c.lineTo(180, 275); c.moveTo(390, 215); c.lineTo(330, 275); c.stroke();
+    c.fillStyle = '#d63031'; c.fillRect(226, 70, 60, 40); c.fillStyle = '#5d4037'; c.fillRect(220, 70, 6, 140); },
+  (c, W, H) => { c.fillStyle = '#d6ecf7'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#7f8fa6'; c.beginPath(); c.moveTo(0, 250); c.lineTo(130, 90); c.lineTo(250, 250); c.fill();
+    c.fillStyle = '#95a5a6'; c.beginPath(); c.moveTo(170, 250); c.lineTo(330, 60); c.lineTo(512, 250); c.fill();
+    c.fillStyle = '#6ab04c'; c.fillRect(0, 250, W, 60);
+    c.fillStyle = '#e74c3c'; c.beginPath(); c.arc(400, 150, 24, Math.PI, 0); c.lineTo(400, 200); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(400, 150, 9, 0, 7); c.fill(); }
+];
+function posterTex(i) {
+  return canvasTex(512, 360, (c, W, H) => {
+    POSTERS[i](c, W, H);
+    c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(0, H - 56, W, 56);
+    c.fillStyle = '#fff'; c.font = 'bold 30px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(TITLES[i], W / 2, H - 28);
+  });
+}
+
+// ---- Các phòng ban ----
+DEPTS.forEach((d, i) => {
+  const s = d.s, wx = s * 20.8, ry = -s * Math.PI / 2;
+  wallArt(1.5, 1.05, posterTex(i), wx, 1.75, d.cz - 3, ry);
+  wallClock(wx, 2.85, d.cz - 3, ry);
+  aircon(s * 20.7, 3.0, d.cz + 1.5, ry);
+  printer(d.fx, d.fz - 1.7);
+  d.ag.forEach(a => bin(a.home.x - 1.4, a.home.z - 1.0));
+  const rc = new THREE.Mesh(new THREE.CircleGeometry(1.4, 30), M(new THREE.Color(d.color).lerp(new THREE.Color(0xffffff), dark ? 0.1 : 0.6)));
+  rc.rotation.x = -Math.PI / 2; rc.position.set(d.tx, 0.335, d.tz); rc.receiveShadow = true; scene.add(rc);
+  // ngăn kéo tủ file
+  [0.25, 0.6].forEach(y => box(0.3, 0.05, 0.03, 0x263238, d.fx, y, d.fz + 0.32));
+  // giấy trên bàn họp nhóm
+  box(0.3, 0.02, 0.22, 0xffffff, d.tx - 0.2, 0.85, d.tz + 0.1).rotation.y = 0.4;
+  cyl(0.05, 0.04, 0.08, 0xffffff, d.tx + 0.3, 0.89, d.tz - 0.1, scene, 10);
+});
+
+// ---- Phòng Điều phối & Họp ----
+SEATS.forEach(st => {
+  const a = Math.atan2(st.z, st.x);
+  box(0.36, 0.02, 0.26, 0xfffde7, Math.cos(a) * 1.55, 0.93, Math.sin(a) * 1.55).rotation.y = st.ang;
+  cyl(0.06, 0.05, 0.1, 0xffffff, Math.cos(a + 0.3) * 1.5, 0.96, Math.sin(a + 0.3) * 1.5, scene, 12);
+});
+cyl(0.28, 0.28, 0.05, 0x263238, 0, 0.94, 0, scene, 24, { metalness: 0.3 });
+cyl(0.2, 0.2, 0.01, 0x455a64, 0, 0.97, 0, scene, 24);
+cyl(0.1, 0.1, 0.28, 0xb3e5fc, 0.6, 1.05, 0.5, scene, 14, { transparent: true, opacity: 0.6 });
+cyl(0.2, 0.12, 0.08, 0xf5f5f5, -0.6, 0.95, -0.5, scene, 16);
+sph(0.07, 0xe67e22, -0.65, 1.02, -0.5); sph(0.07, 0xe74c3c, -0.55, 1.02, -0.45); sph(0.07, 0x7bc043, -0.58, 1.02, -0.56);
+// tranh, đồng hồ, bảng ghim, báo cháy
+wallArt(1.5, 1.0, posterTex(2), 5.8, 1.8, 2.8, -Math.PI / 2);
+wallClock(5.8, 2.6, -0.2, -Math.PI / 2, 0.35);
+wallArt(1.2, 0.8, canvasTex(256, 170, (c, W, H) => { c.fillStyle = '#87ceeb'; c.fillRect(0, 0, W, H); c.fillStyle = '#6ab04c'; c.fillRect(0, 110, W, 60); c.fillStyle = '#f9ca24'; c.beginPath(); c.arc(190, 50, 22, 0, 7); c.fill(); }), -5.8, 1.9, -4.3, Math.PI / 2);
+wallArt(1.2, 0.8, canvasTex(256, 170, (c, W, H) => { c.fillStyle = '#f5e6c8'; c.fillRect(0, 0, W, H); c.fillStyle = '#c0392b'; c.beginPath(); c.arc(128, 85, 42, 0, 7); c.fill(); c.fillStyle = '#f5e6c8'; c.beginPath(); c.arc(128, 85, 22, 0, 7); c.fill(); }), -5.8, 1.9, 3.5, Math.PI / 2);
+wallArt(1.5, 0.9, canvasTex(300, 180, (c, W, H) => { c.fillStyle = '#c8a46e'; c.fillRect(0, 0, W, H);
+  ['#fff176', '#ff8a80', '#80d8ff', '#b9f6ca', '#ffd180', '#ea80fc'].forEach((col, i) => { c.save(); c.translate(36 + (i % 3) * 92, 50 + Math.floor(i / 3) * 78); c.rotate((i - 2.5) * 0.04); c.fillStyle = col; c.fillRect(-30, -30, 60, 60); c.fillStyle = '#d32f2f'; c.beginPath(); c.arc(0, -24, 4, 0, 7); c.fill(); c.restore(); }); }), -3.6, 1.6, -12.82, 0, 0x8d6e63);
+wallClock(-3.6, 2.6, -12.82, 0, 0.32);
+// bình chữa cháy + biển
+cyl(0.11, 0.11, 0.5, 0xd32f2f, -5.65, 0.95, -6.5, scene, 12); cyl(0.04, 0.04, 0.12, 0x263238, -5.65, 1.26, -6.5, scene, 8); box(0.06, 0.06, 0.2, 0x263238, -5.56, 1.3, -6.5);
+box(0.03, 0.4, 0.4, 0xd32f2f, -5.8, 1.7, -6.5);
+// cửa chính: biển "LỐI RA", thảm chùi chân, giá treo áo, giá ô
+wallArt(1.0, 0.28, canvasTex(256, 70, (c, W, H) => { c.fillStyle = '#1b9e4b'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = 'bold 40px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('LỐI RA', W / 2, H / 2 + 2); }), 0, 2.8, 12.82, Math.PI, 0x263238);
+carpet(2.2, 1.0, 0x6d4c41, 0, 11.6, 0x3e2723);
+coatRack(-3.4, 11.8); umbrellaStand(3.4, 11.8);
+// thùng rác cạnh bình nước
+bin(-5.2, 5.2);
+
+// ---- Phòng Giám đốc & Phó Giám đốc ----
+carpet(4.4, 3.2, dark ? 0x5a3e2b : 0x9c6b4a, 0, -18.6, dark ? 0x3e2a1d : 0x6d4c41);
+carpet(4.4, 3.2, dark ? 0x4b3a63 : 0x8e6fb0, 12, -18.6, dark ? 0x35294a : 0x6c4f8c);
+flagPole(-5.35, -17.2, 2.7, 0.3, 0.95);
+flagPole(17.3, -20.6, 2.7, 0.3, 0.95);
+globe(-2.6, -20.6);
+trophy(4.5, 2.4, -21.4); trophy(-4.5, 2.4, -21.4); trophy(8.8, 2.4, -21.4); trophy(15.2, 2.4, -21.4);
+coffeeTable(-3.5, -14.3); coffeeTable(15.4, -14.3);
+floorLamp(5.3, -20.4); floorLamp(17.2, -17);
+wallClock(-5.8, 2.6, -17.5, Math.PI / 2, 0.3);
+wallClock(17.8, 2.6, -17.5, -Math.PI / 2, 0.3);
+wallArt(1.3, 0.9, posterTex(4), -5.8, 1.9, -19.6, Math.PI / 2);
+wallArt(1.3, 0.9, posterTex(0), 17.8, 1.9, -19.6, -Math.PI / 2);
+aircon(-5.7, 3.0, -15, Math.PI / 2); aircon(17.7, 3.0, -15, -Math.PI / 2);
+
+// ---- Ngoài trời: bảng hiệu, thảm, chậu hoa, ghế đá, xe, cột cờ ----
+wallArt(5.0, 0.68, canvasTex(1024, 140, (c, W, H) => { c.fillStyle = '#1f3a5f'; c.fillRect(0, 0, W, H); c.strokeStyle = '#d4af37'; c.lineWidth = 6; c.strokeRect(8, 8, W - 16, H - 16);
+  c.fillStyle = '#fff'; c.font = 'bold 64px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TRUNG TÂM DỮ LIỆU LỊCH SỬ', W / 2, H / 2 + 4); }), 0, 2.82, 13.2, 0, 0x263238);
+const mat = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.1), M(0x6d4c41)); mat.rotation.x = -Math.PI / 2; mat.position.set(0, 0.05, 14.2); mat.receiveShadow = true; scene.add(mat);
+[-9, 9, -15, 15].forEach(x => planter(x, 14.3));
+bench(-11, 17, Math.PI); bench(11, 17, Math.PI);
+car(-17, 18.5, 0x2f6fd6, 0); car(18, 18.5, 0xd63031, 0.1);
+flagPole(-8.5, 16.5, 6, 0.02, 1.5);
+cyl(0.22, 0.2, 0.7, 0x455a64, 7.5, 0.37, 15.8, scene, 12);
+
+
+function bubbleSprite(text) {
+  const size = 34, maxLen = 26, lines = []; let cur = '';
+  for (const w of text.split(' ')) {
+    if ((cur + ' ' + w).trim().length > maxLen && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
+  }
+  if (cur) lines.push(cur);
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), lh = size + 8;
+  const font = `700 ${size}px system-ui, sans-serif`;
+  ctx.font = font;
+  cv.width = Math.ceil(Math.max(...lines.map(l => ctx.measureText(l).width))) + 44;
+  cv.height = lines.length * lh + 22;
+  ctx.font = font; ctx.fillStyle = '#fff8e1'; roundRect(ctx, 0, 0, cv.width, cv.height, Math.min(30, cv.height / 2)); ctx.fill();
+  ctx.fillStyle = '#1d2330'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, 22, 11 + lh * i + lh / 2 + 1));
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false }));
+  const h = lines.length * 0.5 + 0.3;
+  sp.scale.set(h * cv.width / cv.height, h, 1); sp.userData.h = h;
+  return sp;
+}
 function setBubble(a, text) {
   a.sayText = text || '';
   if (a.bubble) { a.group.remove(a.bubble); a.bubble = null; }
   if (!text) return;
-  a.bubble = label(text, { bg: '#fff8e1', size: 34, h: 0.8 });
-  a.bubble.position.set(0, 3.1, 0);
+  a.bubble = bubbleSprite(text);
+  a.bubble.position.set(0, 2.95 + a.bubble.userData.h / 2, 0);
   a.group.add(a.bubble);
 }
 
@@ -478,15 +827,15 @@ const Wait = dur => { let t = 0; return { update(dt) { t += dt; return t >= dur;
 const Say = (a, text, dur) => {
   let t = 0;
   return {
-    start() { setBubble(a, text); },
+    start() { setBubble(a, text); logLine(`💬 ${a.pname || a.name}: ${text}`); },
     update(dt) { t += dt; if (t >= dur) { setBubble(a, ''); return true; } return false; }
   };
 };
-const Work = (a, dur) => {
+const Work = (a, dur, act) => {
   let t = 0;
   return {
-    start() { a.working = true; },
-    update(dt) { t += dt; if (t >= dur) { a.working = false; return true; } return false; }
+    start() { a.working = true; a.act = act || 'work'; a.actP = 0; },
+    update(dt) { t += dt; a.actP = Math.min(1, t / dur); if (t >= dur) { a.working = false; a.act = ''; a.actP = 0; return true; } return false; }
   };
 };
 const Move = (a, x, z) => ({
@@ -562,12 +911,12 @@ const Parallel = (...ts) => ({
 const BATCH = 100;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const sumTotal = () => DEPTS.reduce((s, d) => s + d.total, 0);
-const allDone = () => DEPTS.every(d => d.state === 'done');
+const allDone = () => LIVE ? (DEPTS.some(d => d.state === 'done') && DEPTS.every(d => d.state === 'done' || d.state === 'idle')) : DEPTS.every(d => d.state === 'done');
 const meet = { req: false, closed: false };   // yêu cầu họp toàn phòng ban
 
 const statsEl = document.getElementById('stats');
 function updateStats() {
-  const rows = DEPTS.map(d => `<div class="row"><span>${d.name}</span><b>${d.total}${d.state === 'done' ? ' ✓' : ''}</b></div>` +
+  const rows = DEPTS.map(d => `<div class="row"><span>${d.name}${LIVE && d.total ? ` <a href="/download/${d.key}" download title="Tải ${d.file}">⬇</a>` : ''}</span><b>${d.total}${d.state === 'done' ? ' ✓' : ''}</b></div>` +
     `<div class="bar sm"><i style="width:${d.state === 'done' ? 100 : d.total % BATCH}%"></i></div>`).join('');
   const run = DEPTS.filter(d => d.state === 'work').length;
   if (typeof renderChart === 'function' && typeof cctx !== 'undefined') renderChart();
@@ -575,10 +924,7 @@ function updateStats() {
     `<div class="sub">Tổng ${sumTotal()} mục · mỗi phòng 1 file</div>${rows}`;
 }
 function setFileLabel(d) {
-  if (d.fl) { scene.remove(d.fl); d.fl.material.map.dispose(); d.fl.material.dispose(); }
-  d.fl = label(`${d.file} · ${d.total} dòng`, { bg: '#1b7f4b', fg: '#ffffff', size: 30, h: 0.6 });
-  d.fl.position.set(d.fx, 2.1, d.fz);
-  scene.add(d.fl);
+  if (d.fl) { scene.remove(d.fl); d.fl.material.map.dispose(); d.fl.material.dispose(); d.fl = null; }
 }
 
 // ================= Kịch bản =================
@@ -601,29 +947,54 @@ function* maybeMeet(d) {
 }
 
 // Một lượt của phòng: tìm kiếm → kiểm duyệt → ghi file
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const sh = a => (a.pname || a.name).split(' ').pop();
+const GREET = ['Chào cả phòng, bắt đầu làm việc thôi!', 'Chào buổi sáng mọi người!', 'Chào cả nhà, hôm nay mình làm hết sức nhé!'];
+const GREET_BACK = ['Chào mọi người, mình sẵn sàng rồi!', 'Chào bạn, hôm nay có nhiều việc đấy.', 'Chào cả phòng nhé!'];
+const GREET_SHORT = ['Chào cả nhà!', 'Chào mọi người ạ!', 'Xin chào, phòng mình có mặt!'];
+const SMALL = ['Cà phê hôm nay thơm ghê.', 'Trời đẹp thế này mà phải ngồi trong nhà.', 'Ai đi lấy nước không?', 'Sắp tới giờ cơm rồi nhỉ?', 'Cuối tuần bạn có đi đâu không?', 'Máy in lại kẹt giấy rồi.', 'Ghế mình hơi cao, ngồi mỏi lưng quá.', 'Tối qua mình đọc xong một cuốn sử hay lắm.'];
+const SMALL_REPLY = ['Ừ, mình cũng thấy vậy.', 'Đúng rồi, để lát mình đi cùng.', 'Haha, đúng thật!', 'Cuối tuần mình định nghỉ ngơi thôi.', 'Bạn kể mình nghe với, sách gì thế?', 'Để mình xem lại máy in giúp.'];
+const PRAISE = ['Gọn gàng, đúng ý mình luôn!', 'Làm tốt lắm, cảm ơn bạn!', 'Sạch đẹp, bạn kiểm duyệt kỹ thật.', 'Nhanh mà chuẩn, giỏi quá!'];
+const CRIT = ['Hơi ẩu đấy, lần sau lọc kỹ hơn nhé.', 'Trùng nhiều thế này thì mất công mình lắm.', 'Mục này thiếu nguồn, soát lại giúp mình.', 'Bạn chủ quan quá, cẩn thận hơn nhé.'];
+const SORRY = ['Dạ mình xin lỗi, sẽ rà lại kỹ hơn.', 'Mình nhận lỗi, lần sau sẽ chú ý.', 'Cảm ơn bạn nhắc, mình sửa ngay.'];
+const THANKS = ['Cảm ơn bạn nhé!', 'Được khen là có động lực liền.', 'Mình sẽ giữ phong độ này.'];
+const PRAISE_HEAD = ['Cả nhóm phối hợp ăn ý lắm!', 'Lượt này trơn tru, mình rất hài lòng.', 'Cố lên, sắp đến mốc họp rồi!'];
+
+function chatter(d) {
+  if (Math.random() > 0.55) return Wait(0);
+  const [a, b] = [...d.ag].sort(() => Math.random() - 0.5);
+  return Seq(Wait(0.3), Say(a, pick(SMALL), 2), Say(b, pick(SMALL_REPLY), 2));
+}
+
+// Một lượt của phòng: tìm kiếm → kiểm duyệt → ghi file (có trò chuyện, khen, chê)
 function* cycle(d) {
   const [h, k, g] = d.ag, F = `[${d.name}] `;
   const ok = Math.max(1, Math.min(d.pool, Math.round(rnd(8, 14) * (0.35 + 0.65 * d.pool / d.max))));
   const dup = rnd(0, 3), ext = ok + dup, qs = rnd(7, 12), src = rnd(3, 5);
   yield Sit(h);
-  yield Say(h, `Quét ${d.noun}, ${qs} truy vấn.`, 1.5);
-  yield Work(h, 4);
+  if (d.scans === 0) {
+    yield Say(h, pick(GREET), 2.2);
+    yield Parallel(Say(k, pick(GREET_BACK), 2.2), Say(g, `Chào ${sh(h)}, chào ${sh(k)}!`, 2.2));
+  }
+  yield Parallel(Say(h, `Mình quét ${d.noun}, ${qs} truy vấn nhé.`, 2.2), Work(h, 4, 'search'));
   yield Log(`${F}Tìm kiếm: quét ${qs} truy vấn, giữ ${src} trang tin cậy`);
-  yield Work(h, 3);
+  yield Parallel(Work(h, 3.6, 'extract'), chatter(d));
   yield Stand(h);
   yield Log(`${F}Trích xuất: ${ext} mục có đoạn trích nguyên văn`);
-  yield Pass(h, k, `${ext} mục cần kiểm duyệt`, 1.6);
+  yield Parallel(Pass(h, k, `${ext} mục cần kiểm duyệt`, 1.8), Say(h, `${sh(k)} ơi, nhờ bạn kiểm duyệt ${ext} mục này nhé.`, 2.4));
   yield Sit(k);
-  yield Say(k, `Loại ${dup} trùng, đạt ${ok}.`, 1.8);
-  yield Work(k, 3);
+  yield Parallel(Say(k, `Có ${dup} mục trùng, đạt ${ok} mục.`, 2.4), Work(k, 3, 'review'));
   yield Stand(k);
   yield Log(`${F}Kiểm duyệt: loại ${dup} (trùng tên), đạt ${ok}`);
-  yield Pass(k, g, `${ok} mục đạt`, 1.6);
+  yield Parallel(Pass(k, g, `${ok} mục đạt`, 1.8),
+    Seq(Say(k, dup >= 2 ? pick(CRIT) : pick(PRAISE), 2), Say(h, dup >= 2 ? pick(SORRY) : pick(THANKS), 2)));
   yield Sit(g);
-  yield Work(g, 3);
+  yield Parallel(Say(g, `Mình nhận ${ok} mục, ghi vào ${d.file} ngay.`, 2.4), Work(g, 3, 'write'));
   yield Stand(g);
-  yield Do(() => { d.pool -= ok; d.total += ok; d.dups += dup; d.scans++; setFileLabel(d); updateStats(); });
+  yield Do(() => { d.pool -= ok; d.total += ok; d.dups += dup; d.scans++; (d.hist = d.hist || [0]).push(d.total); setFileLabel(d); updateStats(); });
   yield Log(`${F}Ghi ${d.file}: thêm ${ok} dòng, đã sao lưu bản cũ (tổng ${d.total})`);
+  yield Parallel(Say(g, `Xong rồi, ${d.file} có ${d.total} dòng.`, 2.2),
+    Math.random() < 0.6 ? Seq(Wait(0.9), Say(h, pick(PRAISE_HEAD), 2.2)) : Wait(0));
 }
 
 // Phòng tự họp nhỏ tại phòng mình mỗi khi đủ thêm 100 dòng
@@ -635,9 +1006,12 @@ function* miniMeeting(d) {
     const px = d.tx + spots[i][0], pz = d.tz + spots[i][1];
     return Seq(Stand(a), Move(a, px, pz), Face(a, Math.atan2(d.tx - px, d.tz - pz)));
   }));
-  yield Say(d.ag[0], `${d.name}: đủ ${d.total} dòng rồi.`, 2.2);
-  yield Say(d.ag[1], `Đã loại ${d.dups} mục trùng.`, 2.2);
-  yield Say(d.ag[2], `${d.file} có ${d.total} dòng.`, 2.2);
+  yield Say(d.ag[0], `${d.name} đủ ${d.total} dòng rồi, cả nhóm giỏi lắm!`, 2.6);
+  yield Say(d.ag[1], `Mình đã loại ${d.dups} mục trùng.`, 2.2);
+  yield Say(d.ag[2], `${d.file} hiện có ${d.total} dòng.`, 2.2);
+  yield Say(d.ag[0], pick(['Tốt lắm, giữ nhịp này nhé!', 'Mốc tới mình cố nhanh hơn nữa.', 'Khâu kiểm duyệt cần chặt hơn một chút.']), 2.4);
+  yield Say(d.ag[1], pick(['Dạ, mình sẽ chú ý.', 'Cứ yên tâm, để mình lo.', 'Cảm ơn, mình sẽ rà kỹ hơn.']), 2.2);
+  yield Say(d.ag[2], pick(['Mình ghi file cũng gọn hơn rồi đó.', 'Có gì cần ghi thêm cứ báo mình nhé.']), 2.2);
   yield Parallel(...d.ag.map(a => Seq(Stand(a), Move(a, a.home.x, a.home.z), Face(a, Math.PI))));
 }
 
@@ -667,8 +1041,24 @@ function* meetingThread() {
       Seq(Do(() => { dir.working = false; }), Stand(dir), Move(dir, 3.8, -15), Move(dir, 3.8, -11.5), Move(dir, 3.8, -8), Move(dir, 0, -4.6), Face(dir, 0)),
       Seq(Do(() => { dep.working = false; }), Stand(dep), Move(dep, 7, -18), Move(dep, 4.7, -18), Move(dep, 4.7, -15), Move(dep, 4.7, -11.5), Move(dep, 4.7, -8), Move(dep, 3.2, -4.7), Face(dep, Math.atan2(-3.2, 4.7))),
       ...idle.map(goSeat));
+    yield Say(dir, start ? 'Chào mọi người, chúc buổi họp hiệu quả!' : 'Chào cả nhà, mình nghe báo cáo tiến độ nhé.', 2.6);
+    yield Parallel(Say(dep, 'Chào Giám đốc và mọi người ạ!', 2.2), Say(dp, 'Chào các trưởng phòng!', 2.2), ...DEPTS.map(d => Say(d.ag[0], pick(GREET_SHORT), 2.2)));
     yield Say(dp, start ? 'Năm phòng, năm file, làm cùng lúc!' : `Tổng ${sumTotal()} mục từ ${DEPTS.length} phòng.`, 2.4);
     for (const d of DEPTS) yield Say(d.ag[0], start ? `${d.file}: sẵn sàng.` : `${d.name}: ${d.total} dòng${d.state === 'done' ? ', hết mục' : ''}.`, 2);
+    if (start) {
+      yield Say(dp, 'Nhiệm vụ: mỗi phòng một file, đủ 100 dòng thì họp nhóm.', 3);
+      yield Say(dir, 'Rõ rồi, nhớ báo cáo đều đặn cho mình nhé.', 2.6);
+    } else {
+      const ord = [...DEPTS].sort((x, y) => y.total - x.total), top = ord[0], low = ord[ord.length - 1];
+      if (top.total > low.total) {
+        yield Say(dep, `${top.name} dẫn đầu với ${top.total} dòng, mình khen nhé!`, 2.8);
+        yield Say(top.ag[0], pick(['Cảm ơn Phó giám đốc, cả phòng cố gắng ạ!', 'Dạ, cả nhóm sẽ giữ phong độ ạ!']), 2.4);
+        if (!allDone()) {
+          yield Say(dep, `${low.name} còn chậm, cần tăng tốc hơn nữa.`, 2.8);
+          yield Say(low.ag[0], pick(['Dạ, phòng mình sẽ cố gắng hơn ạ.', 'Mình xin rút kinh nghiệm ạ.']), 2.4);
+        }
+      }
+    }
     yield Say(dep, start ? 'Mình sẽ phối hợp các phòng.' : allDone() ? 'Các phòng đều hoàn tất.' : `Phối hợp tốt, đã ${sumTotal()} mục.`, 2.4);
     yield Say(dir, start ? 'Chúc các phòng làm việc hiệu quả!' : allDone() ? 'Cảm ơn cả nhà, hoàn thành tốt!' : 'Tốt lắm, các phòng cứ tiếp tục.', 2.6);
     meet.req = false;
@@ -684,6 +1074,90 @@ function* meetingThread() {
   }
 }
 DEPTS.forEach(setFileLabel);
+
+// ================= Chế độ dữ liệu thật: nhận sự kiện từ máy chủ (/events) =================
+function* deptLive(d, di) {
+  const [h, k, g] = d.ag, F = `[${d.name}] `;
+  yield Wait(di * 0.8);
+  yield Sit(h);
+  while (d.state !== 'done') {
+    yield WaitUntil(() => d.q.length > 0 || meet.req);
+    yield* maybeMeet(d);
+    if (!d.q.length) continue;
+    const e = d.q.shift();
+    if (e.kind === 'search') {
+      yield Sit(h);
+      yield Parallel(Say(h, `Mình đang tìm ${d.noun} mới, file có ${e.total} dòng.`, 2.4), Work(h, 3, 'search'));
+      yield Log(`${F}Tìm kiếm ${d.noun} mới (file đang có ${e.total} dòng)`);
+      while (!d.q.length && !meet.req) yield Work(h, 3, 'search');
+    } else if (e.kind === 'review') {
+      const add = e.added, dup = e.dups;
+      yield Stand(h);
+      yield Parallel(Pass(h, k, `${add + dup} mục cần kiểm duyệt`, 1.8), Say(h, `${sh(k)} ơi, nhờ bạn kiểm duyệt ${add + dup} mục nhé.`, 2.4));
+      yield Sit(k);
+      yield Parallel(Say(k, `Có ${dup} mục trùng, đạt ${add} mục.`, 2.4), Work(k, 3, 'review'));
+      yield Stand(k);
+      yield Log(`${F}Kiểm duyệt: loại ${dup} (trùng tên), đạt ${add}`);
+      updateStats();
+      if (add > 0) {
+        yield Pass(k, g, `${add} mục đạt`, 1.8);
+        yield Sit(g);
+        yield Parallel(Say(g, `Mình nhận ${add} mục, ghi vào ${d.file} ngay.`, 2.4), Work(g, 3, 'write'));
+        while (!d.q.length && !meet.req) yield Work(g, 3, 'write');
+      }
+    } else if (e.kind === 'write') {
+      yield Stand(g);
+      yield Log(`${F}Ghi ${d.file}: tổng ${d.total} dòng (đã sao lưu bản cũ)`);
+      yield Parallel(Say(g, `Xong rồi, ${d.file} có ${d.total} dòng.`, 2.2),
+        Math.random() < 0.6 ? Seq(Wait(0.9), Say(h, pick(PRAISE_HEAD), 2.2)) : Wait(0));
+      if (Math.floor(d.total / BATCH) > d.mile) { d.mile = Math.floor(d.total / BATCH); yield* miniMeeting(d); }
+    } else if (e.kind === 'error') {
+      yield Say(h, 'Lượt tìm này gặp lỗi, mình sẽ thử lại.', 2.6);
+      yield Log(`${F}Lỗi: ${e.msg || 'không rõ'}`);
+    } else if (e.kind === 'done') {
+      d.state = 'done'; updateStats();
+      yield Log(`${F}Hết mục mới, ${d.file} có ${d.total} dòng.`);
+    }
+  }
+}
+// Cập nhật số liệu thật ngay khi sự kiện đến (không chờ hoạt cảnh). 'done' vẫn do hoạt cảnh đặt, vì kéo theo cuộc họp tổng kết.
+function applyLive(d, e) {
+  if (d.state === 'idle') d.state = 'work';
+  if (e.kind === 'search') {
+    if (d.base === undefined) { d.base = e.total; d.total = e.total; d.mile = Math.floor(e.total / BATCH); (d.hist = d.hist || [0]).push(d.total); }
+    d.pool = 1 - (d.total % BATCH) / BATCH;
+  } else if (e.kind === 'review') {
+    d.dups += e.dups || 0;
+  } else if (e.kind === 'write') {
+    const names = Array.isArray(e.names) ? e.names : [];
+    if (d.base === undefined) { d.base = e.total - names.length; d.mile = Math.floor(d.base / BATCH); }
+    d.total = e.total; d.scans++; (d.hist = d.hist || [0]).push(d.total);
+    d.items.push(...names);
+    d.pool = 1 - (d.total % BATCH) / BATCH;
+  } else if (e.kind === 'done') {
+    d.total = e.total;
+  }
+  updateStats();
+  if (e.kind === 'write' || e.kind === 'done') dataRefreshSoon(d.key);
+}
+// Hàng đợi quá dài (> QMAX): bỏ search/review cũ, chỉ giữ write mới nhất và done để hình ảnh bắt kịp.
+const QMAX = 6;
+function trimQ(d) {
+  if (d.q.length <= QMAX) return;
+  const dropped = d.q.length;
+  const lastW = [...d.q].reverse().find(x => x.kind === 'write');
+  const keep = d.q.filter(x => x.kind === 'done');
+  d.q = lastW ? [lastW, ...keep] : keep;
+  d.trimmed = (d.trimmed || 0) + dropped - d.q.length;
+}
+if (LIVE) {
+  const byKey = {}; DEPTS.forEach(d => { byKey[d.key] = d; });
+  let up = null;
+  const es = new EventSource('/events');
+  es.onopen = () => { if (up !== true) logLine('Đã nối máy chủ: đang dùng dữ liệu thật.'); up = true; };
+  es.onerror = () => { if (up !== false) logLine('Mất kết nối máy chủ, đang thử nối lại…'); up = false; };
+  es.onmessage = ev => { try { const e = JSON.parse(ev.data), d = byKey[e.dept]; if (d) { applyLive(d, e); d.q.push(e); trimQ(d); } } catch (_) {} };
+}
 
 // ================= Bộ chạy kịch bản =================
 let paused = false;
@@ -748,8 +1222,29 @@ function runFrame(dt) {
   sampleChart();
 }
 meet.req = true;   // mở màn bằng một cuộc họp
-DEPTS.forEach((d, i) => spawn(deptMain(d, i)));
+DEPTS.forEach((d, i) => spawn(LIVE ? deptLive(d, i) : deptMain(d, i)));
 spawn(meetingThread());
+function* officeTalk() {
+  yield Wait(20);
+  while (true) {
+    yield Wait(rnd(16, 30));
+    if (meet.req || allDone()) continue;
+    if (Math.random() < 0.45 && dir.seated && dep.seated && !dir.sayText && !dep.sayText) {
+      yield Say(dir, pick(['Phó giám đốc, tiến độ các phòng thế nào?', 'Bảo Ngọc ơi, cho mình xin báo cáo nhanh nhé.']), 2.8);
+      yield Say(dep, `Dạ, tổng ${sumTotal()} mục rồi ạ.`, 2.4);
+      yield Say(dir, pick(['Tốt lắm, nhắc các phòng giữ nhịp nhé.', 'Phòng nào chậm thì hỗ trợ giúp mình.']), 2.8);
+      yield Say(dep, 'Dạ, mình sẽ phối hợp ngay.', 2.2);
+    } else {
+      const live = DEPTS.filter(d => d.state === 'work' && !d.parked && !d.ag[0].sayText);
+      if (!live.length || dp.sayText) continue;
+      const d = pick(live), h = d.ag[0];
+      yield Say(dp, `Alo ${sh(h)} ơi, phòng ${d.name} tiến độ sao rồi?`, 3);
+      yield Say(h, `Dạ, đã ${d.total} dòng rồi ạ.`, 2.4);
+      yield Say(dp, pick(['Ok, cố lên nhé!', 'Cảm ơn, nhớ loại trùng kỹ nhé.', 'Tốt lắm, có gì khó thì báo mình.']), 2.6);
+    }
+  }
+}
+spawn(officeTalk());
 
 
 // ================= Nút điều khiển =================
@@ -773,10 +1268,23 @@ speedBtn.onclick = () => {
 let theta = 0.6, phi = 0.95, radius = 48, radiusGoal = 48, overviewR = 48;
 const target = new THREE.Vector3(0, 0, -3), HOME = new THREE.Vector3(0, 0, -3), tmpV = new THREE.Vector3();
 let sel = null;   // nhân vật đang được chọn
+let lookYaw = 0, lookPitch = 0, povYaw = 0, povFov = 70;
 function updateCam() {
   if (sel) { const p = sel.group.position; tmpV.set(p.x, p.y + 1.2, p.z); } else tmpV.copy(HOME);
   target.lerp(tmpV, 0.12);
   radius += (radiusGoal - radius) * 0.1;
+  const fovGoal = sel ? povFov : 45;
+  if (Math.abs(camera.fov - fovGoal) > 0.05) { camera.fov += (fovGoal - camera.fov) * 0.15; camera.updateProjectionMatrix(); }
+  if (sel) {   // góc nhìn của nhân vật: camera đặt ở vị trí mắt, hướng theo mặt nhân vật
+    const g = sel.group;
+    let d = g.rotation.y - povYaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+    povYaw += d * 0.15;
+    const yaw = povYaw + lookYaw, pitch = lookPitch - 0.04, cp = Math.cos(pitch);
+    const bob = sel.walking ? Math.sin(sel.phase * 2) * 0.025 : 0;
+    camera.position.set(g.position.x + Math.sin(povYaw) * 0.25, g.position.y + 1.78 + bob, g.position.z + Math.cos(povYaw) * 0.25);
+    camera.lookAt(camera.position.x + Math.sin(yaw) * cp, camera.position.y + Math.sin(pitch), camera.position.z + Math.cos(yaw) * cp);
+    return;
+  }
   camera.position.set(
     target.x + radius * Math.sin(phi) * Math.sin(theta),
     target.y + radius * Math.cos(phi),
@@ -784,7 +1292,7 @@ function updateCam() {
   );
   camera.lookAt(target);
 }
-const zoomBy = f => { radiusGoal = Math.min(80, Math.max(sel ? 3 : 20, radiusGoal * f)); };
+const zoomBy = f => { if (sel) povFov = Math.min(100, Math.max(30, povFov * f)); else radiusGoal = Math.min(80, Math.max(20, radiusGoal * f)); };
 document.getElementById('zin').onclick = () => zoomBy(0.75);
 document.getElementById('zout').onclick = () => zoomBy(1.33);
 
@@ -798,18 +1306,18 @@ function hit(x, y) {
   for (const h of ray.intersectObjects(agentGroups, true)) {
     let o = h.object;
     while (o && !groupOf.has(o)) o = o.parent;
-    if (o) return groupOf.get(o);
+    if (o && groupOf.get(o) !== sel) return groupOf.get(o);
   }
   return null;
 }
 const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.95, 40), new THREE.MeshBasicMaterial({ color: 0xffd32a, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
 ring.rotation.x = -Math.PI / 2; ring.visible = false; scene.add(ring);
 const cardEl = document.getElementById('card'), pickEl = document.getElementById('pick');
+function setPOVVisible(a, v) { a.headParts.forEach(p => { p.visible = v; }); if (a.bubble) a.bubble.visible = v; }
 function selectAgent(a) {
-  if (a && !sel) overviewR = radiusGoal;
-  if (a) radiusGoal = Math.min(radiusGoal, 9);
-  if (!a && sel) radiusGoal = Math.min(80, Math.max(20, overviewR));
+  if (sel) setPOVVisible(sel, true);
   sel = a;
+  if (a) { povYaw = a.group.rotation.y; lookYaw = 0; lookPitch = 0; setPOVVisible(a, false); }
   document.body.classList.toggle('sel', !!a);
   pickEl.value = a ? a.id : '';
   renderCard();
@@ -827,9 +1335,9 @@ function renderCard() {
   if (!sel) return;
   const a = sel, d = a.dept;
   const info = d
-    ? `<div>File <b>${d.file}</b>: <b>${d.total}</b> dòng</div><div>Đã loại trùng ${d.dups} mục · ${d.scans} lượt quét</div><div>Phòng ${d.state === 'done' ? 'đã hết mục mới' : 'đang xử lý'}</div>`
+    ? `<div>File <b>${d.file}</b>: <b>${d.total}</b> dòng</div><div>Đã loại trùng ${d.dups} mục · ${d.scans} lượt quét</div><div>Phòng ${d.state === 'done' ? 'đã hết mục mới' : d.state === 'idle' ? 'chưa chạy' : 'đang xử lý'}</div>${LIVE && d.total ? `<div><a style="color:inherit" href="/download/${d.key}" download>⬇ Tải ${d.file}</a></div>` : ''}`
     : `<div>Tổng <b>${sumTotal()}</b> dòng từ ${DEPTS.length} phòng</div>` + DEPTS.map(x => `<div>${x.name}: ${x.total}${x.state === 'done' ? ' ✓' : ''}</div>`).join('');
-  cardEl.innerHTML = `<button class="x">✕</button><div class="nm">${a.pname || a.name}</div><div class="rl">${a.role}${d ? ' · Phòng ' + d.name : ''}</div><div class="st">${statusOf(a)}</div>${info}`;
+  cardEl.innerHTML = `<button class="x">✕</button><div class="nm">${a.pname || a.name}</div><div class="rl">${a.role}${d ? ' · Phòng ' + d.name : ''}</div><div class="rl">👁 Đang xem qua mắt nhân vật · kéo để nhìn quanh</div><div class="st">${statusOf(a)}</div>${info}`;
 }
 cardEl.onclick = e => { if (e.target.classList && e.target.classList.contains('x')) selectAgent(null); };
 function addGroup(title, list) {
@@ -843,7 +1351,8 @@ pickEl.onchange = () => selectAgent(AGENTS.find(a => a.id === pickEl.value) || n
 addEventListener('keydown', e => { if (e.key === 'Escape') selectAgent(null); });
 let cardT = 0;
 function updateSel(dt) {
-  ring.visible = !!sel;
+  ring.visible = false;
+  if (sel && sel.bubble) sel.bubble.visible = false;
   if (sel) {
     const p = sel.group.position;
     ring.position.set(p.x, 0.36, p.z);
@@ -881,6 +1390,11 @@ addEventListener('pointermove', e => {
     pinchD = d;
     return;
   }
+  if (sel) {
+    lookYaw += dx * 0.005;
+    lookPitch = Math.min(1.1, Math.max(-1.1, lookPitch + dy * 0.005));
+    return;
+  }
   theta -= dx * 0.005;
   phi = Math.min(1.4, Math.max(0.3, phi - dy * 0.005));
 });
@@ -915,6 +1429,212 @@ function animateAgents(dt) {
   }
 }
 
+// ================= Dock biểu tượng: bấm để mở / đóng bảng chi tiết =================
+document.querySelectorAll('#dock button').forEach(b => b.onclick = () => {
+  const p = document.getElementById(b.dataset.p);
+  b.classList.toggle('on', p.classList.toggle('open'));
+  if (p.id === 'chart') renderChart();
+  if (p.id === 'card') renderCard();
+  if (p.id === 'datap' && p.classList.contains('open')) dataOpen();
+});
+
+// ================= Thu nhỏ nhãn chữ khi nhìn gần (góc nhìn nhân vật) =================
+let labelsScaled = false;
+const _lp = new THREE.Vector3();
+function scaleLabels() {
+  if (!sel && !labelsScaled) return;
+  labelsScaled = !!sel;
+  scene.traverse(o => {
+    if (!o.isSprite) return;
+    if (!o.userData.bs) o.userData.bs = o.scale.clone();
+    let k = 1;
+    if (sel) { o.getWorldPosition(_lp); k = Math.min(1, Math.max(0.25, camera.position.distanceTo(_lp) / 18)); }
+    o.scale.set(o.userData.bs.x * k, o.userData.bs.y * k, 1);
+  });
+}
+
+// ================= Màn hình máy tính: hiển thị số liệu, biểu đồ, việc đang làm =================
+const LISTS = {
+  'Nhân vật': ['Trần Hưng Đạo', 'Lê Lợi', 'Nguyễn Huệ', 'Hồ Chí Minh', 'Lý Thường Kiệt', 'Ngô Quyền', 'Võ Nguyên Giáp', 'Nguyễn Trãi', 'Trưng Trắc', 'Bà Triệu', 'Phan Bội Châu', 'Lê Thánh Tông'],
+  'Sự kiện': ['Cách mạng tháng Tám', 'Hiệp định Genève', 'Chiến thắng Điện Biên Phủ', 'Tuyên ngôn Độc lập', 'Đại thắng mùa Xuân 1975', 'Khởi nghĩa Lam Sơn', 'Công cuộc Đổi mới 1986', 'Hiệp định Paris', 'Phong trào Đông Du', 'Thành lập Đảng 1930', 'Khởi nghĩa Yên Bái', 'Chiến dịch Hồ Chí Minh'],
+  'Con đường': ['Đường Trường Sơn', 'Đường Hồ Chí Minh', 'Quốc lộ 1A', 'Đường Thiên lý', 'Con đường tơ lụa', 'Đường Hồ Chí Minh trên biển', 'Đường Cái Quan', 'Cổ đạo Hải Vân', 'Đường 9 Nam Lào', 'Đường Quan Lộ', 'Đường Thượng Đạo', 'Đường số 14'],
+  'Trận chiến': ['Bạch Đằng 938', 'Chi Lăng – Xương Giang', 'Rạch Gầm – Xoài Mút', 'Ngọc Hồi – Đống Đa', 'Điện Biên Phủ', 'Khe Sanh', 'Ấp Bắc', 'Vạn Kiếp', 'Chương Dương', 'Tây Kết', 'Đông Bộ Đầu', 'Hàm Tử'],
+  'Địa danh': ['Hoàng thành Thăng Long', 'Cố đô Huế', 'Phố cổ Hội An', 'Thánh địa Mỹ Sơn', 'Địa đạo Củ Chi', 'Văn Miếu – Quốc Tử Giám', 'Dinh Độc Lập', 'Thành cổ Quảng Trị', 'Vịnh Hạ Long', 'Hang Pác Bó', 'Đền Hùng', 'Thành Nhà Hồ']
+};
+const itemName = (d, i) => { if (LIVE) { const n = d.items.length, j = i - (d.base || 0); if (j >= 0 && j < n) return d.items[j]; return n ? d.items[((i % n) + n) % n] : '…'; } const L = LISTS[d.name]; return L[((i % L.length) + L.length) % L.length]; };
+function drawScreen(a) {
+  const D = a.screen.userData.disp; if (!D) return;
+  const c = D.ctx, W = 512, H = 300, d = a.dept, P = a.actP || 0;
+  c.setTransform(1.5, 0, 0, 1.5, 0, 0);
+  c.fillStyle = '#0b1220'; c.fillRect(0, 0, W, H);
+  c.textBaseline = 'middle';
+  const T = (s, x, y, size = 15, col = '#e5edff', wt = 600, al = 'left') => { c.font = `${wt} ${size}px system-ui, sans-serif`; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, y); };
+  const fit = (s, w, size = 15) => { c.font = `600 ${size}px system-ui, sans-serif`; while (s.length > 3 && c.measureText(s).width > w) s = s.slice(0, -2) + '…'; return s; };
+  const R = (x, y, w, h, col, r = 0) => { c.fillStyle = col; if (r) { roundRect(c, x, y, w, h, r); c.fill(); } else c.fillRect(x, y, w, h); };
+  const bar = (title, col) => { R(0, 0, W, 30, col); T(title, 12, 16, 15, '#fff', 700); ['#ff5f57', '#febc2e', '#28c840'].forEach((k, i) => { c.fillStyle = k; c.beginPath(); c.arc(W - 16 - i * 16, 15, 5, 0, 7); c.fill(); }); };
+  const prog = (x, y, w, p, col) => { R(x, y, w, 8, 'rgba(255,255,255,.14)', 4); R(x, y, Math.max(8, w * p), 8, col, 4); };
+  const caret = () => (Math.floor(clock * 2) % 2 ? '|' : '');
+
+  if (d && a.act === 'search') {
+    bar('Trình duyệt · Tìm kiếm nguồn', '#2d3b57');
+    R(12, 40, W - 24, 28, '#1e293b', 14);
+    const q = `${d.noun} lịch sử Việt Nam`, n = Math.floor(Math.min(1, P * 2) * q.length);
+    T('🔍 ' + q.slice(0, n) + caret(), 26, 55, 15, '#fff');
+    const shown = Math.min(4, Math.floor(P * 6));
+    for (let i = 0; i < shown; i++) {
+      const y = 86 + i * 40;
+      T(fit(itemName(d, d.total + i * 3 + 1) + (LIVE ? '' : ' – Wikipedia'), 440), 18, y, 15, '#8ab4f8', 700);
+      T(['vi.wikipedia.org', 'baotanglichsu.vn', 'dsvh.gov.vn', 'vnexpress.net'][i], 18, y + 16, 12, '#34d399', 500);
+    }
+    T(`Quét truy vấn ${Math.min(9, Math.floor(P * 9) + 1)}/9`, 12, H - 50, 13, '#9fb3d1');
+    prog(12, H - 40, W - 24, P, '#60a5fa');
+  } else if (d && a.act === 'extract') {
+    bar('Trích xuất đoạn nguyên văn', '#2d3b57');
+    R(12, 40, 270, 200, '#f8fafc', 6);
+    for (let i = 0; i < 12; i++) R(22, 52 + i * 15, 180 + ((i * 37) % 70), 8, i < Math.floor(P * 9) && i % 2 === 0 ? '#fde047' : '#cbd5e1', 3);
+    T('Đã trích xuất', 296, 50, 13, '#9fb3d1');
+    for (let i = 0; i < Math.min(6, Math.floor(P * 8)); i++) T('• ' + fit(itemName(d, d.total + i + 1), 190, 13), 296, 74 + i * 22, 13, '#e5edff', 500);
+    T(`${Math.floor(P * 14)} mục`, 296, 218, 20, '#34d399', 800);
+    prog(12, H - 40, W - 24, P, '#fbbf24');
+  } else if (d && a.act === 'review') {
+    bar('Kiểm duyệt · Loại mục trùng', '#4c3b8a');
+    R(12, 38, W - 24, 22, '#1e293b', 4); T('Tên mục', 22, 49, 13, '#9fb3d1'); T('Kết quả', W - 90, 49, 13, '#9fb3d1');
+    const cur = Math.min(7, Math.floor(P * 8));
+    for (let i = 0; i < 8; i++) {
+      const y = 74 + i * 22, bad = i % 4 === 3;
+      if (i === cur) R(12, y - 10, W - 24, 21, 'rgba(96,165,250,.25)', 4);
+      T(fit(itemName(d, d.total + i + 1), 330, 14), 22, y, 14, i <= cur ? '#e5edff' : '#64748b', 500);
+      if (i < cur) T(bad ? '✗ Trùng' : '✓ Đạt', W - 90, y, 14, bad ? '#f87171' : '#34d399', 700);
+    }
+    prog(12, H - 40, W - 24, P, '#a78bfa');
+  } else if (d && a.act === 'write') {
+    bar(`${d.file} · Excel`, '#1b7f4b');
+    R(12, 36, W - 24, 22, '#1f6f43'); [['STT', 18], ['Tên', 62], ['Nguồn', 306]].forEach(([h, x]) => T(h, x, 47, 13, '#fff', 700));
+    const first = Math.max(1, d.total - 6), n = d.total + 1;
+    for (let k = first; k <= n; k++) {
+      const r = k - first, y = 70 + r * 22, isNew = k === n, nm = itemName(d, k - 1);
+      R(12, y - 10, W - 24, 21, isNew ? 'rgba(52,211,153,.18)' : (r % 2 ? '#111c33' : '#0f172a'));
+      T(String(k), 18, y, 13, '#9fb3d1');
+      T(fit(isNew ? nm.slice(0, Math.floor(P * nm.length * 1.5)) : nm, 230, 13) + (isNew ? caret() : ''), 62, y, 13, '#e5edff', 500);
+      if (!LIVE && (!isNew || P > 0.6)) T(['vi.wikipedia.org', 'dsvh.gov.vn'][k % 2], 306, y, 13, '#6ee7b7', 500);
+    }
+    T(`Đang ghi dòng ${n} và sao lưu bản cũ…`, 12, H - 50, 13, '#9fb3d1');
+    prog(12, H - 40, W - 24, P, '#34d399');
+  } else if (d) {
+    bar(`Bảng điều khiển · Phòng ${d.name}`, '#2d3b57');
+    T(String(d.total), 18, 78, 46, '#fff', 800); T(`dòng trong ${d.file}`, 18, 112, 14, '#9fb3d1');
+    T(`${d.scans} lượt quét · loại ${d.dups} mục trùng`, 18, 134, 13, '#9fb3d1');
+    const hs = d.hist || [0], mx = Math.max(10, ...hs), gx = 250, gy = 44, gw = 250, gh = 110;
+    R(gx, gy, gw, gh, '#111c33', 6); T('Số dòng theo lượt', gx + 8, gy + 12, 11, '#9fb3d1', 500);
+    c.strokeStyle = hex(d.color); c.lineWidth = 2.5; c.beginPath();
+    hs.forEach((v, i) => { const x = gx + 8 + i / Math.max(1, hs.length - 1) * (gw - 16), y = gy + gh - 10 - v / mx * (gh - 36); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+    const p = d.state === 'done' ? 1 : 1 - d.pool / d.max;
+    T(d.state === 'done' ? 'Đã hết mục mới ✓' : d.state === 'idle' ? 'Phòng chưa được bật trên máy chủ' : LIVE ? `Tiến độ tới mốc ${(Math.floor(d.total / BATCH) + 1) * BATCH} dòng: ${Math.round(p * 100)}%` : `Hoàn thành khoảng ${Math.round(p * 100)}%`, 18, 196, 14, '#e5edff', 700);
+    prog(18, 212, W - 36, p, hex(d.color));
+  } else if (a.id === 'dp') {
+    bar('Điều phối · Tiến độ 5 phòng', '#4c3b8a');
+    DEPTS.forEach((x, i) => {
+      const y = 54 + i * 40, p = x.state === 'done' ? 1 : 1 - x.pool / x.max;
+      c.fillStyle = hex(x.color); c.beginPath(); c.arc(24, y, 7, 0, 7); c.fill();
+      T(x.name, 40, y, 15, '#e5edff', 700); T(`${x.total} dòng${x.state === 'done' ? ' ✓' : ''}`, W - 18, y, 14, '#e5edff', 700, 'right');
+      prog(40, y + 14, W - 58, p, hex(x.color));
+    });
+    T(`Tổng ${sumTotal()} mục · mỗi phòng 1 file`, 12, 252, 13, '#9fb3d1');
+  } else if (a.id === 'gd') {
+    bar('Giám đốc · Báo cáo tổng hợp', '#5b4a1f');
+    const mx = Math.max(10, ...DEPTS.map(x => x.total));
+    DEPTS.forEach((x, i) => {
+      const bx = 24 + i * 94, bh = x.total / mx * 130;
+      R(bx, 200 - bh, 56, bh, hex(x.color), 4);
+      T(String(x.total), bx + 28, 200 - bh - 10, 14, '#fff', 700, 'center'); T(x.name, bx + 28, 216, 12, '#9fb3d1', 600, 'center');
+    });
+    T(`Tổng cộng ${sumTotal()} mục từ ${DEPTS.length} phòng`, 12, 247, 14, '#fbbf24', 700);
+  } else {
+    bar('Phó Giám đốc · Xu hướng theo thời gian', '#5a2f6b');
+    const pts = [...series, { t: simT, v: DEPTS.map(x => x.total) }], maxT = Math.max(60, simT);
+    const maxV = Math.max(100, Math.ceil(Math.max(...pts.map(p => Math.max(...p.v))) / 100) * 100), gx = 44, gy = 44, gw = W - 60, gh = 170;
+    c.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) { const y = gy + gh * i / 4; c.strokeStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.moveTo(gx, y); c.lineTo(gx + gw, y); c.stroke(); T(String(Math.round(maxV * (4 - i) / 4)), gx - 6, y, 11, '#9fb3d1', 500, 'right'); }
+    DEPTS.forEach((x, i) => {
+      c.strokeStyle = hex(x.color); c.lineWidth = 2.5; c.beginPath();
+      pts.forEach((p, k) => { const X = gx + p.t / maxT * gw, Y = gy + gh - p.v[i] / maxV * gh; k ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.stroke();
+      c.fillStyle = hex(x.color); c.beginPath(); c.arc(14 + i * 100, 236, 5, 0, 7); c.fill(); T(`${x.name} ${x.total}`, 24 + i * 100, 236, 12, '#e5edff', 600);
+    });
+  }
+  // thanh trạng thái: việc nhân vật đang làm
+  R(0, H - 26, W, 26, '#111c33');
+  T(fit(statusOf(a), W - 90, 13), 12, H - 13, 13, '#9fb3d1', 600);
+  T(new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }), W - 12, H - 13, 13, '#9fb3d1', 600, 'right');
+  D.tex.needsUpdate = true;
+}
+let scrT = 0, scrI = 0;
+function updateScreens(dt) {
+  if (sel) drawScreen(sel);
+  scrT += dt;
+  if (scrT < 0.05) return;
+  scrT = 0;
+  for (let n = 0; n < 3; n++) { drawScreen(AGENTS[scrI]); scrI = (scrI + 1) % AGENTS.length; }
+}
+
+// ================= Xem & xuất dữ liệu Excel (cần máy chủ) =================
+const DP = { files: [], key: '', sheet: '', q: '', off: 0, lim: 100, seq: 0, t: 0, qt: 0 };
+const dpEl = document.getElementById('datap'), byId = id => document.getElementById(id);
+const dpEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dpGet = async u => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+const dpMsg = t => { byId('dpMsg').textContent = t || ''; };
+function dpTabs() {
+  byId('dpTabs').innerHTML = DP.files.length
+    ? DP.files.map(f => `<button data-k="${dpEsc(f.key)}" class="${f.key === DP.key ? 'on' : ''}">${dpEsc(f.label)} · ${Math.max(0, ...(f.sheets || []).map(s => s.rows))}</button>`).join('')
+    : '<i>Chưa có file nào trong thư mục data.</i>';
+}
+async function dpFiles() {
+  DP.files = (await dpGet('/api/files')).files || [];
+  if (!DP.files.some(f => f.key === DP.key)) { DP.key = DP.files.length ? DP.files[0].key : ''; DP.sheet = ''; DP.off = 0; }
+  dpTabs();
+}
+async function dpLoad() {
+  const my = ++DP.seq, grid = byId('dpGrid');
+  byId('dpDl').style.display = DP.key ? '' : 'none';
+  if (!DP.key) { grid.innerHTML = '<div class="empty">Chưa có dữ liệu. Hãy chạy các phòng ban trước.</div>'; byId('dpInfo').textContent = ''; return; }
+  byId('dpDl').href = '/download/' + encodeURIComponent(DP.key);
+  try {
+    const j = await dpGet(`/api/data/${encodeURIComponent(DP.key)}?sheet=${encodeURIComponent(DP.sheet)}&q=${encodeURIComponent(DP.q)}&offset=${DP.off}&limit=${DP.lim}`);
+    if (my !== DP.seq) return;
+    DP.sheet = j.sheet;
+    const sel = byId('dpSheet');
+    sel.innerHTML = j.sheets.map(n => `<option${n === j.sheet ? ' selected' : ''}>${dpEsc(n)}</option>`).join('');
+    sel.style.display = j.sheets.length > 1 ? '' : 'none';
+    const cell = v => { const s = String(v == null ? '' : v); const h = /^https?:\/\//i.test(s) ? `<a href="${dpEsc(s)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${dpEsc(s)}</a>` : dpEsc(s); return `<td title="${dpEsc(s)}">${h}</td>`; };
+    grid.innerHTML = j.rows.length
+      ? '<table><thead><tr><th>#</th>' + j.header.map(h => `<th>${dpEsc(h)}</th>`).join('') + '</tr></thead><tbody>' +
+        j.rows.map((r, i) => `<tr><td class="n">${j.offset + i + 1}</td>${r.map(cell).join('')}</tr>`).join('') + '</tbody></table>'
+      : `<div class="empty">${j.total ? 'Không có dòng nào khớp từ khóa.' : 'File này chưa có dòng dữ liệu.'}</div>`;
+    byId('dpInfo').textContent = `${j.filtered ? j.offset + 1 : 0}–${j.offset + j.rows.length} / ${j.filtered}` + (j.filtered !== j.total ? ` (lọc từ ${j.total})` : '');
+    byId('dpPrev').disabled = j.offset <= 0;
+    byId('dpNext').disabled = j.offset + j.rows.length >= j.filtered;
+    dpMsg('');
+  } catch (err) { dpMsg('Không tải được dữ liệu: ' + err.message); }
+}
+async function dataOpen() {
+  if (!LIVE) return;
+  dpMsg('Đang tải…');
+  try { await dpFiles(); await dpLoad(); } catch (err) { dpMsg('Không nối được máy chủ'); }
+}
+function dataRefreshSoon(key) {
+  if (!dpEl.classList.contains('open')) return;
+  clearTimeout(DP.t);
+  DP.t = setTimeout(async () => { try { await dpFiles(); if (!key || key === DP.key) await dpLoad(); } catch (_) {} }, 1200);
+}
+function closeData() { dpEl.classList.remove('open'); document.querySelector('#dock [data-p=datap]').classList.remove('on'); }
+if (!LIVE) document.querySelector('#dock [data-p=datap]').style.display = 'none';
+byId('dpTabs').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; DP.key = b.dataset.k; DP.sheet = ''; DP.q = ''; DP.off = 0; byId('dpQ').value = ''; dpTabs(); dpLoad(); };
+byId('dpSheet').onchange = e => { DP.sheet = e.target.value; DP.off = 0; dpLoad(); };
+byId('dpQ').oninput = e => { clearTimeout(DP.qt); const v = e.target.value; DP.qt = setTimeout(() => { DP.q = v; DP.off = 0; dpLoad(); }, 300); };
+byId('dpPrev').onclick = () => { DP.off = Math.max(0, DP.off - DP.lim); dpLoad(); };
+byId('dpNext').onclick = () => { DP.off += DP.lim; dpLoad(); };
+byId('dpX').onclick = closeData;
+addEventListener('keydown', e => { if (e.key === 'Escape' && dpEl.classList.contains('open')) closeData(); });
+
 // ================= Vòng lặp =================
 logLine('Trung tâm tự vận hành: 5 phòng ban xử lý song song, mỗi phòng 1 file, đủ 100 dòng thì tự họp.');
 updateStats();
@@ -927,6 +1647,9 @@ function loop(now) {
   runFrame(dt);
   animateAgents(dt);
   updateCam();
+  scaleLabels();
+  updateClocks();
+  updateScreens(dt);
   updateSel(dt);
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
