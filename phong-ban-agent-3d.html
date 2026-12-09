@@ -3,21 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:search" content="Phòng ban 3D mô phỏng nhóm agent cập nhật dữ liệu lịch sử: nhân vật làm việc tại bàn, họp bàn tròn, bàn giao tài liệu giữa các phòng.">
+<meta name="claude:search" content="Phòng ban 3D mô phỏng năm phòng ban agent chạy song song cùng phòng Giám đốc Trần Thái Châu và Phó Giám đốc Đoàn Thị Bảo Ngọc; bấm vào nhân vật để phóng to xem, mỗi phòng xử lý một file: nhân vật, sự kiện, con đường, trận chiến, địa danh; mỗi phòng có tên, bàn làm việc, tủ file và tự họp mỗi 100 dòng: tòa nhà có phòng, cửa, cây xanh; nhân vật làm việc tại bàn, họp bàn tròn, bàn giao tài liệu giữa các phòng.">
 <title>Phòng ban Agent 3D</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root{--bg:#f4f1ea;--ink:#222;--panel:rgba(255,255,255,.93);--btn:#6c5ce7}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1d22;--ink:#eee;--panel:rgba(30,32,38,.93)}}
-:root[data-theme="dark"]{--bg:#1b1d22;--ink:#eee;--panel:rgba(30,32,38,.93)}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;overflow:hidden}
+:root{--bg:#bfe3f5;--ink:#1d2330;--panel:rgba(255,255,255,.94);--btn:#5b4bd5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1217;--ink:#e8eaf0;--panel:rgba(28,31,38,.94)}}
+:root[data-theme="dark"]{--bg:#0f1217;--ink:#e8eaf0;--panel:rgba(28,31,38,.94)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 canvas{display:block}
-#ui{position:fixed;top:10px;left:10px;display:flex;gap:8px;z-index:2;flex-wrap:wrap}
-button{padding:8px 12px;border:0;border-radius:8px;background:var(--btn);color:#fff;cursor:pointer;font-size:14px}
-button.alt{background:#636e72}
-#log{position:fixed;left:10px;bottom:10px;width:min(380px,92vw);max-height:34vh;overflow:auto;background:var(--panel);border-radius:10px;padding:8px 10px;font-size:13px;z-index:2}
-#log div{padding:3px 0;border-bottom:1px solid rgba(128,128,128,.2)}
-#hint{position:fixed;right:10px;bottom:10px;font-size:12px;opacity:.7;z-index:2}
+#ui{position:fixed;top:12px;left:12px;display:flex;gap:8px;z-index:2;flex-wrap:wrap}
+button{padding:9px 14px;border:0;border-radius:10px;background:var(--btn);color:#fff;cursor:pointer;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+button.alt{background:#4b5563}
+#title{position:fixed;top:12px;right:14px;font-weight:700;font-size:15px;z-index:2;background:var(--panel);padding:8px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#log{position:fixed;left:12px;bottom:12px;width:min(390px,92vw);max-height:34vh;overflow:auto;background:var(--panel);border-radius:12px;padding:8px 12px;font-size:13px;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#log div{padding:4px 0;border-bottom:1px solid rgba(128,128,128,.2)}
+#stats{position:fixed;top:56px;right:14px;width:min(230px,44vw);max-height:50vh;overflow:auto;z-index:2;background:var(--panel);padding:8px 12px;border-radius:10px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#stats .hd{font-weight:700;font-size:13px}
+#stats .bar{height:7px;border-radius:4px;background:rgba(128,128,128,.25);margin:6px 0 4px;overflow:hidden}
+#stats .bar i{display:block;height:100%;background:var(--btn);transition:width .4s}
+#stats .sub{opacity:.75;margin-bottom:4px}
+#stats .row{display:flex;justify-content:space-between;padding:2px 4px;border-radius:6px}
+#stats .bar.sm{height:4px;margin:0 0 5px}
+#stats .row.on{background:rgba(91,75,213,.18);font-weight:700}
+#chart{position:fixed;right:12px;bottom:46px;width:min(320px,46vw);z-index:2;background:var(--panel);padding:8px 10px;border-radius:10px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#chart .hd{font-weight:700;font-size:13px;margin-bottom:4px}
+#chart canvas{width:100%;height:120px;display:block}
+#chart .legend{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:4px}
+#chart .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+@media (max-width:760px){#chart{right:auto;left:12px;bottom:auto;top:56px;width:46vw}}
+#pick{padding:9px 10px;border:0;border-radius:10px;background:var(--panel);color:var(--ink);font-size:14px;max-width:210px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#card{display:none;position:fixed;left:12px;top:56px;width:min(260px,70vw);z-index:3;background:var(--panel);padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+body.sel #card{display:block}
+#card .x{position:absolute;top:6px;right:6px;padding:2px 8px;font-size:12px;background:#4b5563;box-shadow:none}
+#card .nm{font-weight:700;font-size:15px;padding-right:28px}
+#card .rl{opacity:.75;margin-bottom:4px}
+#card .st{background:rgba(91,75,213,.18);padding:4px 8px;border-radius:8px;margin:4px 0 6px}
+canvas{touch-action:none}
+@media (max-width:760px){body.sel #chart{display:none}}
+#hint{position:fixed;right:12px;bottom:12px;font-size:12px;opacity:.75;z-index:2;background:var(--panel);padding:6px 10px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -25,41 +49,55 @@ button.alt{background:#636e72}
   <button id="play">Tạm dừng</button>
   <button id="meet" class="alt">Họp ngay</button>
   <button id="speed" class="alt">Tốc độ x1</button>
+  <button id="zin" class="alt" title="Phóng to">＋</button><button id="zout" class="alt" title="Thu nhỏ">－</button>
+  <select id="pick"><option value="">Chọn nhân vật…</option></select>
 </div>
+<div id="title">Trung tâm Dữ liệu Lịch sử · Agent</div>
+<div id="stats"></div>
+<div id="chart"><div class="hd">Số lượng theo thời gian</div><canvas></canvas><div class="legend"></div></div>
+<div id="card"></div>
 <div id="log"></div>
-<div id="hint">Kéo chuột để xoay · Cuộn để phóng to</div>
+<div id="hint">Kéo để xoay · Cuộn/chụm để phóng to · Bấm vào nhân vật để xem gần</div>
 
 <script>
-// ---------- Nền và ánh sáng ----------
+// ================= Nền, ánh sáng, bóng đổ =================
 const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-const BG = dark ? 0x1b1d22 : 0xf4f1ea;
+const SKY = dark ? 0x0f1217 : 0xbfe3f5;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(BG);
-scene.fog = new THREE.Fog(BG, 60, 130);
-const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 300);
+scene.background = new THREE.Color(SKY);
+scene.fog = new THREE.Fog(SKY, 120, 240);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 400);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-const sun = new THREE.DirectionalLight(0xffffff, 0.6);
-sun.position.set(10, 25, 12);
+
+scene.add(new THREE.HemisphereLight(0xffffff, dark ? 0x223322 : 0x9a9a7a, 0.7));
+const sun = new THREE.DirectionalLight(0xfff4e0, 0.95);
+sun.position.set(18, 36, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 38, bottom: -38, near: 1, far: 140 });
 scene.add(sun);
 
-// ---------- Tiện ích hình khối ----------
-const M = c => new THREE.MeshLambertMaterial({ color: c });
-function box(w, h, d, c, x = 0, y = 0, z = 0, parent) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c));
+// ================= Tiện ích hình khối =================
+const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7, metalness: 0.05 }, o));
+function mesh(geo, mat, x = 0, y = 0, z = 0, parent = scene, shadow = true) {
+  const m = new THREE.Mesh(geo, mat);
   m.position.set(x, y, z);
-  (parent || scene).add(m);
+  m.castShadow = shadow;
+  m.receiveShadow = true;
+  parent.add(m);
   return m;
 }
-function sphere(r, c, x, y, z, parent) {
-  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), M(c));
-  m.position.set(x, y, z);
-  (parent || scene).add(m);
-  return m;
-}
+const box = (w, h, d, c, x = 0, y = 0, z = 0, parent = scene, o = {}) =>
+  mesh(new THREE.BoxGeometry(w, h, d), M(c, o), x, y, z, parent);
+const cyl = (rt, rb, h, c, x = 0, y = 0, z = 0, parent = scene, seg = 16, o = {}) =>
+  mesh(new THREE.CylinderGeometry(rt, rb, h, seg), M(c, o), x, y, z, parent);
+const sph = (r, c, x = 0, y = 0, z = 0, parent = scene, o = {}) =>
+  mesh(new THREE.SphereGeometry(r, 16, 12), M(c, o), x, y, z, parent);
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -69,110 +107,286 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-// Nhãn chữ luôn hướng về camera
-function label(text, { bg = 'rgba(255,255,255,0.95)', fg = '#222', size = 44, h = 1.0 } = {}) {
+// Nhãn chữ viên thuốc, luôn hướng về camera
+function label(text, { bg = 'rgba(255,255,255,0.96)', fg = '#1d2330', size = 44, h = 1.0 } = {}) {
   const cv = document.createElement('canvas');
   const ctx = cv.getContext('2d');
-  ctx.font = `600 ${size}px system-ui, sans-serif`;
-  cv.width = Math.ceil(ctx.measureText(text).width) + 40;
-  cv.height = size + 28;
-  ctx.font = `600 ${size}px system-ui, sans-serif`;
+  ctx.font = `700 ${size}px system-ui, sans-serif`;
+  cv.width = Math.ceil(ctx.measureText(text).width) + 44;
+  cv.height = size + 30;
+  ctx.font = `700 ${size}px system-ui, sans-serif`;
   ctx.fillStyle = bg;
-  roundRect(ctx, 0, 0, cv.width, cv.height, 18);
+  roundRect(ctx, 0, 0, cv.width, cv.height, cv.height / 2);
   ctx.fill();
   ctx.fillStyle = fg;
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 20, cv.height / 2 + 2);
+  ctx.fillText(text, 22, cv.height / 2 + 2);
   const tex = new THREE.CanvasTexture(cv);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
   sp.scale.set(h * cv.width / cv.height, h, 1);
   return sp;
 }
 
-// ---------- Mặt bằng: sàn, phòng, bàn họp ----------
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(46, 30), M(dark ? 0x2a2d35 : 0xe9e3d3));
-floor.rotation.x = -Math.PI / 2;
-scene.add(floor);
+// ================= Khuôn viên ngoài trời =================
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(170, 130), M(dark ? 0x1d2a1d : 0x8fc27a));
+grass.rotation.x = -Math.PI / 2;
+grass.receiveShadow = true;
+scene.add(grass);
+const pave = new THREE.Mesh(new THREE.PlaneGeometry(56, 40), M(dark ? 0x3a3d44 : 0xd9d3c3));
+pave.rotation.x = -Math.PI / 2;
+pave.position.y = 0.02;
+pave.receiveShadow = true;
+scene.add(pave);
 
+// Nền sàn tòa nhà (lớp bê tông dày)
+box(12.6, 0.3, 9.3, dark ? 0x555a64 : 0xd8cfbb, 0, 0.15, -17.5);
+box(11.7, 0.3, 9.3, dark ? 0x555a64 : 0xd8cfbb, 12.15, 0.15, -17.5);
+box(42.6, 0.3, 26.6, dark ? 0x555a64 : 0xd8cfbb, 0, 0.15, 0);
+
+// ================= Tường, cửa, cửa sổ =================
+const WALL = dark ? 0x5a5f6b : 0xf4efe3;
+const WH = 3.2, WT = 0.3, DOOR_TOP = 2.4;
+const WOOD = 0x8d6e63;
+
+// Tường từ (x0,z0) đến (x1,z1). gaps: danh sách [t0,t1] là vị trí cửa dọc theo tường.
+function wall(x0, z0, x1, z1, gaps = []) {
+  const horiz = Math.abs(z1 - z0) < 1e-6;
+  const a0 = horiz ? Math.min(x0, x1) : Math.min(z0, z1);
+  const a1 = horiz ? Math.max(x0, x1) : Math.max(z0, z1);
+  const fixed = horiz ? z0 : x0;
+  const put = (s0, s1, y, h) => {
+    const L = s1 - s0, c = (s0 + s1) / 2;
+    if (horiz) box(L, h, WT, WALL, c, y, fixed);
+    else box(WT, h, L, WALL, fixed, y, c);
+  };
+  let cur = a0;
+  for (const [g0, g1] of [...gaps].sort((p, q) => p[0] - q[0])) {
+    if (g0 > cur) put(cur, g0, WH / 2, WH);
+    put(g0, g1, (DOOR_TOP + WH) / 2, WH - DOOR_TOP); // lanh tô phía trên cửa
+    cur = g1;
+  }
+  if (cur < a1) put(cur, a1, WH / 2, WH);
+  for (const [g0, g1] of gaps) {
+    // khung cửa gỗ hai bên
+    const pst = 0.14;
+    const p1 = horiz ? [g0 + pst / 2, fixed] : [fixed, g0 + pst / 2];
+    const p2 = horiz ? [g1 - pst / 2, fixed] : [fixed, g1 - pst / 2];
+    box(pst, DOOR_TOP, WT + 0.06, WOOD, p1[0], DOOR_TOP / 2, p1[1]);
+    box(pst, DOOR_TOP, WT + 0.06, WOOD, p2[0], DOOR_TOP / 2, p2[1]);
+  }
+}
+
+// Cửa sổ kính dọc tường ngoài
+function windowsAlong(xs, z, face) {
+  xs.forEach(x => box(2.2, 1.5, 0.12, 0x9fd8f0, x, 1.9, z + face * (WT / 2 + 0.02), scene,
+    { roughness: 0.15, metalness: 0.2, emissive: 0x2a4f63, emissiveIntensity: 0.25 }));
+}
+
+// Khung nhà: cửa chính ở tường trước (z = +13), các cửa thông nhau bên trong
+wall(-21, -13, 21, -13, [[3.2, 5.2]]);
+wall(-6, -22, 6, -22);
+wall(-6, -22, -6, -13);
+wall(6, -22, 6, -13, [[-19.5, -16.5]]);
+wall(6, -22, 18, -22);
+wall(18, -22, 18, -13);
+wall(-21, 13, 21, 13, [[-3, 3]]);
+wall(-21, -13, -21, 13);
+wall(21, -13, 21, 13);
+wall(-6, -13, -6, 13, [[-10.15, -7.15], [-1.5, 1.5], [7.15, 10.15]]);
+wall(6, -13, 6, 13, [[-8, -5], [5, 8]]);
+wall(-21, -4.3, -6, -4.3);
+wall(-21, 4.3, -6, 4.3);
+wall(6, 0, 21, 0);
+// Cửa sổ
+windowsAlong([-16, -12, -8, 8, 12, 16], -13, -1);
+windowsAlong([-16, -12, -8, 8, 12, 16], 13, 1);
+[-9, -4, 4, 9].forEach(x => windowsAlong([x], 13, 1));
+windowsAlong([-3, 3], -22, -1);
+windowsAlong([9, 15], -22, -1);
+
+// ================= Phòng và nhãn =================
 function zone(x0, x1, z0, z1, color, title) {
   const p = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), M(color));
   p.rotation.x = -Math.PI / 2;
-  p.position.set((x0 + x1) / 2, 0.01, (z0 + z1) / 2);
+  p.position.set((x0 + x1) / 2, 0.31, (z0 + z1) / 2);
+  p.receiveShadow = true;
   scene.add(p);
-  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-  const wc = 0x8d8577;
-  box(x1 - x0, 0.25, 0.15, wc, cx, 0.12, z0);
-  box(x1 - x0, 0.25, 0.15, wc, cx, 0.12, z1);
-  box(0.15, 0.25, z1 - z0, wc, x0, 0.12, cz);
-  box(0.15, 0.25, z1 - z0, wc, x1, 0.12, cz);
-  const t = label(title, { size: 36, h: 0.9 });
-  t.position.set(cx, 3.6, z0 + 1);
+  const t = label(title, { size: 34, h: 0.85 });
+  t.position.set((x0 + x1) / 2, 3.9, z0 + 1.2);
   scene.add(t);
 }
-zone(-20, -6, -11, 11, dark ? 0x2d4a40 : 0xd9efe4, 'Phòng Tìm kiếm');
-zone(6, 20, -11, 11, dark ? 0x4a3030 : 0xf7dcd6, 'Phòng Kiểm duyệt & Ghi Excel');
 zone(-5, 5, -12, 12, dark ? 0x33304a : 0xe9e4f7, 'Phòng Điều phối & Họp');
 
-// Bàn họp tròn ở giữa
-const table = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.12, 28), M(0x8d6e63));
-table.position.y = 0.85;
-scene.add(table);
-const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.8, 12), M(0x5d4037));
-pedestal.position.y = 0.4;
-scene.add(pedestal);
+// Thảm họp
+const rug = new THREE.Mesh(new THREE.CircleGeometry(4.2, 36), M(dark ? 0x2a2440 : 0xc9b79c));
+rug.rotation.x = -Math.PI / 2;
+rug.position.y = 0.33;
+rug.receiveShadow = true;
+scene.add(rug);
 
-// Ghế: lưng ghế nằm phía sau (âm trục z local), ry là góc quay
+// Bàn họp tròn (mặt kính gỗ) và chân
+cyl(2.2, 2.2, 0.12, 0x8d6e63, 0, 0.85, 0, scene, 28, { roughness: 0.35 });
+cyl(0.35, 0.5, 0.8, 0x5d4037, 0, 0.4, 0, scene, 14);
+cyl(0.9, 0.9, 0.04, 0x37474f, 0, 0.45, 0, scene, 14, { metalness: 0.3 });
+
+// Bảng trắng ở phòng họp
+box(4.4, 2.2, 0.08, 0x37474f, 0, 1.9, -12.45, scene);
+box(4.1, 1.9, 0.06, 0xffffff, 0, 1.9, -12.4, scene, { roughness: 0.2 });
+box(2.6, 0.12, 0.3, 0x546e7a, 0, 0.9, -12.3, scene);
+// Biểu đồ đơn giản trên bảng
+[[-1.2, 1.2], [-0.6, 1.8], [0, 1.5], [0.6, 2.2]].forEach(([x, h], i) =>
+  box(0.3, h * 0.5, 0.05, [0x0984e3, 0x00b894, 0xfdcb6e, 0xe17055][i], x, 1.2 + h * 0.25, -12.34));
+
+// ================= Đồ nội thất và cây xanh =================
+function makeDesk(x, z) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  scene.add(g);
+  box(2.2, 0.08, 1.1, 0xd7b58e, 0, 0.78, 0, g, { roughness: 0.5 });
+  [[-1, -0.45], [1, -0.45], [-1, 0.45], [1, 0.45]].forEach(([px, pz]) => box(0.08, 0.78, 0.08, 0x4e342e, px, 0.39, pz, g));
+  box(0.7, 0.7, 0.9, 0x9e9e9e, 0.75, 0.4, 0, g, { metalness: 0.3 }); // hộc tủ
+  box(0.08, 0.3, 0.08, 0x2d3436, 0, 1.0, -0.25, g);
+  box(0.5, 0.06, 0.3, 0x2d3436, 0, 0.86, -0.25, g);
+  box(1.2, 0.75, 0.05, 0x1f272b, 0, 1.35, -0.25, g);
+  const screen = box(1.1, 0.65, 0.02, 0x74b9ff, 0, 1.35, -0.22, g, { emissive: 0x0d2a44, emissiveIntensity: 0.6 });
+  box(0.7, 0.02, 0.22, 0x3d4650, 0, 0.82, 0.1, g);
+  cyl(0.06, 0.06, 0.12, 0xffffff, 0.9, 0.86, -0.2, g);
+  cyl(0.1, 0.08, 0.12, 0xa0522d, -0.85, 0.84, -0.25, g);
+  sph(0.12, 0x3fa34d, -0.85, 0.98, -0.25, g);
+  return { screen };
+}
+
 function chair(x, z, ry) {
   const g = new THREE.Group();
   g.position.set(x, 0, z);
   g.rotation.y = ry;
   scene.add(g);
-  box(0.6, 0.08, 0.6, 0x2d3436, 0, 0.5, 0, g);
-  box(0.6, 0.7, 0.08, 0x2d3436, 0, 0.9, -0.28, g);
+  box(0.6, 0.09, 0.6, 0x2d3436, 0, 0.5, 0, g, { roughness: 0.5 });
+  box(0.6, 0.75, 0.08, 0x2d3436, 0, 0.9, -0.28, g);
+  cyl(0.03, 0.03, 0.45, 0x636e72, 0, 0.25, 0, g);
+  cyl(0.25, 0.25, 0.05, 0x636e72, 0, 0.03, 0, g, 6);
   return g;
 }
 
-// Bàn làm việc: màn hình quay về phía người ngồi (phía +z)
-function makeDesk(x, z) {
+function shelf(x, z, ry) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = ry;
+  scene.add(g);
+  box(2.0, 2.4, 0.5, 0x8d6e63, 0, 1.2, 0, g);
+  const cols = [0xe17055, 0x0984e3, 0x00b894, 0xfdcb6e, 0x6c5ce7, 0xd63031, 0x636e72];
+  for (let row = 0; row < 4; row++) {
+    for (let i = 0; i < 7; i++) {
+      box(0.12, 0.3 + ((i * 3 + row) % 3) * 0.06, 0.36, cols[(row * 7 + i) % cols.length],
+        -0.85 + i * 0.27, 0.3 + row * 0.55, 0.02, g);
+    }
+  }
+  return g;
+}
+
+function plant(x, z, s = 1) {
   const g = new THREE.Group();
   g.position.set(x, 0, z);
   scene.add(g);
-  box(2.2, 0.1, 1.1, 0xc9a27e, 0, 0.8, 0, g);
-  [[-1, -0.45], [1, -0.45], [-1, 0.45], [1, 0.45]].forEach(([px, pz]) => box(0.1, 0.8, 0.1, 0x5d4037, px, 0.4, pz, g));
-  box(1.1, 0.7, 0.05, 0x2d3436, 0, 1.3, -0.25, g);
-  const screen = box(1.0, 0.6, 0.02, 0x74b9ff, 0, 1.3, -0.22, g);
-  return { screen };
+  cyl(0.35 * s, 0.25 * s, 0.6 * s, 0xb5651d, 0, 0.3 * s, 0, g);
+  const greens = [0x2e8b57, 0x3fa34d, 0x5cb85c];
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+    sph(0.35 * s, greens[i % 3], Math.cos(a) * 0.28 * s, 0.85 * s + (i % 2) * 0.2 * s, Math.sin(a) * 0.28 * s, g);
+  }
+  sph(0.4 * s, 0x3fa34d, 0, 1.1 * s, 0, g);
+  return g;
 }
 
-// ---------- Nhân vật agent ----------
-const AGENT_CONFIG = [
-  { id: 'dp', name: 'Điều phối', color: 0x6c5ce7, home: [0, -9], desk: [0, -10.2] },
-  { id: 'tk1', name: 'Tìm kiếm', color: 0x00b894, home: [-13, -7], desk: [-13, -8.2] },
-  { id: 'tk2', name: 'Trích xuất', color: 0x0984e3, home: [-13, 5], desk: [-13, 3.8] },
-  { id: 'kd1', name: 'Kiểm duyệt', color: 0xd63031, home: [13, -7], desk: [13, -8.2] },
-  { id: 'gh1', name: 'Ghi Excel', color: 0xe17055, home: [13, 5], desk: [13, 3.8] },
-  { id: 'nk', name: 'Nhật ký', color: 0x636e72, home: [0, 9], desk: [0, 7.8] },
+function tree(x, z, s = 1) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  scene.add(g);
+  cyl(0.22 * s, 0.3 * s, 2.2 * s, 0x6d4c41, 0, 1.1 * s, 0, g);
+  sph(1.5 * s, 0x3a8d3a, 0, 3.1 * s, 0, g);
+  sph(1.1 * s, 0x4caf50, 0.8 * s, 3.7 * s, 0.3 * s, g);
+  sph(1.0 * s, 0x3a8d3a, -0.7 * s, 3.5 * s, -0.4 * s, g);
+  return g;
+}
+
+function cooler(x, z) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  scene.add(g);
+  box(0.6, 1.0, 0.6, 0xeceff1, 0, 0.5, 0, g);
+  cyl(0.22, 0.22, 0.6, 0x42a5f5, 0, 1.3, 0, g);
+  box(0.12, 0.05, 0.1, 0xd32f2f, 0.2, 0.7, 0.32, g);
+}
+
+// Cảnh trí trong các phòng
+shelf(-19.6, -6, Math.PI / 2);
+shelf(-19.6, 0, Math.PI / 2);
+shelf(19.6, -6, -Math.PI / 2);
+shelf(19.6, 6, -Math.PI / 2);
+plant(-19, -11, 1.1);
+plant(-19, 11, 1.1);
+plant(19, -11, 1.1);
+plant(19, 11, 1.1);
+plant(-4.2, 11, 0.9);
+plant(4.2, 11, 0.9);
+plant(-4.2, -11, 0.9);
+plant(5.3, -3, 0.9);
+cooler(-5.2, 6.4);
+// Bàn café nhỏ góc phòng Điều phối
+box(1.6, 0.9, 0.7, 0x5d4037, 4.2, 0.45, 5.4);
+cyl(0.2, 0.2, 0.35, 0xffffff, 4.0, 1.0, 5.4);
+box(0.5, 0.6, 0.4, 0x37474f, 4.5, 1.2, 5.2);
+
+// Cây ngoài trời
+[[-30, -10, 1.1], [-30, 10, 1.0], [30, -10, 1.1], [30, 10, 1.0],
+ [-14, -23, 1.2], [14, -23, 1.2], [-14, 23, 1.0], [14, 23, 1.0], [-34, 0, 1.3], [34, 0, 1.3]]
+  .forEach(([x, z, s]) => tree(x, z, s));
+
+// Đèn đường nhỏ hai bên lối vào
+[-6, 6].forEach(x => {
+  cyl(0.08, 0.1, 2.6, 0x37474f, x, 1.3, 16.5);
+  sph(0.3, 0xffe9a8, x, 2.8, 16.5, scene, { emissive: 0xffe9a8, emissiveIntensity: 0.9 });
+});
+
+// ================= Nhân vật agent =================
+// 5 phòng ban, mỗi phòng xử lý 1 file Excel riêng. seat = ghế của trưởng phòng ở bàn họp chung.
+const DEPTS = [
+  { name: 'Nhân vật', noun: 'nhân vật', file: 'nhan_vat.xlsx', pool: 460, color: 0x00b894, cx: -13.5, cz: -8.65, seat: 4, names: ['Nguyễn Văn An', 'Lê Thị Hoa', 'Phạm Quốc Bảo'], rect: [-20.8, -6.2, -12.8, -4.5] },
+  { name: 'Sự kiện', noun: 'sự kiện', file: 'su_kien.xlsx', pool: 380, color: 0xe17055, cx: -13.5, cz: 0, seat: 3, names: ['Trần Minh Tuấn', 'Vũ Thu Hà', 'Đặng Hữu Phước'], rect: [-20.8, -6.2, -4.1, 4.1] },
+  { name: 'Con đường', noun: 'con đường', file: 'con_duong.xlsx', pool: 150, color: 0xfdcb6e, cx: -13.5, cz: 8.65, seat: 2, names: ['Hoàng Gia Huy', 'Bùi Ngọc Lan', 'Ngô Thanh Sơn'], rect: [-20.8, -6.2, 4.5, 12.8] },
+  { name: 'Trận chiến', noun: 'trận chiến', file: 'tran_chien.xlsx', pool: 200, color: 0xd63031, cx: 13.5, cz: -6.5, seat: 5, names: ['Đỗ Khánh Linh', 'Võ Anh Khoa', 'Phan Thị Mai'], rect: [6.2, 20.8, -12.8, -0.2] },
+  { name: 'Địa danh', noun: 'địa danh', file: 'dia_danh.xlsx', pool: 250, color: 0x0984e3, cx: 13.5, cz: 6.5, seat: 1, names: ['Lý Hoàng Nam', 'Dương Bảo Ngọc', 'Huỳnh Tấn Phát'], rect: [6.2, 20.8, 0.2, 12.8] },
 ];
 const A = {};
 
 function makeAgent(cfg) {
   const g = new THREE.Group();
   scene.add(g);
-  const body = box(0.7, 0.9, 0.45, cfg.color, 0, 1.0, 0, g);
-  sphere(0.28, 0xf2c9a0, 0, 1.75, 0, g);
-  const hipL = new THREE.Group(); hipL.position.set(-0.18, 0.55, 0); g.add(hipL);
+  const skin = 0xf2c9a0;
+  box(0.72, 0.9, 0.46, cfg.color, 0, 1.0, 0, g);                 // áo
+  box(0.22, 0.08, 0.05, 0xffffff, 0, 1.45, 0.24, g);              // cổ áo
+  box(0.74, 0.1, 0.48, 0x2d3436, 0, 0.56, 0, g);                  // thắt lưng
+  sph(0.27, skin, 0, 1.78, 0, g);                                 // đầu
+  box(0.58, 0.16, 0.52, cfg.hair, 0, 1.98, -0.02, g);             // tóc
+  box(0.07, 0.07, 0.04, 0x222222, -0.09, 1.8, 0.26, g);           // mắt
+  box(0.07, 0.07, 0.04, 0x222222, 0.09, 1.8, 0.26, g);
+  const hipL = new THREE.Group(); hipL.position.set(-0.18, 0.8, 0); g.add(hipL);
   box(0.22, 0.8, 0.25, 0x2d3436, 0, -0.4, 0, hipL);
-  const hipR = new THREE.Group(); hipR.position.set(0.18, 0.55, 0); g.add(hipR);
+  box(0.24, 0.12, 0.32, 0x1e1e1e, 0, -0.84, 0.04, hipL);          // giày
+  const hipR = new THREE.Group(); hipR.position.set(0.18, 0.8, 0); g.add(hipR);
   box(0.22, 0.8, 0.25, 0x2d3436, 0, -0.4, 0, hipR);
+  box(0.24, 0.12, 0.32, 0x1e1e1e, 0, -0.84, 0.04, hipR);
   const shL = new THREE.Group(); shL.position.set(-0.5, 1.4, 0); g.add(shL);
   box(0.18, 0.7, 0.2, cfg.color, 0, -0.35, 0, shL);
+  sph(0.1, skin, 0, -0.75, 0, shL);                               // bàn tay
   const shR = new THREE.Group(); shR.position.set(0.5, 1.4, 0); g.add(shR);
   box(0.18, 0.7, 0.2, cfg.color, 0, -0.35, 0, shR);
-  const name = label(cfg.name, { size: 40, h: 0.9 });
-  name.position.set(0, 2.45, 0);
+  sph(0.1, skin, 0, -0.75, 0, shR);
+  const name = label(cfg.name, { size: 40, h: 0.85 });
+  name.position.set(0, 2.5, 0);
   g.add(name);
   g.position.set(cfg.home[0], 0, cfg.home[1]);
-  g.rotation.y = Math.PI; // nhìn về phía bàn (phía -z)
+  g.rotation.y = Math.PI;
   return {
     ...cfg, group: g, hipL, hipR, shL, shR, bubble: null,
     phase: 0, walking: false, seated: false, working: false, screen: null,
@@ -180,41 +394,85 @@ function makeAgent(cfg) {
   };
 }
 
-const AGENTS = AGENT_CONFIG.map(cfg => {
-  const a = makeAgent(cfg);
-  A[cfg.id] = a;
-  const d = makeDesk(cfg.desk[0], cfg.desk[1]);
-  a.screen = d.screen;
-  chair(cfg.home[0], cfg.home[1], Math.PI);
-  return a;
-});
-// Sáu ghế quanh bàn họp
-AGENTS.forEach((_, i) => {
-  const ang = i * Math.PI / 3;
-  const sx = 3.2 * Math.cos(ang), sz = 3.2 * Math.sin(ang);
+const AGENTS = [];
+const SEATS = [];
+for (let i = 0; i < 6; i++) {   // 6 ghế họp chung: Điều phối + 5 trưởng phòng
+  const ang = i * Math.PI / 3, sx = 3.2 * Math.cos(ang), sz = 3.2 * Math.sin(ang);
   chair(sx, sz, Math.atan2(-sx, -sz));
+  SEATS.push({ x: sx, z: sz, ang: Math.atan2(-sx, -sz) });
+}
+const ZC = dark ? [0x2d4a40, 0x4a3030, 0x2c3b52, 0x4a4430, 0x3a3350] : [0xd6eee2, 0xf7dcd6, 0xdde8f7, 0xf5eed2, 0xe6dff2];
+const ROLES = ['Trưởng phòng', 'Kiểm duyệt', 'Ghi file'];
+const HAIRS = [0x2d1b10, 0x1f1f1f, 0x5a3825];
+DEPTS.forEach((d, di) => {
+  const s = d.cx < 0 ? -1 : 1;
+  const pool = Math.round(d.pool * (0.85 + Math.random() * 0.3));
+  Object.assign(d, { s, pool, max: pool, total: 0, mile: 0, scans: 0, dups: 0, state: 'work', parked: false, ag: [], tx: d.cx, tz: d.cz + 2.2, fx: d.cx - s * 5.8, fz: d.cz + 3 });
+  zone(...d.rect, ZC[di], `Phòng ${d.name}`);
+  ROLES.forEach((role, i) => {
+    const hx = d.cx - s * 4.5 + i * s * 4.5, hz = d.cz - 1.0;   // trưởng phòng ngồi gần cửa
+    const a = makeAgent({ id: d.name + i, name: d.names[i], color: d.color, hair: HAIRS[(di + i) % 3], home: [hx, hz] });
+    a.full = `${d.names[i]} (${d.name} · ${role})`;
+    a.role = role; a.dept = d; a.workText = ['Đang tìm kiếm & trích xuất dữ liệu', 'Đang kiểm duyệt, loại mục trùng', 'Đang ghi vào file Excel'][i];
+    a.screen = makeDesk(hx, hz - 1.2).screen;
+    chair(hx, hz, Math.PI);
+    d.ag.push(a); AGENTS.push(a);
+  });
+  cyl(0.8, 0.8, 0.08, 0x8d6e63, d.tx, 0.8, d.tz, scene, 24);   // bàn họp nhỏ của phòng
+  cyl(0.12, 0.12, 0.5, 0x5d4037, d.tx, 0.55, d.tz);
+  box(0.9, 1.4, 0.6, 0x78909c, d.fx, 0.7, d.fz);               // tủ đựng file
+  box(0.7, 0.25, 0.02, 0x1b7f4b, d.fx, 1.0, d.fz + 0.31);
 });
+const dp = makeAgent({ id: 'dp', name: 'Nguyễn Thùy Dương', color: 0x6c5ce7, hair: 0x2d1b10, home: [0, -9] });
+dp.full = 'Nguyễn Thùy Dương (Điều phối)'; dp.role = 'Điều phối'; dp.workText = 'Đang điều phối công việc'; A.dp = dp;
+dp.screen = makeDesk(0, -10.2).screen;
+chair(0, -9, Math.PI);
+AGENTS.push(dp);
+// Phòng Giám đốc
+zone(-5.8, 5.8, -21.8, -13.4, dark ? 0x3a3326 : 0xf0e6d2, 'Phòng Giám đốc');
+const dir = makeAgent({ id: 'gd', name: 'Giám đốc Trần Thái Châu', color: 0x2f3640, hair: 0x6b6b6b, home: [0, -18] });
+dir.full = 'Trần Thái Châu (Giám đốc)'; dir.pname = 'Trần Thái Châu'; dir.role = 'Giám đốc'; dir.workText = 'Đang xem báo cáo các phòng'; A.gd = dir;
+box(0.1, 0.5, 0.05, 0xffc312, 0, 1.15, 0.24, dir.group);      // cà vạt vàng
+dir.screen = makeDesk(0, -19.2).screen;
+chair(0, -18, Math.PI);
+AGENTS.push(dir);
+shelf(-4.5, -21.4, 0); shelf(4.5, -21.4, 0);
+plant(-5, -14.5, 1); plant(5.3, -21, 1);
+box(2.2, 0.55, 0.9, 0x546e7a, -3.5, 0.55, -15.6); box(2.2, 0.6, 0.2, 0x546e7a, -3.5, 1.0, -16.1);   // sofa
+box(2.4, 1.2, 0.06, 0x8d6e63, 0, 2.2, -21.8); box(2.2, 1.0, 0.05, 0xb3cde0, 0, 2.2, -21.76);        // tranh
+// Phòng Phó Giám đốc
+zone(6.4, 17.6, -21.8, -13.4, dark ? 0x35303f : 0xe9ddf3, 'Phòng Phó Giám đốc');
+const dep = makeAgent({ id: 'pg', name: 'Phó Giám đốc Đoàn Thị Bảo Ngọc', color: 0x8e44ad, hair: 0x1f1f1f, home: [12, -18] });
+dep.full = 'Đoàn Thị Bảo Ngọc (Phó Giám đốc)'; dep.pname = 'Đoàn Thị Bảo Ngọc'; dep.role = 'Phó Giám đốc'; dep.workText = 'Đang xem báo cáo, phối hợp các phòng'; A.pg = dep;
+box(0.1, 0.5, 0.05, 0xdfe6e9, 0, 1.15, 0.24, dep.group);      // cà vạt bạc
+dep.screen = makeDesk(12, -19.2).screen;
+chair(12, -18, Math.PI);
+AGENTS.push(dep);
+shelf(8.8, -21.4, 0); shelf(15.2, -21.4, 0);
+plant(17, -14.5, 1); plant(7, -21, 1);
+box(2.2, 0.55, 0.9, 0x6d597a, 15.4, 0.55, -15.6); box(2.2, 0.6, 0.2, 0x6d597a, 15.4, 1.0, -16.1);   // sofa
+box(2.4, 1.2, 0.06, 0x8d6e63, 12, 2.2, -21.8); box(2.2, 1.0, 0.05, 0xd7c4e6, 12, 2.2, -21.76);        // tranh
 
 function setBubble(a, text) {
+  a.sayText = text || '';
   if (a.bubble) { a.group.remove(a.bubble); a.bubble = null; }
   if (!text) return;
   a.bubble = label(text, { bg: '#fff8e1', size: 34, h: 0.8 });
-  a.bubble.position.set(0, 3.0, 0);
+  a.bubble.position.set(0, 3.1, 0);
   a.group.add(a.bubble);
 }
 
-// ---------- Nhật ký ----------
+// ================= Nhật ký =================
 const logEl = document.getElementById('log');
 function logLine(text) {
   const d = document.createElement('div');
   d.textContent = `${new Date().toLocaleTimeString('vi-VN')}  ${text}`;
   logEl.prepend(d);
-  while (logEl.children.length > 60) logEl.lastChild.remove();
+  while (logEl.children.length > 100) logEl.lastChild.remove();
 }
 
-// ---------- Nhiệm vụ (task) ----------
+// ================= Nhiệm vụ (task) =================
 const startOnce = t => { if (t.start && !t._s) { t._s = true; t.start(); } };
-
 const Log = text => ({ update() { logLine(text); return true; } });
 const Wait = dur => { let t = 0; return { update(dt) { t += dt; return t >= dur; } }; };
 const Say = (a, text, dur) => {
@@ -250,25 +508,26 @@ const Face = (a, ang) => ({ update() { a.group.rotation.y = ang; return true; } 
 const Sit = a => ({ update() { a.seated = true; a.walking = false; a.group.position.y = 0.45; return true; } });
 const Stand = a => ({ update() { a.seated = false; a.group.position.y = 0; return true; } });
 
-// Bàn giao: tờ giấy bay theo cung từ người này sang người kia
+// Bàn giao: tài liệu bay theo cung từ người này sang người kia
 const paperGeo = new THREE.BoxGeometry(0.55, 0.03, 0.4);
 const Pass = (from, to, text, dur) => {
-  let t = 0, mesh = null, p0, p1;
+  let t = 0, m = null, p0, p1;
   return {
     start() {
       const f = from.group.position, g = to.group.position;
       p0 = new THREE.Vector3(f.x, 1.3, f.z);
       p1 = new THREE.Vector3(g.x, 1.3, g.z);
-      mesh = new THREE.Mesh(paperGeo, M(0xffffff));
-      scene.add(mesh);
-      logLine(`${from.name} → ${to.name}: ${text}`);
+      m = new THREE.Mesh(paperGeo, M(0xfafafa));
+      m.castShadow = true;
+      scene.add(m);
+      logLine(`${from.full || from.name} → ${to.name}: ${text}`);
     },
     update(dt) {
       t += dt;
       const u = Math.min(1, t / dur);
-      mesh.position.lerpVectors(p0, p1, u);
-      mesh.position.y += Math.sin(u * Math.PI) * 1.0;
-      if (u >= 1) { scene.remove(mesh); return true; }
+      m.position.lerpVectors(p0, p1, u);
+      m.position.y += Math.sin(u * Math.PI) * 1.0;
+      if (u >= 1) { scene.remove(m); return true; }
       return false;
     }
   };
@@ -299,159 +558,340 @@ const Parallel = (...ts) => ({
   }
 });
 
-// ---------- Kịch bản ----------
-function* meetingCore() {
-  yield Log('Điều phối triệu tập họp nhanh');
-  yield Parallel(...AGENTS.map((a, i) => {
-    const ang = i * Math.PI / 3;
-    const sx = 3.2 * Math.cos(ang), sz = 3.2 * Math.sin(ang);
-    return Seq(Stand(a), Move(a, sx, sz), Face(a, Math.atan2(-sx, -sz)), Sit(a));
-  }));
-  const lines = [
-    [A.dp, 'Báo cáo nhanh: mục tiêu 25 mục hôm nay.'],
-    [A.tk1, 'Đã quét xong, giữ 3 trang tin cậy.'],
-    [A.tk2, 'Trích xuất 4 mục, có đoạn trích nguyên văn.'],
-    [A.kd1, 'Kiểm duyệt: đạt 4, loại 2 trùng tên.'],
-    [A.gh1, 'Ghi Excel sẵn sàng, có sao lưu.'],
-    [A.nk, 'Nhật ký đầy đủ nguồn từng mục.'],
-  ];
-  for (const [a, text] of lines) yield Say(a, text, 2.2);
-  yield Log('Họp xong, nhân viên trở về chỗ.');
-  yield Parallel(...AGENTS.map(a => Seq(Stand(a), Move(a, a.home.x, a.home.z), Face(a, Math.PI))));
+// ================= Tiến độ & HUD =================
+const BATCH = 100;
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const sumTotal = () => DEPTS.reduce((s, d) => s + d.total, 0);
+const allDone = () => DEPTS.every(d => d.state === 'done');
+const meet = { req: false, closed: false };   // yêu cầu họp toàn phòng ban
+
+const statsEl = document.getElementById('stats');
+function updateStats() {
+  const rows = DEPTS.map(d => `<div class="row"><span>${d.name}</span><b>${d.total}${d.state === 'done' ? ' ✓' : ''}</b></div>` +
+    `<div class="bar sm"><i style="width:${d.state === 'done' ? 100 : d.total % BATCH}%"></i></div>`).join('');
+  const run = DEPTS.filter(d => d.state === 'work').length;
+  if (typeof renderChart === 'function' && typeof cctx !== 'undefined') renderChart();
+  statsEl.innerHTML = `<div class="hd">${allDone() ? 'Hoàn tất: mọi phòng hết mục mới' : `${run} phòng chạy song song`}</div>` +
+    `<div class="sub">Tổng ${sumTotal()} mục · mỗi phòng 1 file</div>${rows}`;
+}
+function setFileLabel(d) {
+  if (d.fl) { scene.remove(d.fl); d.fl.material.map.dispose(); d.fl.material.dispose(); }
+  d.fl = label(`${d.file} · ${d.total} dòng`, { bg: '#1b7f4b', fg: '#ffffff', size: 30, h: 0.6 });
+  d.fl.position.set(d.fx, 2.1, d.fz);
+  scene.add(d.fl);
 }
 
-function* cycle() {
-  const dp = A.dp, t1 = A.tk1, t2 = A.tk2, k = A.kd1, g = A.gh1, n = A.nk;
-  yield Log('— Lượt mới: nhóm Nhân vật, mục tiêu 25 mục —');
+// ================= Kịch bản =================
+const Do = fn => ({ update() { fn(); return true; } });
+const WaitUntil = fn => ({ update() { return fn(); } });
 
-  // Điều phối giao việc cho Tìm kiếm
-  yield Move(dp, -11, -4);
-  yield Say(dp, 'Tìm kiếm, quét nguồn tin cậy nhé.', 2.5);
-  yield Move(dp, 0, -9);
-  yield Face(dp, Math.PI);
+// Trưởng phòng đi họp chung qua cửa phòng mình, rồi về
+const goSeat = d => { const h = d.ag[0], st = SEATS[d.seat];
+  return Seq(Stand(h), Move(h, d.s * 7.2, d.cz), Move(h, d.s * 4.8, d.cz), Move(h, st.x, st.z), Face(h, st.ang), Sit(h)); };
+const goHome = d => { const h = d.ag[0];
+  return Seq(Stand(h), Move(h, d.s * 4.8, d.cz), Move(h, d.s * 7.2, d.cz), Move(h, h.home.x, h.home.z), Face(h, Math.PI)); };
 
-  // Tìm kiếm làm việc rồi chuyển trang nguồn cho Trích xuất
-  yield Move(t1, -13, -7);
-  yield Face(t1, Math.PI);
-  yield Sit(t1);
-  yield Work(t1, 4);
-  yield Stand(t1);
-  yield Log('Tìm kiếm: quét 9 truy vấn, giữ 3 trang tin cậy');
-  yield Move(t2, -9, -2);
-  yield Pass(t1, t2, '3 trang nguồn', 1.6);
-  yield Say(t2, 'Đọc ngay, lấy 4 mục.', 2);
-  yield Move(t2, -13, 5);
-  yield Face(t2, Math.PI);
-  yield Sit(t2);
-  yield Work(t2, 4);
-  yield Stand(t2);
-  yield Log('Trích xuất: 4 mục có đoạn trích nguyên văn');
+function* maybeMeet(d) {
+  if (!meet.req) return;
+  yield goSeat(d);
+  d.parked = true;
+  yield WaitUntil(() => !meet.req);
+  d.parked = false;
+  yield goHome(d);
+}
 
-  // Chuyển sang Kiểm duyệt
-  yield Move(t2, 4, 0);
-  yield Move(k, 6, -1);
-  yield Pass(t2, k, '4 mục cần kiểm duyệt', 1.6);
-  yield Move(k, 13, -7);
-  yield Face(k, Math.PI);
+// Một lượt của phòng: tìm kiếm → kiểm duyệt → ghi file
+function* cycle(d) {
+  const [h, k, g] = d.ag, F = `[${d.name}] `;
+  const ok = Math.max(1, Math.min(d.pool, Math.round(rnd(8, 14) * (0.35 + 0.65 * d.pool / d.max))));
+  const dup = rnd(0, 3), ext = ok + dup, qs = rnd(7, 12), src = rnd(3, 5);
+  yield Sit(h);
+  yield Say(h, `Quét ${d.noun}, ${qs} truy vấn.`, 1.5);
+  yield Work(h, 4);
+  yield Log(`${F}Tìm kiếm: quét ${qs} truy vấn, giữ ${src} trang tin cậy`);
+  yield Work(h, 3);
+  yield Stand(h);
+  yield Log(`${F}Trích xuất: ${ext} mục có đoạn trích nguyên văn`);
+  yield Pass(h, k, `${ext} mục cần kiểm duyệt`, 1.6);
   yield Sit(k);
-  yield Say(k, 'Loại 2 mục trùng, đạt 4.', 2);
+  yield Say(k, `Loại ${dup} trùng, đạt ${ok}.`, 1.8);
   yield Work(k, 3);
   yield Stand(k);
-  yield Log('Kiểm duyệt: loại 2 (trùng tên), đạt 4');
-
-  // Chuyển sang Ghi Excel
-  yield Move(k, 8, 1);
-  yield Move(g, 10, 2);
-  yield Pass(k, g, '4 mục đạt', 1.6);
-  yield Move(g, 13, 5);
-  yield Face(g, Math.PI);
+  yield Log(`${F}Kiểm duyệt: loại ${dup} (trùng tên), đạt ${ok}`);
+  yield Pass(k, g, `${ok} mục đạt`, 1.6);
   yield Sit(g);
   yield Work(g, 3);
   yield Stand(g);
-  yield Log('Ghi Excel: thêm 4 dòng, đã sao lưu bản cũ');
-
-  // Nhật ký
-  yield Move(g, 4, 5);
-  yield Move(n, 2, 6);
-  yield Pass(g, n, 'Danh sách 4 dòng', 1.6);
-  yield Move(n, 0, 9);
-  yield Face(n, Math.PI);
-  yield Sit(n);
-  yield Work(n, 2);
-  yield Stand(n);
-  yield Log('Nhật ký: ghi nguồn đầy đủ cho 4 dòng');
-
-  // Họp cuối lượt rồi chờ lượt sau
-  yield* meetingCore();
-  yield Wait(3);
+  yield Do(() => { d.pool -= ok; d.total += ok; d.dups += dup; d.scans++; setFileLabel(d); updateStats(); });
+  yield Log(`${F}Ghi ${d.file}: thêm ${ok} dòng, đã sao lưu bản cũ (tổng ${d.total})`);
 }
 
-// ---------- Bộ chạy kịch bản: ngăn xếp để chèn cuộc họp ngay ----------
+// Phòng tự họp nhỏ tại phòng mình mỗi khi đủ thêm 100 dòng
+function* miniMeeting(d) {
+  yield Log(`[${d.name}] Đủ ${d.mile * BATCH} dòng, cả phòng tự họp`);
+  const spots = [[-1.4, 0.4], [0, -1.4], [1.4, 0.4]];
+  const order = [...d.ag].sort((a, b) => a.home.x - b.home.x);
+  yield Parallel(...order.map((a, i) => {
+    const px = d.tx + spots[i][0], pz = d.tz + spots[i][1];
+    return Seq(Stand(a), Move(a, px, pz), Face(a, Math.atan2(d.tx - px, d.tz - pz)));
+  }));
+  yield Say(d.ag[0], `${d.name}: đủ ${d.total} dòng rồi.`, 2.2);
+  yield Say(d.ag[1], `Đã loại ${d.dups} mục trùng.`, 2.2);
+  yield Say(d.ag[2], `${d.file} có ${d.total} dòng.`, 2.2);
+  yield Parallel(...d.ag.map(a => Seq(Stand(a), Move(a, a.home.x, a.home.z), Face(a, Math.PI))));
+}
+
+function* deptMain(d, di) {
+  yield Wait(di * 0.8);
+  while (d.pool > 0) {
+    yield* maybeMeet(d);
+    yield* cycle(d);
+    if (Math.floor(d.total / BATCH) > d.mile) { d.mile = Math.floor(d.total / BATCH); yield* miniMeeting(d); }
+  }
+  d.state = 'done'; updateStats();
+  yield Log(`[${d.name}] Hết mục mới, ${d.file} có ${d.total} dòng.`);
+}
+
+// Họp toàn phòng ban: khi bấm "Họp ngay", lúc mở màn và khi mọi phòng đã xong
+function* meetingThread() {
+  yield Sit(dir); yield Sit(dep);
+  yield Do(() => { dir.working = true; dep.working = true; });
+  while (true) {
+    yield WaitUntil(() => meet.req || (allDone() && !meet.closed));
+    if (!meet.req) { meet.req = true; meet.closed = true; }
+    yield WaitUntil(() => DEPTS.every(d => d.parked || d.state === 'done'));
+    const idle = DEPTS.filter(d => d.state === 'done');
+    const start = sumTotal() === 0;
+    yield Log(allDone() ? 'Họp tổng kết: mọi phòng đã hết mục mới' : start ? 'Họp mở màn: 5 phòng, mỗi phòng xử lý 1 file' : 'Họp toàn phòng ban (các trưởng phòng)');
+    yield Parallel(Seq(Stand(dp), Move(dp, SEATS[0].x, SEATS[0].z), Face(dp, SEATS[0].ang), Sit(dp)),
+      Seq(Do(() => { dir.working = false; }), Stand(dir), Move(dir, 3.8, -15), Move(dir, 3.8, -11.5), Move(dir, 3.8, -8), Move(dir, 0, -4.6), Face(dir, 0)),
+      Seq(Do(() => { dep.working = false; }), Stand(dep), Move(dep, 7, -18), Move(dep, 4.7, -18), Move(dep, 4.7, -15), Move(dep, 4.7, -11.5), Move(dep, 4.7, -8), Move(dep, 3.2, -4.7), Face(dep, Math.atan2(-3.2, 4.7))),
+      ...idle.map(goSeat));
+    yield Say(dp, start ? 'Năm phòng, năm file, làm cùng lúc!' : `Tổng ${sumTotal()} mục từ ${DEPTS.length} phòng.`, 2.4);
+    for (const d of DEPTS) yield Say(d.ag[0], start ? `${d.file}: sẵn sàng.` : `${d.name}: ${d.total} dòng${d.state === 'done' ? ', hết mục' : ''}.`, 2);
+    yield Say(dep, start ? 'Mình sẽ phối hợp các phòng.' : allDone() ? 'Các phòng đều hoàn tất.' : `Phối hợp tốt, đã ${sumTotal()} mục.`, 2.4);
+    yield Say(dir, start ? 'Chúc các phòng làm việc hiệu quả!' : allDone() ? 'Cảm ơn cả nhà, hoàn thành tốt!' : 'Tốt lắm, các phòng cứ tiếp tục.', 2.6);
+    meet.req = false;
+    yield Log('Họp xong, các trưởng phòng về phòng.');
+    yield Parallel(Seq(Stand(dp), Move(dp, dp.home.x, dp.home.z), Face(dp, Math.PI)),
+      Seq(Stand(dir), Move(dir, 3.8, -8), Move(dir, 3.8, -11.5), Move(dir, 3.8, -15), Move(dir, 0, -18), Face(dir, Math.PI), Sit(dir), Do(() => { dir.working = true; })),
+      Seq(Stand(dep), Move(dep, 4.7, -8), Move(dep, 4.7, -11.5), Move(dep, 4.7, -15), Move(dep, 4.7, -18), Move(dep, 7, -18), Move(dep, 12, -18), Face(dep, Math.PI), Sit(dep), Do(() => { dep.working = true; })),
+      ...idle.map(goHome));
+    if (allDone()) {
+      yield Log(`Không còn mục mới ở mọi phòng. Tổng cộng ${sumTotal()} mục. Dừng.`);
+      yield Say(dp, 'Hết mục mới rồi, nghỉ thôi!', 4);
+    }
+  }
+}
+DEPTS.forEach(setFileLabel);
+
+// ================= Bộ chạy kịch bản =================
 let paused = false;
 let speed = 1;
-const stack = [];
+// ================= Biểu đồ số lượng theo thời gian =================
+const chartBox = document.getElementById('chart');
+const cv = chartBox.querySelector('canvas'), cctx = cv.getContext('2d'), legendEl = chartBox.querySelector('.legend');
+const hex = c => '#' + c.toString(16).padStart(6, '0');
+const fmtT = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const series = [];
+let simT = 0, lastSample = -99, sampledEnd = false;
+function renderChart() {
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth || 300, H = cv.clientHeight || 120;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cctx.clearRect(0, 0, W, H);
+  const now = DEPTS.map(d => d.total), pts = [...series, { t: simT, v: now }];
+  const L = 32, R = 6, T = 6, B = 16, maxT = Math.max(60, simT);
+  const maxV = Math.max(100, Math.ceil(Math.max(...pts.map(p => Math.max(...p.v))) / 100) * 100);
+  const X = t => L + t / maxT * (W - L - R), Y = v => T + (1 - v / maxV) * (H - T - B);
+  const ink = getComputedStyle(document.body).color;
+  cctx.font = '10px system-ui, sans-serif'; cctx.fillStyle = ink; cctx.strokeStyle = 'rgba(128,128,128,.3)'; cctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const v = maxV * i / 4, y = Y(v);
+    cctx.beginPath(); cctx.moveTo(L, y); cctx.lineTo(W - R, y); cctx.stroke();
+    cctx.textAlign = 'right'; cctx.fillText(Math.round(v), L - 4, y + 3);
+  }
+  cctx.textAlign = 'left'; cctx.fillText('0:00', L, H - 3);
+  cctx.textAlign = 'right'; cctx.fillText(fmtT(maxT), W - R, H - 3);
+  DEPTS.forEach((d, i) => {
+    cctx.beginPath(); cctx.strokeStyle = hex(d.color); cctx.lineWidth = 2;
+    pts.forEach((p, k) => k ? cctx.lineTo(X(p.t), Y(p.v[i])) : cctx.moveTo(X(p.t), Y(p.v[i])));
+    cctx.stroke();
+  });
+  legendEl.innerHTML = DEPTS.map(d => `<span><i style="background:${hex(d.color)}"></i>${d.name} <b>${d.total}</b></span>`).join('');
+}
+function sampleChart() {
+  if (sampledEnd || simT - lastSample < 6) return;
+  lastSample = simT;
+  series.push({ t: simT, v: DEPTS.map(d => d.total) });
+  if (allDone()) sampledEnd = true;
+  renderChart();
+}
+addEventListener('resize', renderChart);
+
+const threads = [];
+function spawn(gen) { threads.push({ gen, task: null, done: false }); }
+function stepThread(th, dt) {
+  if (th.done) return;
+  if (!th.task) {
+    const r = th.gen.next();
+    if (r.done) { th.done = true; return; }
+    th.task = r.value;
+    startOnce(th.task);
+  }
+  if (th.task.update(dt)) th.task = null;
+}
 function runFrame(dt) {
   if (paused) return;
-  if (stack.length === 0) stack.push({ gen: cycle(), task: null });
-  const top = stack[stack.length - 1];
-  if (!top.task) {
-    const r = top.gen.next();
-    if (r.done) { stack.pop(); return; }
-    top.task = r.value;
-    startOnce(top.task);
-  }
-  if (top.task.update(dt * speed)) top.task = null;
+  simT += dt * speed;
+  for (const th of threads) stepThread(th, dt * speed);
+  sampleChart();
 }
-function* meetingButton() { yield* meetingCore(); }
+meet.req = true;   // mở màn bằng một cuộc họp
+DEPTS.forEach((d, i) => spawn(deptMain(d, i)));
+spawn(meetingThread());
 
-// ---------- Nút điều khiển ----------
+
+// ================= Nút điều khiển =================
 const playBtn = document.getElementById('play');
 playBtn.onclick = () => {
   paused = !paused;
   playBtn.textContent = paused ? 'Tiếp tục' : 'Tạm dừng';
 };
 document.getElementById('meet').onclick = () => {
-  stack.push({ gen: meetingButton(), task: null });
+  meet.req = true;
   paused = false;
   playBtn.textContent = 'Tạm dừng';
 };
 const speedBtn = document.getElementById('speed');
 speedBtn.onclick = () => {
-  speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
+  speed = speed >= 8 ? 1 : speed * 2;
   speedBtn.textContent = `Tốc độ x${speed}`;
 };
 
-// ---------- Camera xoay và phóng to ----------
-let theta = 0.6, phi = 0.9, radius = 40;
-const target = new THREE.Vector3(0, 0, 0);
+// ================= Camera =================
+let theta = 0.6, phi = 0.95, radius = 48, radiusGoal = 48, overviewR = 48;
+const target = new THREE.Vector3(0, 0, -3), HOME = new THREE.Vector3(0, 0, -3), tmpV = new THREE.Vector3();
+let sel = null;   // nhân vật đang được chọn
 function updateCam() {
+  if (sel) { const p = sel.group.position; tmpV.set(p.x, p.y + 1.2, p.z); } else tmpV.copy(HOME);
+  target.lerp(tmpV, 0.12);
+  radius += (radiusGoal - radius) * 0.1;
   camera.position.set(
     target.x + radius * Math.sin(phi) * Math.sin(theta),
-    radius * Math.cos(phi),
+    target.y + radius * Math.cos(phi),
     target.z + radius * Math.sin(phi) * Math.cos(theta)
   );
   camera.lookAt(target);
 }
-let dragging = false, lx = 0, ly = 0;
-renderer.domElement.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
-addEventListener('pointerup', () => { dragging = false; });
-addEventListener('pointermove', e => {
-  if (!dragging) return;
-  theta -= (e.clientX - lx) * 0.005;
-  phi = Math.min(1.35, Math.max(0.3, phi - (e.clientY - ly) * 0.005));
-  lx = e.clientX; ly = e.clientY;
+const zoomBy = f => { radiusGoal = Math.min(80, Math.max(sel ? 3 : 20, radiusGoal * f)); };
+document.getElementById('zin').onclick = () => zoomBy(0.75);
+document.getElementById('zout').onclick = () => zoomBy(1.33);
+
+// ---- Chọn nhân vật: bấm vào nhân vật hoặc chọn trong danh sách ----
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const groupOf = new Map(AGENTS.map(a => [a.group, a]));
+const agentGroups = AGENTS.map(a => a.group);
+function hit(x, y) {
+  ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  for (const h of ray.intersectObjects(agentGroups, true)) {
+    let o = h.object;
+    while (o && !groupOf.has(o)) o = o.parent;
+    if (o) return groupOf.get(o);
+  }
+  return null;
+}
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.95, 40), new THREE.MeshBasicMaterial({ color: 0xffd32a, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+ring.rotation.x = -Math.PI / 2; ring.visible = false; scene.add(ring);
+const cardEl = document.getElementById('card'), pickEl = document.getElementById('pick');
+function selectAgent(a) {
+  if (a && !sel) overviewR = radiusGoal;
+  if (a) radiusGoal = Math.min(radiusGoal, 9);
+  if (!a && sel) radiusGoal = Math.min(80, Math.max(20, overviewR));
+  sel = a;
+  document.body.classList.toggle('sel', !!a);
+  pickEl.value = a ? a.id : '';
+  renderCard();
+}
+function statusOf(a) {
+  const p = a.group.position, d = a.dept;
+  if (a.sayText) return `Đang nói: “${a.sayText}”`;
+  if (a.working) return a.workText || 'Đang làm việc';
+  if (a.walking) return 'Đang di chuyển';
+  if (Math.hypot(p.x, p.z) < 6) return 'Đang họp toàn phòng ban';
+  if (d && Math.hypot(p.x - d.tx, p.z - d.tz) < 2.6) return 'Đang họp nhóm trong phòng';
+  return a.seated ? 'Đang ngồi tại bàn' : 'Đang đứng chờ';
+}
+function renderCard() {
+  if (!sel) return;
+  const a = sel, d = a.dept;
+  const info = d
+    ? `<div>File <b>${d.file}</b>: <b>${d.total}</b> dòng</div><div>Đã loại trùng ${d.dups} mục · ${d.scans} lượt quét</div><div>Phòng ${d.state === 'done' ? 'đã hết mục mới' : 'đang xử lý'}</div>`
+    : `<div>Tổng <b>${sumTotal()}</b> dòng từ ${DEPTS.length} phòng</div>` + DEPTS.map(x => `<div>${x.name}: ${x.total}${x.state === 'done' ? ' ✓' : ''}</div>`).join('');
+  cardEl.innerHTML = `<button class="x">✕</button><div class="nm">${a.pname || a.name}</div><div class="rl">${a.role}${d ? ' · Phòng ' + d.name : ''}</div><div class="st">${statusOf(a)}</div>${info}`;
+}
+cardEl.onclick = e => { if (e.target.classList && e.target.classList.contains('x')) selectAgent(null); };
+function addGroup(title, list) {
+  const g = document.createElement('optgroup'); g.label = title;
+  list.forEach(a => { const o = document.createElement('option'); o.value = a.id; o.textContent = `${a.pname || a.name} · ${a.role}`; g.appendChild(o); });
+  pickEl.appendChild(g);
+}
+addGroup('Lãnh đạo', [dir, dep, dp]);
+DEPTS.forEach(d => addGroup(`Phòng ${d.name}`, d.ag));
+pickEl.onchange = () => selectAgent(AGENTS.find(a => a.id === pickEl.value) || null);
+addEventListener('keydown', e => { if (e.key === 'Escape') selectAgent(null); });
+let cardT = 0;
+function updateSel(dt) {
+  ring.visible = !!sel;
+  if (sel) {
+    const p = sel.group.position;
+    ring.position.set(p.x, 0.36, p.z);
+    ring.scale.setScalar(1 + 0.12 * Math.sin(clock * 5));
+  }
+  cardT += dt;
+  if (cardT > 0.25) { cardT = 0; renderCard(); }
+}
+
+// ---- Xoay (kéo), phóng to (cuộn / chụm hai ngón), bấm để chọn ----
+const cvs = renderer.domElement, ptrs = new Map();
+let moved = 0, pinchD = 0;
+cvs.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 1) moved = 0;
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinchD = Math.hypot(a.x - b.x, a.y - b.y); }
 });
-renderer.domElement.addEventListener('wheel', e => {
-  radius = Math.min(70, Math.max(18, radius + e.deltaY * 0.02));
-  e.preventDefault();
-}, { passive: false });
+addEventListener('pointerup', e => {
+  const had = ptrs.delete(e.pointerId);
+  if (had && ptrs.size === 0 && e.target === cvs && moved < 6) {
+    const a = hit(e.clientX, e.clientY);
+    if (a) selectAgent(a); else if (sel) selectAgent(null);
+  }
+});
+addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); });
+addEventListener('pointermove', e => {
+  const p = ptrs.get(e.pointerId);
+  if (!p) { if (e.target === cvs && ptrs.size === 0) cvs.style.cursor = hit(e.clientX, e.clientY) ? 'pointer' : ''; return; }
+  const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  p.x = e.clientX; p.y = e.clientY;
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchD && d) zoomBy(pinchD / d);
+    pinchD = d;
+    return;
+  }
+  theta -= dx * 0.005;
+  phi = Math.min(1.4, Math.max(0.3, phi - dy * 0.005));
+});
+cvs.addEventListener('wheel', e => { zoomBy(1 + e.deltaY * 0.0012); e.preventDefault(); }, { passive: false });
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
 
-// ---------- Hoạt hình nhân vật ----------
+// ================= Hoạt hình =================
 let clock = 0;
 function animateAgents(dt) {
   for (const a of AGENTS) {
@@ -475,8 +915,9 @@ function animateAgents(dt) {
   }
 }
 
-// ---------- Vòng lặp ----------
-logLine('Phòng ban sẵn sàng. Nhấn "Họp ngay" để triệu tập cuộc họp.');
+// ================= Vòng lặp =================
+logLine('Trung tâm tự vận hành: 5 phòng ban xử lý song song, mỗi phòng 1 file, đủ 100 dòng thì tự họp.');
+updateStats();
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
@@ -486,6 +927,7 @@ function loop(now) {
   runFrame(dt);
   animateAgents(dt);
   updateCam();
+  updateSel(dt);
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }
