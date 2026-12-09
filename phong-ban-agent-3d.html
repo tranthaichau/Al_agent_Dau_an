@@ -145,7 +145,7 @@ function makeDesk(x, z) {
 }
 
 // ---------- Nhân vật agent ----------
-const AGENTS = [
+const AGENT_CONFIG = [
   { id: 'dp', name: 'Điều phối', color: 0x6c5ce7, home: [0, -9], desk: [0, -10.2] },
   { id: 'tk1', name: 'Tìm kiếm', color: 0x00b894, home: [-13, -7], desk: [-13, -8.2] },
   { id: 'tk2', name: 'Trích xuất', color: 0x0984e3, home: [-13, 5], desk: [-13, 3.8] },
@@ -180,12 +180,13 @@ function makeAgent(cfg) {
   };
 }
 
-AGENTS.forEach(cfg => {
+const AGENTS = AGENT_CONFIG.map(cfg => {
   const a = makeAgent(cfg);
   A[cfg.id] = a;
   const d = makeDesk(cfg.desk[0], cfg.desk[1]);
   a.screen = d.screen;
   chair(cfg.home[0], cfg.home[1], Math.PI);
+  return a;
 });
 // Sáu ghế quanh bàn họp
 AGENTS.forEach((_, i) => {
