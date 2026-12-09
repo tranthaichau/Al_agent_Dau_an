@@ -1,0 +1,1349 @@
+# Báo cáo rà soát dữ liệu
+
+Tổng số vấn đề: 1345
+
+- dia_danh_binh_duong dòng 5 [Lịch sử hình thành] Nhà tù Phú Lợi: quá ngắn
+- dia_danh_binh_duong dòng 6 [Lịch sử hình thành] Chùa Hội Khánh: quá ngắn
+- dia_danh_binh_duong dòng 7 [Lịch sử hình thành] Nhà cổ Trần Văn Hổ: quá ngắn
+- dia_danh_binh_duong dòng 8 [Lịch sử hình thành] Nhà cổ Trần Công Vàng: quá ngắn
+- dia_danh_binh_duong dòng 9 [Địa chỉ] Đình Tân An (Đình Bến Thế): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 9 [Lịch sử hình thành] Đình Tân An (Đình Bến Thế): quá ngắn
+- dia_danh_binh_duong dòng 10 [Lịch sử hình thành] Đình Phú Long: quá ngắn
+- dia_danh_binh_duong dòng 11 [Lịch sử hình thành] Núi Châu Thới: quá ngắn
+- dia_danh_binh_duong dòng 12 [Lịch sử hình thành] Đình Dĩ An: quá ngắn
+- dia_danh_binh_duong dòng 13 [Địa chỉ] Địa đạo Tây Nam Bến Cát (Địa đạo Tam Giác Sắt): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 13 [Lịch sử hình thành] Địa đạo Tây Nam Bến Cát (Địa đạo Tam Giác Sắt): quá ngắn
+- dia_danh_binh_duong dòng 14 [Địa chỉ] Chiến khu Đ: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 14 [Lịch sử hình thành] Chiến khu Đ: quá ngắn
+- dia_danh_binh_duong dòng 15 [Lịch sử hình thành] Di chỉ khảo cổ học Dốc Chùa: quá ngắn
+- dia_danh_binh_duong dòng 16 [Lịch sử hình thành] Di chỉ khảo cổ học Cù Lao Rùa: quá ngắn
+- dia_danh_binh_duong dòng 17 [Lịch sử hình thành] Sở chỉ huy tiền phương Chiến dịch Hồ Chí Minh (Căm Xe - Minh Tân): quá ngắn
+- dia_danh_binh_duong dòng 18 [Lịch sử hình thành] Chiến thắng Bàu Bàng: quá ngắn
+- dia_danh_binh_duong dòng 19 [Lịch sử hình thành] Chiến thắng Bông Trang - Nhà Đỏ: quá ngắn
+- dia_danh_binh_duong dòng 20 [Lịch sử hình thành] Danh thắng Núi Cậu - Lòng hồ Dầu Tiếng: quá ngắn
+- dia_danh_binh_duong dòng 21 [Lịch sử hình thành] Ấp chiến lược kiểu mẫu Bến Tượng: quá ngắn
+- dia_danh_binh_duong dòng 22 [Lịch sử hình thành] Chiến thắng Bót Cây Trường: quá ngắn
+- dia_danh_binh_duong dòng 23 [Lịch sử hình thành] Khu căn cứ Bàu Gốc: quá ngắn
+- dia_danh_binh_duong dòng 24 [Lịch sử hình thành] Mộ cổ Đức ông Trần Thượng Xuyên: quá ngắn
+- dia_danh_binh_duong dòng 25 [Lịch sử hình thành] Căn cứ cách mạng Rừng Kiến An: quá ngắn
+- dia_danh_binh_duong dòng 26 [Lịch sử hình thành] Khu căn cứ Vườn Trầu (Dầu Tiếng): quá ngắn
+- dia_danh_binh_duong dòng 27 [Địa chỉ] Chiến khu Long Nguyên: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 27 [Lịch sử hình thành] Chiến khu Long Nguyên: quá ngắn
+- dia_danh_binh_duong dòng 28 [Địa chỉ] Địa điểm lần đầu tiên Mỹ rải bom B52 tại Việt Nam: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 28 [Lịch sử hình thành] Địa điểm lần đầu tiên Mỹ rải bom B52 tại Việt Nam: quá ngắn
+- dia_danh_binh_duong dòng 29 [Lịch sử hình thành] Vườn cây cao su thời Pháp thuộc (Dầu Tiếng): quá ngắn
+- dia_danh_binh_duong dòng 30 [Địa chỉ] Vòng thành đất họ Võ: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 30 [Lịch sử hình thành] Vòng thành đất họ Võ: quá ngắn
+- dia_danh_binh_duong dòng 31 [Lịch sử hình thành] Căn cứ cách mạng Hố Lang: quá ngắn
+- dia_danh_binh_duong dòng 32 [Lịch sử hình thành] Nhà máy xe lửa Dĩ An (Đề pô xe lửa Dĩ An): quá ngắn
+- dia_danh_binh_duong dòng 33 [Lịch sử hình thành] Chiến khu Vĩnh Lợi: quá ngắn
+- dia_danh_binh_duong dòng 34 [Lịch sử hình thành] Chiến thắng tháp canh Cầu Bà Kiên: quá ngắn
+- dia_danh_binh_duong dòng 35 [Lịch sử hình thành] Dinh Tỉnh trưởng tỉnh Phước Thành: quá ngắn
+- dia_danh_binh_duong dòng 36 [Lịch sử hình thành] Di tích Cầu Sông Bé: quá ngắn
+- dia_danh_binh_duong dòng 37 [Lịch sử hình thành] Bót Cầu Định: quá ngắn
+- dia_danh_binh_duong dòng 38 [Địa chỉ] Đình Phú Cường (Đình Bà Lụa): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 38 [Lịch sử hình thành] Đình Phú Cường (Đình Bà Lụa): quá ngắn
+- dia_danh_binh_duong dòng 39 [Địa chỉ] Nhà cổ Nguyễn Tri Quang: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 39 [Lịch sử hình thành] Nhà cổ Nguyễn Tri Quang: quá ngắn
+- dia_danh_binh_duong dòng 40 [Địa chỉ] Trường Kỹ thuật Bình Dương (Trường Bá Nghệ Thủ Dầu Một): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 40 [Lịch sử hình thành] Trường Kỹ thuật Bình Dương (Trường Bá Nghệ Thủ Dầu Một): quá ngắn
+- dia_danh_binh_duong dòng 41 [Địa chỉ] Nhà cổ Đỗ Cao Thứa: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 41 [Lịch sử hình thành] Nhà cổ Đỗ Cao Thứa: quá ngắn
+- dia_danh_binh_duong dòng 42 [Địa chỉ] Nhà cổ Dương Văn Hổ: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 42 [Lịch sử hình thành] Nhà cổ Dương Văn Hổ: quá ngắn
+- dia_danh_binh_duong dòng 43 [Lịch sử hình thành] Đình Bưng Cù: quá ngắn
+- dia_danh_binh_duong dòng 44 [Địa chỉ] Chùa Tây Tạng: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 44 [Lịch sử hình thành] Chùa Tây Tạng: quá ngắn
+- dia_danh_binh_duong dòng 45 [Địa chỉ] Chùa Bà Thiên Hậu (Thủ Dầu Một): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 45 [Lịch sử hình thành] Chùa Bà Thiên Hậu (Thủ Dầu Một): quá ngắn
+- dia_danh_binh_duong dòng 46 [Lịch sử hình thành] Chùa Núi Châu Thới (Châu Thới Sơn Tự): quá ngắn
+- dia_danh_binh_duong dòng 47 [Lịch sử hình thành] Đình Bình Nhâm: quá ngắn
+- dia_danh_binh_duong dòng 48 [Địa chỉ] Đình An Sơn: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 48 [Lịch sử hình thành] Đình An Sơn: quá ngắn
+- dia_danh_binh_duong dòng 49 [Lịch sử hình thành] Đình Hưng Định: quá ngắn
+- dia_danh_binh_duong dòng 50 [Lịch sử hình thành] Chùa Phước An (Thuận An): quá ngắn
+- dia_danh_binh_duong dòng 51 [Địa chỉ] Đình Tân Trạch: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 51 [Lịch sử hình thành] Đình Tân Trạch: quá ngắn
+- dia_danh_binh_duong dòng 52 [Địa chỉ] Đình Điều Hòa: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 52 [Lịch sử hình thành] Đình Điều Hòa: quá ngắn
+- dia_danh_binh_duong dòng 53 [Địa chỉ] Chùa Khánh Sơn: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 53 [Lịch sử hình thành] Chùa Khánh Sơn: quá ngắn
+- dia_danh_binh_duong dòng 54 [Địa chỉ] Đình Tương Bình Hiệp: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 54 [Lịch sử hình thành] Đình Tương Bình Hiệp: quá ngắn
+- dia_danh_binh_duong dòng 55 [Địa chỉ] Lò lu Đại Hưng: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 55 [Lịch sử hình thành] Lò lu Đại Hưng: quá ngắn
+- dia_danh_binh_duong dòng 56 [Lịch sử hình thành] Khu di tích lịch sử Suối Mạch Máng: quá ngắn
+- dia_danh_binh_duong dòng 57 [Địa chỉ] Khu di tích lịch sử Rừng Lịch sử Kiến An: địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 57 [Lịch sử hình thành] Khu di tích lịch sử Rừng Lịch sử Kiến An: quá ngắn
+- dia_danh_binh_duong dòng 58 [Lịch sử hình thành] Tượng đài Chiến thắng Đường 14 - Phước Thành: quá ngắn
+- dia_danh_binh_duong dòng 59 [Lịch sử hình thành] Chiến khu Thuận An Hòa: quá ngắn
+- dia_danh_binh_duong dòng 60 [Địa chỉ] Đình Tương Hiệp (Đình Tương Bình Hiệp): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 60 [Lịch sử hình thành] Đình Tương Hiệp (Đình Tương Bình Hiệp): quá ngắn
+- dia_danh_binh_duong dòng 61 [Lịch sử hình thành] Đình Tân Đông Hiệp: quá ngắn
+- dia_danh_binh_duong dòng 62 [Lịch sử hình thành] Đình Bình Thắng: quá ngắn
+- dia_danh_binh_duong dòng 63 [Lịch sử hình thành] Đình An Thạnh: quá ngắn
+- dia_danh_binh_duong dòng 64 [Lịch sử hình thành] Chùa Bà Thiên Hậu (Lái Thiêu): quá ngắn
+- dia_danh_binh_duong dòng 65 [Lịch sử hình thành] Đình Chánh Phú Hòa: quá ngắn
+- dia_danh_binh_duong dòng 66 [Lịch sử hình thành] Khu di tích lịch sử Địa điểm thành lập Chi bộ Đảng đầu tiên tại Dầu Tiếng (Làng 14): quá ngắn
+- dia_danh_binh_duong dòng 67 [Lịch sử hình thành] Khu di tích lịch sử Chiến thắng Bố Lá: quá ngắn
+- dia_danh_binh_duong dòng 68 [Lịch sử hình thành] Đình Tân Ba: quá ngắn
+- dia_danh_binh_duong dòng 69 [Địa chỉ] Chùa Bửu Hưng (Chùa Ông Ngựa): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 69 [Lịch sử hình thành] Chùa Bửu Hưng (Chùa Ông Ngựa): quá ngắn
+- dia_danh_binh_duong dòng 70 [Địa chỉ] Nhà cổ Ông Biện (Nhà cổ Đỗ Văn Biên): địa chỉ chưa khớp
+- dia_danh_binh_duong dòng 70 [Lịch sử hình thành] Nhà cổ Ông Biện (Nhà cổ Đỗ Văn Biên): quá ngắn
+- dia_danh_ba_ria dòng 5 [Lịch sử hình thành] Di tích lịch sử Nhà tù Côn Đảo (Hệ thống trại giam Phú Hải, Phú Sơn, Chuồng Cọp Pháp - Mỹ, Nghĩa trang Hàng Dương...): quá ngắn
+- dia_danh_ba_ria dòng 6 [Lịch sử hình thành] Bạch Dinh (Villa Blanche): quá ngắn
+- dia_danh_ba_ria dòng 7 [Lịch sử hình thành] Trận địa pháo cổ và hầm thủy lôi Núi Lớn - Núi Nhỏ: quá ngắn
+- dia_danh_ba_ria dòng 8 [Lịch sử hình thành] Ngọn Hải đăng Vũng Tàu: quá ngắn
+- dia_danh_ba_ria dòng 9 [Lịch sử hình thành] Trụ sở Ủy ban Việt Minh tỉnh Bà Rịa (Số 1 Ba Cu): quá ngắn
+- dia_danh_ba_ria dòng 10 [Lịch sử hình thành] Nhà Má Tám Nhung: quá ngắn
+- dia_danh_ba_ria dòng 11 [Lịch sử hình thành] Đình thần Thắng Tam: quá ngắn
+- dia_danh_ba_ria dòng 12 [Lịch sử hình thành] Thích Ca Phật Đài: quá ngắn
+- dia_danh_ba_ria dòng 13 [Lịch sử hình thành] Tượng Chúa Kitô Vua (Núi Nhỏ): quá ngắn
+- dia_danh_ba_ria dòng 14 [Lịch sử hình thành] Niết Bàn Tịnh Xá: quá ngắn
+- dia_danh_ba_ria dòng 15 [Lịch sử hình thành] Linh Sơn Cổ Tự: quá ngắn
+- dia_danh_ba_ria dòng 16 [Lịch sử hình thành] Chùa Quan Thế Âm Bồ Tát (Bãi Dâu): quá ngắn
+- dia_danh_ba_ria dòng 17 [Lịch sử hình thành] Nhà Tròn Bà Rịa: quá ngắn
+- dia_danh_ba_ria dòng 18 [Địa chỉ] Địa đạo Long Phước: địa chỉ chưa khớp
+- dia_danh_ba_ria dòng 18 [Lịch sử hình thành] Địa đạo Long Phước: quá ngắn
+- dia_danh_ba_ria dòng 19 [Lịch sử hình thành] Khu căn cứ cách mạng Minh Đạm: quá ngắn
+- dia_danh_ba_ria dòng 20 [Lịch sử hình thành] Nhà lưu niệm và Tượng đài Anh hùng liệt sĩ Võ Thị Sáu: quá ngắn
+- dia_danh_ba_ria dòng 21 [Lịch sử hình thành] Dinh Cô (Long Hải): quá ngắn
+- dia_danh_ba_ria dòng 22 [Lịch sử hình thành] Chùa Long Bàn: quá ngắn
+- dia_danh_ba_ria dòng 23 [Lịch sử hình thành] Mộ và Đền thờ Nguyễn Thị Rịa: quá ngắn
+- dia_danh_ba_ria dòng 24 [Lịch sử hình thành] Đền thờ liệt sĩ Rừng Sác - Minh Đạm: quá ngắn
+- dia_danh_ba_ria dòng 25 [Lịch sử hình thành] Địa đạo Kim Long: quá ngắn
+- dia_danh_ba_ria dòng 26 [Lịch sử hình thành] Tượng đài Chiến thắng Bình Giã: quá ngắn
+- dia_danh_ba_ria dòng 27 [Lịch sử hình thành] Khu căn cứ Bàu Sen: quá ngắn
+- dia_danh_ba_ria dòng 28 [Địa chỉ] Bến Lộc An - Đường Hồ Chí Minh trên biển: địa chỉ chưa khớp
+- dia_danh_ba_ria dòng 28 [Lịch sử hình thành] Bến Lộc An - Đường Hồ Chí Minh trên biển: quá ngắn
+- dia_danh_ba_ria dòng 29 [Lịch sử hình thành] Căn cứ Núi Dinh: quá ngắn
+- dia_danh_ba_ria dòng 30 [Lịch sử hình thành] Chùa Đại Tòng Lâm (Vạn Phật Quang Đại Tòng Lâm Tự): quá ngắn
+- dia_danh_ba_ria dòng 31 [Lịch sử hình thành] Chùa Hang (Hải Sơn Tự - Côn Đảo): quá ngắn
+- dia_danh_ba_ria dòng 32 [Lịch sử hình thành] Di chỉ khảo cổ học Bưng Bạc: quá ngắn
+- dia_danh_ba_ria dòng 33 [Lịch sử hình thành] Di chỉ khảo cổ học Giồng Lớn (Long Sơn): quá ngắn
+- dia_danh_ba_ria dòng 34 [Lịch sử hình thành] Miếu Bà Ngũ Hành (Miếu Bà Vũng Tàu): quá ngắn
+- dia_danh_ba_ria dòng 35 [Lịch sử hình thành] Nhà Lớn Long Sơn (Đền Ông Trần): quá ngắn
+- dia_danh_ba_ria dòng 36 [Lịch sử hình thành] Đình thần Hắc Lăng và Mộ Châu Văn Tiếp: quá ngắn
+- dia_danh_ba_ria dòng 37 [Lịch sử hình thành] Núi Chân Tiên: quá ngắn
+- dia_danh_ba_ria dòng 38 [Lịch sử hình thành] Bàu Thành: quá ngắn
+- dia_danh_ba_ria dòng 39 [Lịch sử hình thành] Trường Văn Lương: quá ngắn
+- dia_danh_ba_ria dòng 40 [Lịch sử hình thành] Đồn điền cao su Bình Ba: quá ngắn
+- dia_danh_ba_ria dòng 41 [Lịch sử hình thành] Khu di tích lịch sử Bàu Lâm: quá ngắn
+- dia_danh_ba_ria dòng 42 [Lịch sử hình thành] Suối nước nóng Bình Châu: quá ngắn
+- dia_danh_ba_ria dòng 43 [Lịch sử hình thành] Đình thần Phước Lễ: quá ngắn
+- dia_danh_ba_ria dòng 44 [Lịch sử hình thành] Đình thần Long Hương: quá ngắn
+- dia_danh_ba_ria dòng 45 [Địa chỉ] Chùa Long Quang (Bà Rịa): địa chỉ chưa khớp
+- dia_danh_ba_ria dòng 45 [Lịch sử hình thành] Chùa Long Quang (Bà Rịa): quá ngắn
+- dia_danh_ba_ria dòng 46 [Lịch sử hình thành] Khu di tích lịch sử Núi Nứa (Long Sơn): quá ngắn
+- dia_danh_ba_ria dòng 47 [Lịch sử hình thành] Đình thần Thắng Nhất: quá ngắn
+- dia_danh_ba_ria dòng 48 [Lịch sử hình thành] Đình thần Thắng Nhì: quá ngắn
+- dia_danh_ba_ria dòng 49 [Lịch sử hình thành] Chùa Từ Quang (Vũng Tàu): quá ngắn
+- dia_danh_ba_ria dòng 50 [Lịch sử hình thành] Bia tưởng niệm Chiến thắng Gò Sầm: quá ngắn
+- dia_danh_ba_ria dòng 51 [Lịch sử hình thành] Khu di tích lịch sử Dốc Cây Cám: quá ngắn
+- dia_danh_ba_ria dòng 52 [Lịch sử hình thành] Hồ Đá Xanh - Núi Dinh: quá ngắn
+- dia_danh_ba_ria dòng 53 [Lịch sử hình thành] Miếu Bà Phi Yến (An Sơn Miếu - Côn Đảo): quá ngắn
+- dia_danh_tphcm dòng 5 [Lịch sử hình thành] Di tích lịch sử Dinh Độc Lập (Hội trường Thống Nhất; tên cũ: Dinh Norodom): quá ngắn
+- dia_danh_tphcm dòng 6 [Lịch sử hình thành] Di tích lịch sử Địa đạo Củ Chi (Khu Bến Dược và Khu Bến Đình): quá ngắn
+- dia_danh_tphcm dòng 7 [Lịch sử hình thành] Di tích lịch sử Địa điểm lưu niệm Chủ tịch Hồ Chí Minh - Bến Nhà Rồng (Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh; tên cũ: Messageries Impériales): quá ngắn
+- dia_danh_tphcm dòng 8 [Lịch sử hình thành] Trụ sở Ủy ban nhân dân Thành phố Hồ Chí Minh (Dinh Xã Tây): quá ngắn
+- dia_danh_tphcm dòng 9 [Lịch sử hình thành] Nhà hát Thành phố Hồ Chí Minh: quá ngắn
+- dia_danh_tphcm dòng 10 [Lịch sử hình thành] Bảo tàng Lịch sử Thành phố Hồ Chí Minh (Bảo tàng Blanchard de la Brosse): quá ngắn
+- dia_danh_tphcm dòng 11 [Lịch sử hình thành] Bảo tàng Thành phố Hồ Chí Minh (Dinh Gia Long): quá ngắn
+- dia_danh_tphcm dòng 12 [Lịch sử hình thành] Tòa án nhân dân Thành phố Hồ Chí Minh (Pháp đình Sài Gòn): quá ngắn
+- dia_danh_tphcm dòng 13 [Lịch sử hình thành] Trụ sở Báo Dân Chúng: quá ngắn
+- dia_danh_tphcm dòng 14 [Lịch sử hình thành] Cơ sở ấn loát của Xứ ủy Nam Bộ: quá ngắn
+- dia_danh_tphcm dòng 15 [Lịch sử hình thành] Địa điểm lưu niệm Chủ tịch Tôn Đức Thắng tại khu vực Ba Son: quá ngắn
+- dia_danh_tphcm dòng 16 [Lịch sử hình thành] Đền thờ Vua Hùng (trong Thảo Cầm Viên Sài Gòn): quá ngắn
+- dia_danh_tphcm dòng 17 [Lịch sử hình thành] Chùa Ngọc Hoàng (Phước Hải Tự / Điện Ngọc Hoàng): quá ngắn
+- dia_danh_tphcm dòng 18 [Lịch sử hình thành] Cơ sở giấu vũ khí của Biệt động Sài Gòn đánh Dinh Độc Lập năm 1968: quá ngắn
+- dia_danh_tphcm dòng 19 [Lịch sử hình thành] Sở chỉ huy tiền phương Phân khu 6 trong chiến dịch Mậu Thân 1968 (Quán Phở Bình): quá ngắn
+- dia_danh_tphcm dòng 20 [Lịch sử hình thành] Trụ sở Phái đoàn liên lạc Bộ Tổng tư lệnh Quân đội nhân dân Việt Nam (1955 - 1958): quá ngắn
+- dia_danh_tphcm dòng 21 [Lịch sử hình thành] Cơ sở Ban Tuyên huấn Xứ ủy Nam Bộ: quá ngắn
+- dia_danh_tphcm dòng 22 [Lịch sử hình thành] Hầm bí mật in tài liệu của Ban Tuyên huấn Hoa vận: quá ngắn
+- dia_danh_tphcm dòng 23 [Lịch sử hình thành] Ngôi nhà số 5 Châu Văn Liêm (Di tích lưu niệm Chủ tịch Hồ Chí Minh): quá ngắn
+- dia_danh_tphcm dòng 24 [Lịch sử hình thành] Khu trại giam Bệnh viện Chợ Quán (Nơi đồng chí Trần Phú hy sinh): quá ngắn
+- dia_danh_tphcm dòng 25 [Lịch sử hình thành] Hội quán Tuệ Thành (Chùa Bà Thiên Hậu): quá ngắn
+- dia_danh_tphcm dòng 26 [Lịch sử hình thành] Hội quán Nghĩa An (Chùa Ông): quá ngắn
+- dia_danh_tphcm dòng 27 [Lịch sử hình thành] Hội quán Ôn Lăng (Chùa Quan Âm): quá ngắn
+- dia_danh_tphcm dòng 28 [Lịch sử hình thành] Hội quán Hà Chương (Chùa Bà Hà Chương): quá ngắn
+- dia_danh_tphcm dòng 29 [Lịch sử hình thành] Hội quán Quỳnh Phủ (Chùa Bà Hải Nam): quá ngắn
+- dia_danh_tphcm dòng 30 [Lịch sử hình thành] Hội quán Nghĩa Nhuận: quá ngắn
+- dia_danh_tphcm dòng 31 [Lịch sử hình thành] Miếu Nhị Phủ (Chùa Ông Bổn): quá ngắn
+- dia_danh_tphcm dòng 32 [Lịch sử hình thành] Đình Minh Hương Gia Thạnh: quá ngắn
+- dia_danh_tphcm dòng 33 [Lịch sử hình thành] Nhà thờ tổ thợ bạc (Hội quán Lệ Châu): quá ngắn
+- dia_danh_tphcm dòng 34 [Lịch sử hình thành] Chùa Phụng Sơn (Chùa Gò): quá ngắn
+- dia_danh_tphcm dòng 35 [Lịch sử hình thành] Chùa Giác Viên: quá ngắn
+- dia_danh_tphcm dòng 36 [Lịch sử hình thành] Chùa Giác Lâm (Cẩm Sơn Tự): quá ngắn
+- dia_danh_tphcm dòng 37 [Lịch sử hình thành] Đình Chí Hòa: quá ngắn
+- dia_danh_tphcm dòng 38 [Lịch sử hình thành] Hầm chứa vũ khí bí mật của Biệt động Sài Gòn (Quận 10 cũ): quá ngắn
+- dia_danh_tphcm dòng 39 [Lịch sử hình thành] Chùa Sắc tứ Trường Thọ: quá ngắn
+- dia_danh_tphcm dòng 40 [Lịch sử hình thành] Đình Bình Hòa: quá ngắn
+- dia_danh_tphcm dòng 41 [Lịch sử hình thành] Lăng Tả quân Lê Văn Duyệt (Lăng Ông Bà Chiểu): quá ngắn
+- dia_danh_tphcm dòng 42 [Lịch sử hình thành] Lăng Võ Di Nguy: quá ngắn
+- dia_danh_tphcm dòng 43 [Lịch sử hình thành] Mộ và Đền thờ Trương Tấn Bửu: quá ngắn
+- dia_danh_tphcm dòng 44 [Lịch sử hình thành] Đình Phú Nhuận: quá ngắn
+- dia_danh_tphcm dòng 45 [Lịch sử hình thành] Chùa Từ Ân: quá ngắn
+- dia_danh_tphcm dòng 46 [Lịch sử hình thành] Lò gốm cổ Hưng Lợi: quá ngắn
+- dia_danh_tphcm dòng 47 [Lịch sử hình thành] Đình Bình Đông: quá ngắn
+- dia_danh_tphcm dòng 48 [Lịch sử hình thành] Đình Thông Tây Hội: quá ngắn
+- dia_danh_tphcm dòng 49 [Lịch sử hình thành] Miếu Nổi (Phù Châu Miếu): quá ngắn
+- dia_danh_tphcm dòng 50 [Lịch sử hình thành] Địa đạo Phú Thọ Hòa: quá ngắn
+- dia_danh_tphcm dòng 51 [Lịch sử hình thành] Khu di tích lịch sử Ngã Ba Giồng: quá ngắn
+- dia_danh_tphcm dòng 52 [Lịch sử hình thành] Dinh Quận Hóc Môn: quá ngắn
+- dia_danh_tphcm dòng 53 [Lịch sử hình thành] Di tích Nơi họp Hội nghị Xứ ủy Nam Kỳ tháng 9/1940: quá ngắn
+- dia_danh_tphcm dòng 54 [Lịch sử hình thành] Khu di tích lịch sử Láng Le - Bàu Cò: quá ngắn
+- dia_danh_tphcm dòng 55 [Lịch sử hình thành] Khu di tích lịch sử Khu trại giam Bệnh viện Chợ Quán / Ngã Ba Tân Kiên (Di tích Mậu Thân 1968 Bình Chánh): quá ngắn
+- dia_danh_tphcm dòng 56 [Lịch sử hình thành] Chiến khu Rừng Sác Cần Giờ: quá ngắn
+- dia_danh_tphcm dòng 57 [Lịch sử hình thành] Di tích khảo cổ học Giồng Cá Vồ: quá ngắn
+- dia_danh_tphcm dòng 58 [Lịch sử hình thành] Chùa Hội Sơn: quá ngắn
+- dia_danh_tphcm dòng 59 [Lịch sử hình thành] Chùa Phước Tường: quá ngắn
+- dia_danh_tphcm dòng 60 [Lịch sử hình thành] Đình Xuân Hiệp: quá ngắn
+- dia_danh_tphcm dòng 61 [Lịch sử hình thành] Đình Trường Thọ: quá ngắn
+- dia_danh_tphcm dòng 62 [Lịch sử hình thành] Đình Phong Phú: quá ngắn
+- dia_danh_tphcm dòng 63 [Lịch sử hình thành] Mộ Tiền quân Nguyễn Văn Thành: quá ngắn
+- dia_danh_tphcm dòng 64 [Lịch sử hình thành] Bót Dây Thép (Khu di tích lịch sử cách mạng Thủ Đức): quá ngắn
+- dia_danh_tphcm dòng 65 [Lịch sử hình thành] Khu di tích lịch sử Vùng Bưng Sáu Xã: quá ngắn
+- dia_danh_tphcm dòng 66 [Lịch sử hình thành] Cột cờ Thủ Ngữ: quá ngắn
+- dia_danh_tphcm dòng 67 [Lịch sử hình thành] Chợ Bến Thành: quá ngắn
+- dia_danh_tphcm dòng 68 [Lịch sử hình thành] Bưu điện Trung tâm Sài Gòn: quá ngắn
+- dia_danh_tphcm dòng 69 [Lịch sử hình thành] Cầu Mống: quá ngắn
+- dia_danh_tphcm dòng 70 [Lịch sử hình thành] Bệnh viện Nhi Đồng 2 (Bệnh viện Grall cũ): quá ngắn
+- dia_danh_tphcm dòng 71 [Lịch sử hình thành] Trường Trung học phổ thông Chuyên Lê Hồng Phong (Trường Pétrus Ký): quá ngắn
+- dia_danh_tphcm dòng 72 [Lịch sử hình thành] Trường Trung học phổ thông Nguyễn Thị Minh Khai (Trường Áo Tím): quá ngắn
+- dia_danh_tphcm dòng 73 [Lịch sử hình thành] Trường Trung học phổ thông Trưng Vương: quá ngắn
+- dia_danh_tphcm dòng 74 [Lịch sử hình thành] Trường Trung học phổ thông Marie Curie: quá ngắn
+- dia_danh_tphcm dòng 75 [Lịch sử hình thành] Viện Pasteur Thành phố Hồ Chí Minh: quá ngắn
+- dia_danh_tphcm dòng 76 [Lịch sử hình thành] Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh: quá ngắn
+- dia_danh_tphcm dòng 77 [Lịch sử hình thành] Chợ Bình Tây: quá ngắn
+- dia_danh_tphcm dòng 78 [Lịch sử hình thành] Khu di tích lịch sử Vườn Cau Đỏ: quá ngắn
+- dia_danh_tphcm dòng 79 [Địa chỉ] Khu tưởng niệm liệt sĩ Bến Dược - Củ Chi: địa chỉ chưa khớp
+- dia_danh_tphcm dòng 79 [Lịch sử hình thành] Khu tưởng niệm liệt sĩ Bến Dược - Củ Chi: quá ngắn
+- dia_danh_tphcm dòng 80 [Lịch sử hình thành] Khu di tích lịch sử Dân công hỏa tuyến Vĩnh Lộc Mậu Thân 1968: quá ngắn
+- dia_danh_tphcm dòng 81 [Lịch sử hình thành] Cơ sở giấu vũ khí của Biệt động Sài Gòn (Số 183/4 đường 3/2 - hầm phụ): quá ngắn
+- dia_danh_tphcm dòng 82 [Lịch sử hình thành] Cơ sở bí mật của Thành ủy Sài Gòn - Gia Định tại số 499/20 Cách Mạng Tháng Tám: quá ngắn
+- dia_danh_tphcm dòng 83 [Lịch sử hình thành] Đình Nhơn Hòa: quá ngắn
+- dia_danh_tphcm dòng 84 [Lịch sử hình thành] Đình Nam Chơn: quá ngắn
+- dia_danh_tphcm dòng 85 [Lịch sử hình thành] Chùa Ấn Quang: quá ngắn
+- dia_danh_tphcm dòng 86 [Lịch sử hình thành] Đình Tân Kiểng: quá ngắn
+- dia_danh_tphcm dòng 87 [Lịch sử hình thành] Đình Cầu Quan: quá ngắn
+- dia_danh_tphcm dòng 88 [Lịch sử hình thành] Đình Trương Định: quá ngắn
+- dia_danh_tphcm dòng 89 [Lịch sử hình thành] Chùa Vạn Thọ: quá ngắn
+- dia_danh_tphcm dòng 90 [Lịch sử hình thành] Đền thờ Đức Thánh Trần Hưng Đạo: quá ngắn
+- dia_danh_tphcm dòng 91 [Lịch sử hình thành] Nhà thờ Tân Định: quá ngắn
+- dia_danh_tphcm dòng 92 [Lịch sử hình thành] Nhà thờ Huyện Sỹ: quá ngắn
+- dia_danh_tphcm dòng 93 [Lịch sử hình thành] Cơ sở bí mật của Biệt động Sài Gòn tại số 113A Đặng Dung: quá ngắn
+- dia_danh_tphcm dòng 94 [Lịch sử hình thành] Quán Nhan Hương (Cơ sở Biệt động Sài Gòn): quá ngắn
+- dia_danh_tphcm dòng 95 [Lịch sử hình thành] Hầm vũ khí Biệt động Sài Gòn tại đường Trần Quang Khải: quá ngắn
+- dia_danh_tphcm dòng 96 [Lịch sử hình thành] Chùa Vĩnh Nghiêm: quá ngắn
+- dia_danh_tphcm dòng 97 [Lịch sử hình thành] Chùa Xá Lợi: quá ngắn
+- dia_danh_tphcm dòng 98 [Lịch sử hình thành] Chùa Chantarangsay: quá ngắn
+- dia_danh_tphcm dòng 99 [Lịch sử hình thành] Đình Xuân Hòa: quá ngắn
+- dia_danh_tphcm dòng 100 [Lịch sử hình thành] Đình Phú Thạnh: quá ngắn
+- dia_danh_tphcm dòng 101 [Lịch sử hình thành] Đài tưởng niệm Bồ tát Thích Quảng Đức: quá ngắn
+- dia_danh_tphcm dòng 102 [Lịch sử hình thành] Cơ sở in tài liệu của Thành ủy tại Bàn Cờ: quá ngắn
+- dia_danh_tphcm dòng 103 [Lịch sử hình thành] Chùa Giác Nguyên: quá ngắn
+- dia_danh_tphcm dòng 104 [Lịch sử hình thành] Chùa Kim Liên: quá ngắn
+- dia_danh_tphcm dòng 105 [Lịch sử hình thành] Đình Vĩnh Hội: quá ngắn
+- dia_danh_tphcm dòng 106 [Lịch sử hình thành] Đình Khánh Hội: quá ngắn
+- dia_danh_tphcm dòng 107 [Lịch sử hình thành] Nhà thờ Xóm Chiếu: quá ngắn
+- dia_danh_tphcm dòng 108 [Lịch sử hình thành] Hội quán Phước An: quá ngắn
+- dia_danh_tphcm dòng 109 [Lịch sử hình thành] Hội quán Tam Sơn: quá ngắn
+- dia_danh_tphcm dòng 110 [Lịch sử hình thành] Hội quán Sùng Chính: quá ngắn
+- dia_danh_tphcm dòng 111 [Lịch sử hình thành] Chùa Vạn Phật: quá ngắn
+- dia_danh_tphcm dòng 112 [Lịch sử hình thành] Đình Tân Kiểng (Chợ Quán): quá ngắn
+- dia_danh_tphcm dòng 113 [Lịch sử hình thành] Nhà cổ số 224 Hải Thượng Lãn Ông: quá ngắn
+- dia_danh_tphcm dòng 114 [Lịch sử hình thành] Chùa Tuyền Lâm: quá ngắn
+- dia_danh_tphcm dòng 115 [Lịch sử hình thành] Chùa Giác Hải: quá ngắn
+- dia_danh_tphcm dòng 116 [Lịch sử hình thành] Đình Bình Tiên: quá ngắn
+- dia_danh_tphcm dòng 117 [Lịch sử hình thành] Đình Phú Lâm: quá ngắn
+- dia_danh_tphcm dòng 118 [Lịch sử hình thành] Cơ sở cách mạng tại Phú Lâm (Quận 6 cũ): quá ngắn
+- dia_danh_tphcm dòng 119 [Lịch sử hình thành] Đình Tân Quy Đông: quá ngắn
+- dia_danh_tphcm dòng 120 [Lịch sử hình thành] Đình Phú Thuận: quá ngắn
+- dia_danh_tphcm dòng 121 [Lịch sử hình thành] Đình Tân Thuận: quá ngắn
+- dia_danh_tphcm dòng 122 [Lịch sử hình thành] Chùa Long Hoa: quá ngắn
+- dia_danh_tphcm dòng 123 [Lịch sử hình thành] Khu di tích Gò Ô Môi: quá ngắn
+- dia_danh_tphcm dòng 124 [Lịch sử hình thành] Chùa Long Hoa (Quận 8 cũ): quá ngắn
+- dia_danh_tphcm dòng 125 [Lịch sử hình thành] Chùa Pháp Quang: quá ngắn
+- dia_danh_tphcm dòng 126 [Lịch sử hình thành] Đình Hưng Phú: quá ngắn
+- dia_danh_tphcm dòng 127 [Lịch sử hình thành] Đình Phong Phú (Quận 8 cũ): quá ngắn
+- dia_danh_tphcm dòng 128 [Lịch sử hình thành] Căn cứ Rạch Già (Quận 8 cũ): quá ngắn
+- dia_danh_tphcm dòng 129 [Lịch sử hình thành] Chùa Quốc Ân Khải Tường: quá ngắn
+- dia_danh_tphcm dòng 130 [Lịch sử hình thành] Chùa Từ Nghiêm: quá ngắn
+- dia_danh_tphcm dòng 131 [Lịch sử hình thành] Đình Minh Phụng: quá ngắn
+- dia_danh_tphcm dòng 132 [Lịch sử hình thành] Đình Bình Thới: quá ngắn
+- dia_danh_tphcm dòng 133 [Lịch sử hình thành] Chùa Khánh Vân Nam Viện: quá ngắn
+- dia_danh_tphcm dòng 134 [Lịch sử hình thành] Chùa Thiên Tôn: quá ngắn
+- dia_danh_tphcm dòng 135 [Lịch sử hình thành] Đình Tân Thới Nhứt: quá ngắn
+- dia_danh_tphcm dòng 136 [Lịch sử hình thành] Đình Hanh Phú: quá ngắn
+- dia_danh_tphcm dòng 137 [Lịch sử hình thành] Đình An Phú Đông: quá ngắn
+- dia_danh_tphcm dòng 138 [Lịch sử hình thành] Chùa Tường Quang: quá ngắn
+- dia_danh_tphcm dòng 139 [Lịch sử hình thành] Đình Tân Hội: quá ngắn
+- dia_danh_tphcm dòng 140 [Lịch sử hình thành] Nhà truyền thống Chiến khu An Phú Đông: quá ngắn
+- dia_danh_tphcm dòng 141 [Lịch sử hình thành] Chùa Bửu Quang (Gò Vấp): quá ngắn
+- dia_danh_tphcm dòng 142 [Lịch sử hình thành] Chùa Kỳ Quang 2: quá ngắn
+- dia_danh_tphcm dòng 143 [Lịch sử hình thành] Đình An Nhơn: quá ngắn
+- dia_danh_tphcm dòng 144 [Lịch sử hình thành] Đình Hanh Thông: quá ngắn
+- dia_danh_tphcm dòng 145 [Lịch sử hình thành] Miếu Thất Phủ (Gò Vấp): quá ngắn
+- dia_danh_tphcm dòng 146 [Lịch sử hình thành] Đình Thạnh Mỹ Tây: quá ngắn
+- dia_danh_tphcm dòng 147 [Lịch sử hình thành] Đình Bình Quới Tây: quá ngắn
+- dia_danh_tphcm dòng 148 [Lịch sử hình thành] Chùa Bát Nhã: quá ngắn
+- dia_danh_tphcm dòng 149 [Lịch sử hình thành] Chùa Dược Sư: quá ngắn
+- dia_danh_tphcm dòng 150 [Lịch sử hình thành] Chùa Tập Thành: quá ngắn
+- dia_danh_tphcm dòng 151 [Lịch sử hình thành] Đình Sơn Trà: quá ngắn
+- dia_danh_tphcm dòng 152 [Lịch sử hình thành] Chùa Quan Thế Âm (Phú Nhuận): quá ngắn
+- dia_danh_tphcm dòng 153 [Lịch sử hình thành] Chùa Pháp Hoa (Phú Nhuận): quá ngắn
+- dia_danh_tphcm dòng 154 [Lịch sử hình thành] Cơ sở Ban Binh vận Trung ương Cục tại Phú Nhuận: quá ngắn
+- dia_danh_tphcm dòng 155 [Lịch sử hình thành] Chùa Viên Giác: quá ngắn
+- dia_danh_tphcm dòng 156 [Lịch sử hình thành] Chùa Phổ Quang: quá ngắn
+- dia_danh_tphcm dòng 157 [Lịch sử hình thành] Đình Tân Sơn Nhì: quá ngắn
+- dia_danh_tphcm dòng 158 [Lịch sử hình thành] Đình Phú Thọ Hòa: quá ngắn
+- dia_danh_tphcm dòng 159 [Lịch sử hình thành] Chùa Pháp Vân: quá ngắn
+- dia_danh_tphcm dòng 160 [Lịch sử hình thành] Đình Tân Hòa: quá ngắn
+- dia_danh_tphcm dòng 161 [Lịch sử hình thành] Đình Bình Trị Đông: quá ngắn
+- dia_danh_tphcm dòng 162 [Lịch sử hình thành] Đình Tân Tạo: quá ngắn
+- dia_danh_tphcm dòng 163 [Lịch sử hình thành] Chùa Huệ Nghiêm: quá ngắn
+- dia_danh_tphcm dòng 164 [Lịch sử hình thành] Khu di tích lịch sử Ngã Tư Bốn Xã: quá ngắn
+- dia_danh_tphcm dòng 165 [Lịch sử hình thành] Đình Linh Đông: quá ngắn
+- dia_danh_tphcm dòng 166 [Lịch sử hình thành] Đình Linh Tây: quá ngắn
+- dia_danh_tphcm dòng 167 [Lịch sử hình thành] Đình Bình Thọ: quá ngắn
+- dia_danh_tphcm dòng 168 [Lịch sử hình thành] Đình Tăng Phú: quá ngắn
+- dia_danh_tphcm dòng 169 [Lịch sử hình thành] Đình Long Bình: quá ngắn
+- dia_danh_tphcm dòng 170 [Lịch sử hình thành] Đình Long Thạnh Mỹ: quá ngắn
+- dia_danh_tphcm dòng 171 [Lịch sử hình thành] Đình An Khánh: quá ngắn
+- dia_danh_tphcm dòng 172 [Lịch sử hình thành] Đình Bình Trưng: quá ngắn
+- dia_danh_tphcm dòng 173 [Lịch sử hình thành] Đình Phú Hữu: quá ngắn
+- dia_danh_tphcm dòng 174 [Lịch sử hình thành] Chùa Bửu Sơn (Thủ Đức): quá ngắn
+- dia_danh_tphcm dòng 175 [Lịch sử hình thành] Chùa Thiên Phước: quá ngắn
+- dia_danh_tphcm dòng 176 [Lịch sử hình thành] Chùa Phước Long (Chùa Châu Đốc 3): quá ngắn
+- dia_danh_tphcm dòng 177 [Lịch sử hình thành] Chùa Bửu Long: quá ngắn
+- dia_danh_tphcm dòng 178 [Lịch sử hình thành] Nhà thờ Thủ Thiêm: quá ngắn
+- dia_danh_tphcm dòng 179 [Lịch sử hình thành] Dòng Mến Thánh Giá Thủ Thiêm: quá ngắn
+- dia_danh_tphcm dòng 180 [Lịch sử hình thành] Bia chiến thắng Cầu Rạch Chiếc: quá ngắn
+- dia_danh_tphcm dòng 181 [Lịch sử hình thành] Khu di tích lịch sử Giồng Cá Trê: quá ngắn
+- dia_danh_tphcm dòng 182 [Lịch sử hình thành] Đình Tân Thông Hội: quá ngắn
+- dia_danh_tphcm dòng 183 [Lịch sử hình thành] Đình Phước Vĩnh An: quá ngắn
+- dia_danh_tphcm dòng 184 [Lịch sử hình thành] Đình Trung An: quá ngắn
+- dia_danh_tphcm dòng 185 [Lịch sử hình thành] Đình An Nhơn Tây: quá ngắn
+- dia_danh_tphcm dòng 186 [Địa chỉ] Đình Phú Mỹ Hưng: địa chỉ chưa khớp
+- dia_danh_tphcm dòng 186 [Lịch sử hình thành] Đình Phú Mỹ Hưng: quá ngắn
+- dia_danh_tphcm dòng 187 [Lịch sử hình thành] Chùa Phước Hưng (Củ Chi): quá ngắn
+- dia_danh_tphcm dòng 188 [Lịch sử hình thành] Khu di tích lịch sử Bến Đình: quá ngắn
+- dia_danh_tphcm dòng 189 [Lịch sử hình thành] Di tích lịch sử Mũi tên đồng Tân Phú Trung: quá ngắn
+- dia_danh_tphcm dòng 190 [Lịch sử hình thành] Đình Tân Thới Nhì: quá ngắn
+- dia_danh_tphcm dòng 191 [Lịch sử hình thành] Đình Thới Tam Thôn: quá ngắn
+- dia_danh_tphcm dòng 192 [Lịch sử hình thành] Đình Nhị Bình: quá ngắn
+- dia_danh_tphcm dòng 193 [Lịch sử hình thành] Chùa Hoằng Pháp: quá ngắn
+- dia_danh_tphcm dòng 194 [Lịch sử hình thành] Chùa Giác Nguyên (Hóc Môn): quá ngắn
+- dia_danh_tphcm dòng 195 [Lịch sử hình thành] Khu tưởng niệm liệt sĩ Vườn Trầu Bà Điểm: quá ngắn
+- dia_danh_tphcm dòng 196 [Lịch sử hình thành] Đình Bình Chánh: quá ngắn
+- dia_danh_tphcm dòng 197 [Lịch sử hình thành] Đình Tân Túc: quá ngắn
+- dia_danh_tphcm dòng 198 [Lịch sử hình thành] Đình Đa Phước: quá ngắn
+- dia_danh_tphcm dòng 199 [Lịch sử hình thành] Chùa Bát Bửu Phật Đài (Phật Cô Đơn): quá ngắn
+- dia_danh_tphcm dòng 200 [Lịch sử hình thành] Khu di tích lịch sử Khu trại giam và căn cứ Vườn Thơm: quá ngắn
+- dia_danh_tphcm dòng 201 [Lịch sử hình thành] Khu di tích lịch sử Cầu Xáng - Bình Lợi: quá ngắn
+- dia_danh_tphcm dòng 202 [Lịch sử hình thành] Đình Phú Xuân: quá ngắn
+- dia_danh_tphcm dòng 203 [Lịch sử hình thành] Đình Nhơn Đức: quá ngắn
+- dia_danh_tphcm dòng 204 [Lịch sử hình thành] Đình Phước Kiển: quá ngắn
+- dia_danh_tphcm dòng 205 [Lịch sử hình thành] Chùa Pháp Võ: quá ngắn
+- dia_danh_tphcm dòng 206 [Lịch sử hình thành] Khu di tích lịch sử Kho xăng Nhà Bè: quá ngắn
+- dia_danh_tphcm dòng 207 [Lịch sử hình thành] Đình Cần Thạnh: quá ngắn
+- dia_danh_tphcm dòng 208 [Lịch sử hình thành] Lăng Ông Thủy Tướng Cần Giờ: quá ngắn
+- dia_danh_tphcm dòng 209 [Lịch sử hình thành] Đình Bình Khánh: quá ngắn
+- dia_danh_tphcm dòng 210 [Lịch sử hình thành] Đình An Thới Đông: quá ngắn
+- dia_danh_tphcm dòng 211 [Lịch sử hình thành] Đình Lý Nhơn: quá ngắn
+- dia_danh_tphcm dòng 212 [Lịch sử hình thành] Di chỉ khảo cổ học Giồng Phệt: quá ngắn
+- dia_danh_tphcm dòng 213 [Lịch sử hình thành] Di chỉ khảo cổ học Giồng Am: quá ngắn
+- dia_danh_tphcm dòng 214 [Lịch sử hình thành] Núi Giồng Chùa (Cần Giờ): quá ngắn
+- dia_danh_tphcm dòng 215 [Lịch sử hình thành] Đảo Thiềng Liềng - Rừng ngập mặn Cần Giờ: quá ngắn
+- dia_danh_tphcm dòng 216 [Lịch sử hình thành] Đình Tân Đông: quá ngắn
+- dia_danh_tphcm dòng 217 [Lịch sử hình thành] Đình Trung Chánh: quá ngắn
+- dia_danh_tphcm dòng 218 [Lịch sử hình thành] Chùa Thiên Minh: quá ngắn
+- dia_danh_tphcm dòng 219 [Lịch sử hình thành] Chùa Một Cột (Nam Thiên Nhất Trụ): quá ngắn
+- dia_danh_tphcm dòng 220 [Lịch sử hình thành] Đình Bình Chiểu: quá ngắn
+- dia_danh_tphcm dòng 221 [Lịch sử hình thành] Đình Tam Bình: quá ngắn
+- dia_danh_tphcm dòng 222 [Lịch sử hình thành] Đình Hiệp Bình: quá ngắn
+- dia_danh_tphcm dòng 223 [Lịch sử hình thành] Miếu Bà Bình Triệu: quá ngắn
+- nhan_vat dòng 6 [Tiểu sử] Nguyễn Hữu Cảnh (Nguyễn Hữu Kính): quá ngắn
+- nhan_vat dòng 41 [Tiểu sử] Nguyễn Thị Sự: quá ngắn
+- nhan_vat dòng 57 [Tiểu sử] Lê Văn Duyệt: quá ngắn
+- nhan_vat dòng 58 [Tiểu sử] Trịnh Hoài Đức: quá ngắn
+- nhan_vat dòng 59 [Tiểu sử] Võ Trường Toản: quá ngắn
+- nhan_vat dòng 60 [Tiểu sử] Trương Tấn Bửu: quá ngắn
+- nhan_vat dòng 61 [Tiểu sử] Nguyễn Thị Rịa: quá ngắn
+- nhan_vat dòng 62 [Tiểu sử] Võ Duy Ninh: quá ngắn
+- nhan_vat dòng 63 [Tiểu sử] Trương Định: quá ngắn
+- nhan_vat dòng 64 [Tiểu sử] Nguyễn Trung Trực: quá ngắn
+- nhan_vat dòng 65 [Tiểu sử] Nguyễn Hữu Huân: quá ngắn
+- nhan_vat dòng 66 [Tiểu sử] Phan Công Hớn (Phan Văn Hớn): quá ngắn
+- nhan_vat dòng 67 [Tiểu sử] Trần Văn Giàu: quá ngắn
+- nhan_vat dòng 68 [Tiểu sử] Phạm Ngọc Thạch: quá ngắn
+- nhan_vat dòng 69 [Tiểu sử] Nguyễn Văn Tạo: quá ngắn
+- nhan_vat dòng 70 [Tiểu sử] Huỳnh Tấn Phát: quá ngắn
+- nhan_vat dòng 71 [Tiểu sử] Nguyễn Hữu Thọ: quá ngắn
+- nhan_vat dòng 72 [Tiểu sử] Trịnh Đình Thảo: quá ngắn
+- nhan_vat dòng 73 [Tiểu sử] Nguyễn Thị Định: quá ngắn
+- nhan_vat dòng 74 [Tiểu sử] Nguyễn Thị Bình: quá ngắn
+- nhan_vat dòng 75 [Tiểu sử] Võ Văn Kiệt: quá ngắn
+- nhan_vat dòng 76 [Tiểu sử] Mai Chí Thọ: quá ngắn
+- nhan_vat dòng 77 [Tiểu sử] Trần Bạch Đằng: quá ngắn
+- nhan_vat dòng 78 [Tiểu sử] Nguyễn Văn Linh: quá ngắn
+- nhan_vat dòng 79 [Tiểu sử] Hoàng Cầm: quá ngắn
+- nhan_vat dòng 80 [Tiểu sử] Lê Trọng Tấn: quá ngắn
+- nhan_vat dòng 81 [Tiểu sử] Nguyễn Hữu An: quá ngắn
+- nhan_vat dòng 82 [Tiểu sử] Vũ Lăng: quá ngắn
+- nhan_vat dòng 83 [Tiểu sử] Nguyễn Hòa: quá ngắn
+- nhan_vat dòng 84 [Tiểu sử] Ngô Văn Vân: quá ngắn
+- nhan_vat dòng 85 [Tiểu sử] Nguyễn Đức Hùng: quá ngắn
+- nhan_vat dòng 86 [Tiểu sử] Đặng Thị Rành: quá ngắn
+- nhan_vat dòng 87 [Tiểu sử] Lê Thị Riêng: quá ngắn
+- nhan_vat dòng 88 [Tiểu sử] Trần Văn Kiểu: quá ngắn
+- nhan_vat dòng 89 [Tiểu sử] Đoàn Văn Bơ: quá ngắn
+- nhan_vat dòng 90 [Tiểu sử] Nguyễn Thị Minh Châu: quá ngắn
+- nhan_vat dòng 91 [Tiểu sử] Dương Quang Đông: quá ngắn
+- nhan_vat dòng 92 [Tiểu sử] Nguyễn Sơn Hà: quá ngắn
+- nhan_vat dòng 93 [Tiểu sử] Phạm Văn Hai: quá ngắn
+- nhan_vat dòng 94 [Tiểu sử] Lê Minh Xuân: quá ngắn
+- nhan_vat dòng 95 [Tiểu sử] Lê Quang Định: quá ngắn
+- nhan_vat dòng 96 [Tiểu sử] Ngô Nhơn Tịnh: quá ngắn
+- nhan_vat dòng 97 [Tiểu sử] Nguyễn Đình Chiểu: quá ngắn
+- nhan_vat dòng 98 [Tiểu sử] Đỗ Trình Thoại: quá ngắn
+- nhan_vat dòng 99 [Tiểu sử] Võ Duy Dương: quá ngắn
+- nhan_vat dòng 100 [Tiểu sử] Trương Vĩnh Ký: quá ngắn
+- nhan_vat dòng 101 [Tiểu sử] Huỳnh Tịnh Của: quá ngắn
+- nhan_vat dòng 102 [Tiểu sử] Sương Nguyệt Anh: quá ngắn
+- nhan_vat dòng 103 [Tiểu sử] Bùi Quang Chiêu: quá ngắn
+- nhan_vat dòng 104 [Tiểu sử] Diệp Văn Cương: quá ngắn
+- nhan_vat dòng 105 [Tiểu sử] Trần Chánh Chiếu: quá ngắn
+- nhan_vat dòng 106 [Tiểu sử] Châu Văn Liêm: quá ngắn
+- nhan_vat dòng 107 [Tiểu sử] Ngô Gia Tự: quá ngắn
+- nhan_vat dòng 108 [Tiểu sử] Lý Chính Thắng: quá ngắn
+- nhan_vat dòng 109 [Tiểu sử] Trần Quốc Thảo: quá ngắn
+- nhan_vat dòng 110 [Tiểu sử] Hồ Thị Kỷ: quá ngắn
+- nhan_vat dòng 111 [Tiểu sử] Phan Văn Hân: quá ngắn
+- nhan_vat dòng 112 [Tiểu sử] Huỳnh Văn Bánh: quá ngắn
+- nhan_vat dòng 113 [Tiểu sử] Nguyễn Thái Bình: quá ngắn
+- nhan_vat dòng 114 [Tiểu sử] Quách Thị Trang: quá ngắn
+- nhan_vat dòng 115 [Tiểu sử] Thích Quảng Đức: quá ngắn
+- nhan_vat dòng 116 [Tiểu sử] Võ Văn Vân: quá ngắn
+- nhan_vat dòng 117 [Tiểu sử] Trần Đại Nghĩa: quá ngắn
+- nhan_vat dòng 118 [Tiểu sử] Phạm Hùng (Bình Dương): quá ngắn
+- nhan_vat dòng 119 [Tiểu sử] Đoàn Thị Liên: quá ngắn
+- nhan_vat dòng 120 [Tiểu sử] Hồ Văn Mên: quá ngắn
+- nhan_vat dòng 121 [Tiểu sử] Nguyễn Thị Minh Nhã: quá ngắn
+- nhan_vat dòng 122 [Tiểu sử] Châu Văn Biếc: quá ngắn
+- nhan_vat dòng 123 [Tiểu sử] Phạm Hữu Chí: quá ngắn
+- nhan_vat dòng 124 [Tiểu sử] Bùi Viện: quá ngắn
+- nhan_vat dòng 125 [Tiểu sử] Lê Văn Khôi: quá ngắn
+- nhan_vat dòng 126 [Tiểu sử] Phan Văn Trị: quá ngắn
+- nhan_vat dòng 127 [Tiểu sử] Nguyễn Phan Long: quá ngắn
+- nhan_vat dòng 128 [Tiểu sử] Dương Bạch Mai: quá ngắn
+- nhan_vat dòng 129 [Tiểu sử] Ung Văn Khiêm: quá ngắn
+- nhan_vat dòng 130 [Tiểu sử] Nguyễn Văn Hưởng (Nguyễn Thành Tâm): quá ngắn
+- nhan_vat dòng 131 [Tiểu sử] Phan Văn Trị (Bình Dương) - Nguyễn Thị Bảy: quá ngắn
+- nhan_vat dòng 132 [Tiểu sử] Trần Văn Thới: quá ngắn
+- nhan_vat dòng 133 [Tiểu sử] Nguyễn Văn Hai: quá ngắn
+- nhan_vat dòng 134 [Tiểu sử] Trương Hoàng Thanh: quá ngắn
+- nhan_vat dòng 135 [Tiểu sử] Nguyễn Công Bao: quá ngắn
+- nhan_vat dòng 136 [Tiểu sử] Đỗ Văn Chức: quá ngắn
+- nhan_vat dòng 137 [Tiểu sử] Lê Văn Tưởng: quá ngắn
+- nhan_vat dòng 138 [Tiểu sử] Đặng Vũ Hiệp: quá ngắn
+- nhan_vat dòng 139 [Tiểu sử] Hoàng Minh Thi: quá ngắn
+- nhan_vat dòng 140 [Tiểu sử] Phan Văn Đáng: quá ngắn
+- nhan_vat dòng 141 [Tiểu sử] Võ Trần Chí: quá ngắn
+- nhan_vat dòng 142 [Tiểu sử] Trần Tấn Toàn: quá ngắn
+- nhan_vat dòng 143 [Tiểu sử] Nguyễn Văn Côn: quá ngắn
+- nhan_vat dòng 144 [Tiểu sử] Tô Ký: quá ngắn
+- nhan_vat dòng 145 [Tiểu sử] Lê Quang Thành: quá ngắn
+- nhan_vat dòng 146 [Tiểu sử] Phạm Văn Dinh: quá ngắn
+- nhan_vat dòng 147 [Tiểu sử] Nguyễn Thị Định (Mẹ Việt Nam anh hùng Bà Rịa - Bình Dương - Sài Gòn): quá ngắn
+- nhan_vat dòng 148 [Tiểu sử] Trịnh Công Sơn: quá ngắn
+- nhan_vat dòng 149 [Tiểu sử] Nguyễn Thành Trung: quá ngắn
+- nhan_vat dòng 150 [Tiểu sử] Nguyễn Cửu Đàm: quá ngắn
+- nhan_vat dòng 154 [Tiểu sử] Trịnh Văn Cấn (Đội Cấn): quá ngắn
+- nhan_vat dòng 156 [Tiểu sử] Đoàn Thị Nghiệp: quá ngắn
+- nhan_vat dòng 158 [Tiểu sử] Võ Văn Dũng: quá ngắn
+- nhan_vat dòng 161 [Tiểu sử] Tôn Thất Hiệp: quá ngắn
+- nhan_vat dòng 162 [Tiểu sử] Nguyễn Duy: quá ngắn
+- nhan_vat dòng 163 [Tiểu sử] Trương Quyền: quá ngắn
+- nhan_vat dòng 164 [Tiểu sử] Hồ Quang: quá ngắn
+- nhan_vat dòng 165 [Tiểu sử] Âu Dương Lân: quá ngắn
+- nhan_vat dòng 166 [Tiểu sử] Nguyễn Văn Quá: quá ngắn
+- nhan_vat dòng 169 [Tiểu sử] Huỳnh Văn Tiểng: quá ngắn
+- nhan_vat dòng 170 [Tiểu sử] Hồ Văn Lung: quá ngắn
+- nhan_vat dòng 171 [Tiểu sử] Nguyễn Văn Nghĩa: quá ngắn
+- nhan_vat dòng 173 [Tiểu sử] Nguyễn Thanh Xuân (Bảy Bê): quá ngắn
+- nhan_vat dòng 174 [Tiểu sử] Hòa thượng Thích Thiện Hoa: quá ngắn
+- nhan_vat dòng 177 [Tiểu sử] Hòa thượng Thích Trí Quang: quá ngắn
+- nhan_vat dòng 178 [Tiểu sử] Hòa thượng Thích Thiện Hòa: quá ngắn
+- nhan_vat dòng 179 [Tiểu sử] Hòa thượng Thích Thiện Huệ: quá ngắn
+- nhan_vat dòng 180 [Tiểu sử] Hòa thượng Thích Đạt Phẩm: quá ngắn
+- nhan_vat dòng 182 [Tiểu sử] Phan Đình Viện: quá ngắn
+- nhan_vat dòng 183 [Tiểu sử] Thiền sư Đại Ngạn: quá ngắn
+- nhan_vat dòng 184 [Tiểu sử] Thiền sư Tổ Phật Ý - Linh Nhạc: quá ngắn
+- nhan_vat dòng 185 [Tiểu sử] Thiền sư Hải Tịnh: quá ngắn
+- nhan_vat dòng 186 [Tiểu sử] Thiền sư Khánh Long: có viết tắt
+- nhan_vat dòng 186 [Tiểu sử] Thiền sư Khánh Long: quá ngắn
+- nhan_vat dòng 188 [Tiểu sử] Thương nhân Hứa Bổn Hòa (Chú Hỏa): có viết tắt
+- nhan_vat dòng 189 [Tiểu sử] Bác sĩ Alexandre Yersin: quá ngắn
+- nhan_vat dòng 190 [Tiểu sử] Bác sĩ Albert Calmette: quá ngắn
+- nhan_vat dòng 191 [Tiểu sử] Má Tám Nhung (Dương Thị Nhung): quá ngắn
+- nhan_vat dòng 194 [Tiểu sử] Tiền hiền Lê Văn Lộc: quá ngắn
+- nhan_vat dòng 225 [Tiểu sử] Lê Văn Thọ: quá ngắn
+- nhan_vat dòng 228 [Tiểu sử] Nguyễn Văn Bứa: quá ngắn
+- nhan_vat dòng 231 [Tiểu sử] Nguyễn Văn Miên: quá ngắn
+- nhan_vat dòng 236 [Tiểu sử] Trần Văn Lắm: quá ngắn
+- nhan_vat dòng 238 [Tiểu sử] Lê Văn Tấn: quá ngắn
+- nhan_vat dòng 243 [Tiểu sử] Trần Văn Chẩm: quá ngắn
+- nhan_vat dòng 245 [Tiểu sử] Lê Văn Quới: quá ngắn
+- nhan_vat dòng 246 [Tiểu sử] Nguyễn Văn Chầu: quá ngắn
+- nhan_vat dòng 248 [Tiểu sử] Trần Văn Nhuận: quá ngắn
+- nhan_vat dòng 254 [Tiểu sử] Nguyễn Văn Chúc: quá ngắn
+- nhan_vat dòng 259 [Tiểu sử] Lê Văn Tấn (Cán bộ cách mạng vùng Gia Định): quá ngắn
+- nhan_vat dòng 261 [Tiểu sử] Trần Văn Cương (Chiến sĩ biệt động Sài Gòn): quá ngắn
+- nhan_vat dòng 264 [Tiểu sử] Trần Văn Nghiêm: quá ngắn
+- nhan_vat dòng 267 [Tiểu sử] Trần Văn Năng: quá ngắn
+- nhan_vat dòng 270 [Tiểu sử] Trần Văn Bé (Cán bộ cách mạng vùng Lái Thiêu): quá ngắn
+- nhan_vat dòng 271 [Tiểu sử] Nguyễn Văn Đực (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 273 [Tiểu sử] Nguyễn Văn Chấn (Cán bộ cách mạng tỉnh Bà Rịa): quá ngắn
+- nhan_vat dòng 275 [Tiểu sử] Trần Văn Kiệt (Cán bộ cách mạng vùng Đất Đỏ): quá ngắn
+- nhan_vat dòng 278 [Tiểu sử] Trần Văn Nở: quá ngắn
+- nhan_vat dòng 279 [Tiểu sử] Nguyễn Văn Khởi (Cán bộ cách mạng vùng Vũng Tàu): quá ngắn
+- nhan_vat dòng 280 [Tiểu sử] Lê Văn Tám: quá ngắn
+- nhan_vat dòng 281 [Tiểu sử] Nguyễn Văn Nghi (Cán bộ cách mạng vùng Sài Gòn Chợ Lớn): quá ngắn
+- nhan_vat dòng 283 [Tiểu sử] Trần Văn Mười (Cán bộ cách mạng vùng Hóc Môn): quá ngắn
+- nhan_vat dòng 286 [Tiểu sử] Trần Văn Khéo: quá ngắn
+- nhan_vat dòng 288 [Tiểu sử] Lê Văn Tùng (Cán bộ cách mạng vùng Gò Vấp): quá ngắn
+- nhan_vat dòng 289 [Tiểu sử] Nguyễn Thị Tám (Mẹ Việt Nam anh hùng Nguyễn Thị Tám - Củ Chi): quá ngắn
+- nhan_vat dòng 290 [Tiểu sử] Nguyễn Văn Nở (Cán bộ cách mạng tỉnh Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 292 [Tiểu sử] Lê Văn Tám (Cán bộ kháng chiến vùng Dầu Tiếng): quá ngắn
+- nhan_vat dòng 295 [Tiểu sử] Trần Văn Chẩn: quá ngắn
+- nhan_vat dòng 296 [Tiểu sử] Nguyễn Văn Lợi (Cán bộ cách mạng vùng Bàu Bàng): quá ngắn
+- nhan_vat dòng 298 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng tỉnh Bà Rịa): quá ngắn
+- nhan_vat dòng 302 [Tiểu sử] Trần Văn Bé (Cán bộ cách mạng vùng Long Điền): quá ngắn
+- nhan_vat dòng 303 [Tiểu sử] Nguyễn Văn Đực (Cán bộ cách mạng vùng Xuyên Mộc): quá ngắn
+- nhan_vat dòng 306 [Tiểu sử] Nguyễn Thị Út (Mẹ Việt Nam anh hùng Nguyễn Thị Út - Củ Chi): quá ngắn
+- nhan_vat dòng 308 [Tiểu sử] Nguyễn Văn Năng (Cán bộ cách mạng vùng Bình Chánh): quá ngắn
+- nhan_vat dòng 310 [Tiểu sử] Nguyễn Văn Chánh (Chiến sĩ biệt động Sài Gòn): quá ngắn
+- nhan_vat dòng 312 [Tiểu sử] Lê Văn Tám (Cán bộ cách mạng vùng Thủ Đức): quá ngắn
+- nhan_vat dòng 314 [Tiểu sử] Trần Văn Nữa (Cán bộ cách mạng vùng Phú Nhuận Gia Định): quá ngắn
+- nhan_vat dòng 315 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng vùng Bến Cát): quá ngắn
+- nhan_vat dòng 317 [Tiểu sử] Trần Văn Nữa (Cán bộ kháng chiến vùng Tân Uyên): quá ngắn
+- nhan_vat dòng 320 [Tiểu sử] Trần Văn Mười (Cán bộ cách mạng vùng Dĩ An): quá ngắn
+- nhan_vat dòng 321 [Tiểu sử] Nguyễn Văn Nữa (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 323 [Tiểu sử] Nguyễn Văn Nữa (Cán bộ cách mạng tỉnh Bà Rịa): quá ngắn
+- nhan_vat dòng 327 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng vùng Đất Đỏ): quá ngắn
+- nhan_vat dòng 328 [Tiểu sử] Trần Văn Nữa (Cán bộ cách mạng vùng Châu Đức): quá ngắn
+- nhan_vat dòng 333 [Tiểu sử] Nguyễn Văn Chẩn (Cán bộ cách mạng vùng Hóc Môn): quá ngắn
+- nhan_vat dòng 337 [Tiểu sử] Lê Văn Cảng (Cán bộ cách mạng vùng Nhà Bè): quá ngắn
+- nhan_vat dòng 340 [Tiểu sử] Nguyễn Văn Chánh (Cán bộ cách mạng tỉnh Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 342 [Tiểu sử] Trần Văn Nho (Cán bộ kháng chiến vùng Dầu Tiếng): quá ngắn
+- nhan_vat dòng 345 [Tiểu sử] Trần Văn Cảng (Cán bộ cách mạng vùng Thuận An): quá ngắn
+- nhan_vat dòng 346 [Tiểu sử] Nguyễn Văn Khởi (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 348 [Tiểu sử] Nguyễn Văn Chánh (Cán bộ cách mạng tỉnh Bà Rịa): quá ngắn
+- nhan_vat dòng 352 [Tiểu sử] Nguyễn Văn Năng (Cán bộ cách mạng vùng Đất Đỏ): quá ngắn
+- nhan_vat dòng 353 [Tiểu sử] Trần Văn Cảng (Cán bộ cách mạng vùng Xuyên Mộc): quá ngắn
+- nhan_vat dòng 357 [Tiểu sử] Nguyễn Văn Nghiêm (Cán bộ cách mạng vùng Nhà Bè): quá ngắn
+- nhan_vat dòng 359 [Tiểu sử] Nguyễn Văn Mạnh (Chiến sĩ biệt động Sài Gòn): quá ngắn
+- nhan_vat dòng 361 [Tiểu sử] Lê Văn Năng (Cán bộ cách mạng vùng Thủ Đức): quá ngắn
+- nhan_vat dòng 364 [Tiểu sử] Nguyễn Văn Cảng (Cán bộ cách mạng tỉnh Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 366 [Tiểu sử] Trần Văn Khởi (Cán bộ kháng chiến vùng Bến Cát): quá ngắn
+- nhan_vat dòng 369 [Tiểu sử] Trần Văn Hưởng (Cán bộ cách mạng vùng Tân Uyên): quá ngắn
+- nhan_vat dòng 370 [Tiểu sử] Nguyễn Văn Nghiêm (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 372 [Tiểu sử] Nguyễn Văn Cảng (Cán bộ cách mạng tỉnh Bà Rịa): quá ngắn
+- nhan_vat dòng 376 [Tiểu sử] Nguyễn Văn Khởi (Cán bộ cách mạng vùng Long Điền): quá ngắn
+- nhan_vat dòng 377 [Tiểu sử] Trần Văn Năng (Cán bộ cách mạng vùng Phú Mỹ): quá ngắn
+- nhan_vat dòng 383 [Tiểu sử] Nguyễn Văn Tám (Cán bộ cách mạng vùng Bình Chánh): quá ngắn
+- nhan_vat dòng 387 [Tiểu sử] Lê Văn Cư (Cán bộ cách mạng vùng Thủ Đức): quá ngắn
+- nhan_vat dòng 390 [Tiểu sử] Nguyễn Văn Cử (Cán bộ cách mạng vùng Nhà Bè): quá ngắn
+- nhan_vat dòng 391 [Tiểu sử] Lê Thị Mùi (Mẹ Việt Nam anh hùng Lê Thị Mùi - Củ Chi): quá ngắn
+- nhan_vat dòng 393 [Tiểu sử] Nguyễn Văn Bảy (Cán bộ cách mạng vùng Hóc Môn): quá ngắn
+- nhan_vat dòng 395 [Tiểu sử] Trần Văn Chín (Chiến sĩ biệt động Sài Gòn): quá ngắn
+- nhan_vat dòng 397 [Tiểu sử] Lê Văn Mười (Cán bộ cách mạng vùng Thủ Đức): quá ngắn
+- nhan_vat dòng 399 [Tiểu sử] Trần Văn Mười (Cán bộ cách mạng vùng Hóc Môn Gia Định): quá ngắn
+- nhan_vat dòng 400 [Tiểu sử] Nguyễn Văn Nho (Cán bộ cách mạng tỉnh Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 402 [Tiểu sử] Trần Văn Cử (Cán bộ kháng chiến vùng Dầu Tiếng): quá ngắn
+- nhan_vat dòng 405 [Tiểu sử] Trần Văn Cử (Cán bộ cách mạng vùng Thuận An): quá ngắn
+- nhan_vat dòng 406 [Tiểu sử] Nguyễn Văn Bảy (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 409 [Tiểu sử] Trần Văn Bảy (Cán bộ cách mạng vùng Dĩ An): quá ngắn
+- nhan_vat dòng 410 [Tiểu sử] Nguyễn Văn Chín (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 413 [Tiểu sử] Trần Văn Chín (Cán bộ cách mạng vùng Lái Thiêu): quá ngắn
+- nhan_vat dòng 414 [Tiểu sử] Nguyễn Văn Nho (Cán bộ cách mạng vùng Tân Uyên): quá ngắn
+- nhan_vat dòng 415 [Tiểu sử] Nguyễn Văn Nho (Cán bộ cách mạng tỉnh Bà Rịa): quá ngắn
+- nhan_vat dòng 419 [Tiểu sử] Nguyễn Văn Bảy (Cán bộ cách mạng vùng Long Điền): quá ngắn
+- nhan_vat dòng 420 [Tiểu sử] Trần Văn Bảy (Cán bộ cách mạng vùng Xuyên Mộc): quá ngắn
+- nhan_vat dòng 423 [Tiểu sử] Trần Văn Chín (Cán bộ cách mạng vùng Đất Đỏ): quá ngắn
+- nhan_vat dòng 426 [Tiểu sử] Trần Văn Mười (Cán bộ cách mạng vùng Châu Đức): quá ngắn
+- nhan_vat dòng 429 [Tiểu sử] Trần Văn Cử (Cán bộ cách mạng vùng Long Hải): quá ngắn
+- nhan_vat dòng 433 [Tiểu sử] Nguyễn Văn Nữa (Cán bộ cách mạng vùng Nhà Bè): quá ngắn
+- nhan_vat dòng 439 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng vùng Bình Chánh): quá ngắn
+- nhan_vat dòng 442 [Tiểu sử] Nguyễn Văn Cư (Cán bộ cách mạng vùng Hóc Môn): quá ngắn
+- nhan_vat dòng 444 [Tiểu sử] Trần Văn Bảy (Chiến sĩ biệt động Sài Gòn): quá ngắn
+- nhan_vat dòng 446 [Tiểu sử] Lê Văn Cảng (Cán bộ cách mạng vùng Thủ Đức): quá ngắn
+- nhan_vat dòng 448 [Tiểu sử] Trần Văn Nho (Cán bộ cách mạng vùng Hóc Môn Gia Định): quá ngắn
+- nhan_vat dòng 449 [Tiểu sử] Nguyễn Văn Nữa (Cán bộ cách mạng tỉnh Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 451 [Tiểu sử] Trần Văn Nữa (Cán bộ kháng chiến vùng Dầu Tiếng): quá ngắn
+- nhan_vat dòng 454 [Tiểu sử] Trần Văn Nữa (Cán bộ cách mạng vùng Thuận An): quá ngắn
+- nhan_vat dòng 455 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 458 [Tiểu sử] Trần Văn Nho (Cán bộ cách mạng vùng Dĩ An): quá ngắn
+- nhan_vat dòng 459 [Tiểu sử] Nguyễn Văn Tám (Cán bộ cách mạng vùng Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 462 [Tiểu sử] Trần Văn Mười (Cán bộ cách mạng vùng Lái Thiêu): quá ngắn
+- nhan_vat dòng 463 [Tiểu sử] Nguyễn Văn Nữa (Cán bộ cách mạng vùng Tân Uyên): quá ngắn
+- nhan_vat dòng 466 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng vùng Long Điền): quá ngắn
+- nhan_vat dòng 467 [Tiểu sử] Trần Văn Nho (Cán bộ cách mạng vùng Xuyên Mộc): quá ngắn
+- nhan_vat dòng 469 [Tiểu sử] Trần Văn Nho (Cán bộ cách mạng vùng Đất Đỏ): quá ngắn
+- nhan_vat dòng 474 [Tiểu sử] Trần Văn Nữa (Cán bộ cách mạng vùng Phước Hải): quá ngắn
+- nhan_vat dòng 477 [Tiểu sử] Trần Văn Tám (Cán bộ cách mạng vùng Bến Cát): quá ngắn
+- nhan_vat dòng 483 [Tiểu sử] Nguyễn Văn Nữa (Cán bộ cách mạng vùng Thủ Đức): quá ngắn
+- nhan_vat dòng 490 [Tiểu sử] Lê Văn Cảng (Cán bộ cách mạng tỉnh Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 492 [Tiểu sử] Trần Văn Cảng (Cán bộ kháng chiến vùng Bến Cát): quá ngắn
+- nhan_vat dòng 495 [Tiểu sử] Trần Văn Cảng (Cán bộ cách mạng vùng Tân Uyên): quá ngắn
+- nhan_vat dòng 497 [Tiểu sử] Lê Văn Cảng (Cán bộ cách mạng tỉnh Bà Rịa): quá ngắn
+- nhan_vat dòng 501 [Tiểu sử] Nguyễn Văn Cảng (Cán bộ cách mạng vùng Long Điền): quá ngắn
+- nhan_vat dòng 502 [Tiểu sử] Trần Văn Cảng (Cán bộ cách mạng vùng Phú Mỹ): quá ngắn
+- nhan_vat dòng 504 [Tiểu sử] Trần Văn Tám (Cán bộ cách mạng vùng Vũng Tàu): quá ngắn
+- nhan_vat dòng 509 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng vùng Nhà Bè): quá ngắn
+- nhan_vat dòng 510 [Tiểu sử] Trần Thị Mười (Mẹ Việt Nam anh hùng Trần Thị Mười - Củ Chi): quá ngắn
+- nhan_vat dòng 514 [Tiểu sử] Lê Văn Chín (Cán bộ cách mạng vùng Gò Vấp Gia Định): quá ngắn
+- nhan_vat dòng 518 [Tiểu sử] Trần Văn Bảy (Cán bộ cách mạng vùng Tân Bình Gia Định): quá ngắn
+- nhan_vat dòng 520 [Tiểu sử] Lê Thị Bảy (Mẹ Việt Nam anh hùng Lê Thị Bảy - Nhà Bè): quá ngắn
+- nhan_vat dòng 521 [Tiểu sử] Trần Văn Sáu (Cán bộ cách mạng vùng Bình Tân Gia Định): quá ngắn
+- nhan_vat dòng 524 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng tỉnh Thủ Dầu Một): quá ngắn
+- nhan_vat dòng 526 [Tiểu sử] Trần Văn Mười (Cán bộ kháng chiến vùng Bến Cát): quá ngắn
+- nhan_vat dòng 528 [Tiểu sử] Nguyễn Văn Mười (Cán bộ cách mạng vùng Tân Uyên): quá ngắn
+- nhan_vat dòng 532 [Tiểu sử] Nguyễn Văn Chín (Cán bộ cách mạng vùng Bàu Bàng): quá ngắn
+- nhan_vat dòng 533 [Tiểu sử] Trần Văn Chín (Cán bộ cách mạng vùng Bắc Tân Uyên): quá ngắn
+- nhan_vat dòng 535 [Tiểu sử] Trần Văn Bảy (Cán bộ cách mạng vùng Lái Thiêu): quá ngắn
+- nhan_vat dòng 539 [Tiểu sử] Trần Văn Mười (Cán bộ cách mạng vùng Long Điền): quá ngắn
+- nhan_vat dòng 540 [Tiểu sử] Lê Văn Mười (Cán bộ cách mạng vùng Phú Mỹ): quá ngắn
+- nhan_vat dòng 542 [Tiểu sử] Lê Văn Chín (Cán bộ cách mạng vùng Vũng Tàu): quá ngắn
+- nhan_vat dòng 546 [Tiểu sử] Nguyễn Văn Bảy (Cán bộ cách mạng vùng Châu Đức): quá ngắn
+- nhan_vat dòng 548 [Tiểu sử] Lê Văn Sáu (Cán bộ cách mạng vùng Long Điền): quá ngắn
+- nhan_vat dòng 552 [Tiểu sử] Nguyễn Văn Sáu (Cán bộ cách mạng vùng Xuyên Mộc): quá ngắn
+- tran_chien dòng 5 [Giới thiệu khái quát] Chiến dịch bình định Chân Lạp, xác lập chủ quyền vùng đất Sài Gòn - Gia Định (1698 - 1700): quá ngắn
+- tran_chien dòng 5 [Bối cảnh lịch sử] Chiến dịch bình định Chân Lạp, xác lập chủ quyền vùng đất Sài Gòn - Gia Định (1698 - 1700): quá ngắn
+- tran_chien dòng 5 [Ý nghĩa lịch sử] Chiến dịch bình định Chân Lạp, xác lập chủ quyền vùng đất Sài Gòn - Gia Định (1698 - 1700): quá ngắn
+- tran_chien dòng 6 [Giới thiệu khái quát] Trận thủy chiến Rạch Gầm - Xoài Mút bảo vệ vùng đất Gia Định (1785): quá ngắn
+- tran_chien dòng 6 [Bối cảnh lịch sử] Trận thủy chiến Rạch Gầm - Xoài Mút bảo vệ vùng đất Gia Định (1785): quá ngắn
+- tran_chien dòng 6 [Ý nghĩa lịch sử] Trận thủy chiến Rạch Gầm - Xoài Mút bảo vệ vùng đất Gia Định (1785): quá ngắn
+- tran_chien dòng 7 [Giới thiệu khái quát] Trận thành Gia Định chống liên quân Pháp - Tây Ban Nha (1859): quá ngắn
+- tran_chien dòng 7 [Bối cảnh lịch sử] Trận thành Gia Định chống liên quân Pháp - Tây Ban Nha (1859): quá ngắn
+- tran_chien dòng 7 [Ý nghĩa lịch sử] Trận thành Gia Định chống liên quân Pháp - Tây Ban Nha (1859): quá ngắn
+- tran_chien dòng 8 [Giới thiệu khái quát] Trận đánh đồn Chợ Rẫy và phòng tuyến Sài Gòn - Chợ Lớn (1860): quá ngắn
+- tran_chien dòng 8 [Bối cảnh lịch sử] Trận đánh đồn Chợ Rẫy và phòng tuyến Sài Gòn - Chợ Lớn (1860): quá ngắn
+- tran_chien dòng 8 [Ý nghĩa lịch sử] Trận đánh đồn Chợ Rẫy và phòng tuyến Sài Gòn - Chợ Lớn (1860): quá ngắn
+- tran_chien dòng 9 [Giới thiệu khái quát] Trận Đại đồn Chí Hòa (1861): quá ngắn
+- tran_chien dòng 10 [Giới thiệu khái quát] Trận đánh đắm tàu chiến L'Espérance trên sông Nhật Tảo (1861): quá ngắn
+- tran_chien dòng 10 [Bối cảnh lịch sử] Trận đánh đắm tàu chiến L'Espérance trên sông Nhật Tảo (1861): quá ngắn
+- tran_chien dòng 10 [Ý nghĩa lịch sử] Trận đánh đắm tàu chiến L'Espérance trên sông Nhật Tảo (1861): quá ngắn
+- tran_chien dòng 11 [Giới thiệu khái quát] Cuộc khởi nghĩa của nghĩa quân Trương Định tại vùng Tân Hòa - Gò Công và Rừng Sác Cần Giờ (1861 - 1864): quá ngắn
+- tran_chien dòng 11 [Bối cảnh lịch sử] Cuộc khởi nghĩa của nghĩa quân Trương Định tại vùng Tân Hòa - Gò Công và Rừng Sác Cần Giờ (1861 - 1864): quá ngắn
+- tran_chien dòng 11 [Ý nghĩa lịch sử] Cuộc khởi nghĩa của nghĩa quân Trương Định tại vùng Tân Hòa - Gò Công và Rừng Sác Cần Giờ (1861 - 1864): quá ngắn
+- tran_chien dòng 12 [Giới thiệu khái quát] Cuộc kháng chiến của nghĩa quân Nguyễn Hữu Huân tại Gia Định - Tân An - Mỹ Tho (1861 - 1875): quá ngắn
+- tran_chien dòng 12 [Bối cảnh lịch sử] Cuộc kháng chiến của nghĩa quân Nguyễn Hữu Huân tại Gia Định - Tân An - Mỹ Tho (1861 - 1875): quá ngắn
+- tran_chien dòng 12 [Ý nghĩa lịch sử] Cuộc kháng chiến của nghĩa quân Nguyễn Hữu Huân tại Gia Định - Tân An - Mỹ Tho (1861 - 1875): quá ngắn
+- tran_chien dòng 13 [Giới thiệu khái quát] Cuộc khởi nghĩa 18 Thôn Vườn Trầu của nghĩa quân Phan Công Hớn (1885): quá ngắn
+- tran_chien dòng 13 [Bối cảnh lịch sử] Cuộc khởi nghĩa 18 Thôn Vườn Trầu của nghĩa quân Phan Công Hớn (1885): quá ngắn
+- tran_chien dòng 13 [Ý nghĩa lịch sử] Cuộc khởi nghĩa 18 Thôn Vườn Trầu của nghĩa quân Phan Công Hớn (1885): quá ngắn
+- tran_chien dòng 14 [Giới thiệu khái quát] Cuộc khởi nghĩa của Hội kín Nguyễn An Ninh và Phan Xích Long phá Khám Lớn Sài Gòn (1913 - 1916): quá ngắn
+- tran_chien dòng 14 [Bối cảnh lịch sử] Cuộc khởi nghĩa của Hội kín Nguyễn An Ninh và Phan Xích Long phá Khám Lớn Sài Gòn (1913 - 1916): quá ngắn
+- tran_chien dòng 14 [Ý nghĩa lịch sử] Cuộc khởi nghĩa của Hội kín Nguyễn An Ninh và Phan Xích Long phá Khám Lớn Sài Gòn (1913 - 1916): quá ngắn
+- tran_chien dòng 15 [Giới thiệu khái quát] Cuộc bãi công của công nhân Xưởng Ba Son (1925): quá ngắn
+- tran_chien dòng 15 [Bối cảnh lịch sử] Cuộc bãi công của công nhân Xưởng Ba Son (1925): quá ngắn
+- tran_chien dòng 15 [Ý nghĩa lịch sử] Cuộc bãi công của công nhân Xưởng Ba Son (1925): quá ngắn
+- tran_chien dòng 16 [Giới thiệu khái quát] Cao trào đấu tranh cách mạng 1930 - 1931 của công nhân Đề pô xe lửa Dĩ An và nông dân Hóc Môn - Đức Hòa: quá ngắn
+- tran_chien dòng 16 [Bối cảnh lịch sử] Cao trào đấu tranh cách mạng 1930 - 1931 của công nhân Đề pô xe lửa Dĩ An và nông dân Hóc Môn - Đức Hòa: quá ngắn
+- tran_chien dòng 16 [Ý nghĩa lịch sử] Cao trào đấu tranh cách mạng 1930 - 1931 của công nhân Đề pô xe lửa Dĩ An và nông dân Hóc Môn - Đức Hòa: quá ngắn
+- tran_chien dòng 17 [Giới thiệu khái quát] Khởi nghĩa Nam Kỳ tại Sài Gòn - Gia Định, Thủ Dầu Một và Bà Rịa (1940): quá ngắn
+- tran_chien dòng 17 [Bối cảnh lịch sử] Khởi nghĩa Nam Kỳ tại Sài Gòn - Gia Định, Thủ Dầu Một và Bà Rịa (1940): quá ngắn
+- tran_chien dòng 17 [Ý nghĩa lịch sử] Khởi nghĩa Nam Kỳ tại Sài Gòn - Gia Định, Thủ Dầu Một và Bà Rịa (1940): quá ngắn
+- tran_chien dòng 18 [Giới thiệu khái quát] Tổng khởi nghĩa giành chính quyền Cách mạng Tháng Tám tại Sài Gòn, Thủ Dầu Một và Bà Rịa (1945): quá ngắn
+- tran_chien dòng 18 [Bối cảnh lịch sử] Tổng khởi nghĩa giành chính quyền Cách mạng Tháng Tám tại Sài Gòn, Thủ Dầu Một và Bà Rịa (1945): quá ngắn
+- tran_chien dòng 18 [Ý nghĩa lịch sử] Tổng khởi nghĩa giành chính quyền Cách mạng Tháng Tám tại Sài Gòn, Thủ Dầu Một và Bà Rịa (1945): quá ngắn
+- tran_chien dòng 19 [Giới thiệu khái quát] Ngày Nam Bộ kháng chiến tại Cột cờ Thủ Ngữ và nội đô Sài Gòn (1945): quá ngắn
+- tran_chien dòng 19 [Bối cảnh lịch sử] Ngày Nam Bộ kháng chiến tại Cột cờ Thủ Ngữ và nội đô Sài Gòn (1945): quá ngắn
+- tran_chien dòng 19 [Ý nghĩa lịch sử] Ngày Nam Bộ kháng chiến tại Cột cờ Thủ Ngữ và nội đô Sài Gòn (1945): quá ngắn
+- tran_chien dòng 20 [Giới thiệu khái quát] Trận phục kích giao thông đường 16 và các trận chống càn tại Chiến khu Đ (1946 - 1954): quá ngắn
+- tran_chien dòng 20 [Bối cảnh lịch sử] Trận phục kích giao thông đường 16 và các trận chống càn tại Chiến khu Đ (1946 - 1954): quá ngắn
+- tran_chien dòng 20 [Ý nghĩa lịch sử] Trận phục kích giao thông đường 16 và các trận chống càn tại Chiến khu Đ (1946 - 1954): quá ngắn
+- tran_chien dòng 21 [Giới thiệu khái quát] Trận đánh tháp canh Cầu Bà Kiên khai sinh nghệ thuật Đặc công (1948): quá ngắn
+- tran_chien dòng 21 [Bối cảnh lịch sử] Trận đánh tháp canh Cầu Bà Kiên khai sinh nghệ thuật Đặc công (1948): quá ngắn
+- tran_chien dòng 21 [Ý nghĩa lịch sử] Trận đánh tháp canh Cầu Bà Kiên khai sinh nghệ thuật Đặc công (1948): quá ngắn
+- tran_chien dòng 22 [Giới thiệu khái quát] Trận chống càn Láng Le - Bàu Cò tại Bình Chánh (1948): quá ngắn
+- tran_chien dòng 22 [Bối cảnh lịch sử] Trận chống càn Láng Le - Bàu Cò tại Bình Chánh (1948): quá ngắn
+- tran_chien dòng 22 [Ý nghĩa lịch sử] Trận chống càn Láng Le - Bàu Cò tại Bình Chánh (1948): quá ngắn
+- tran_chien dòng 23 [Giới thiệu khái quát] Trận tập kích lựu đạn phá cuộc mít tinh của thực dân Pháp tại Đất Đỏ (1948): quá ngắn
+- tran_chien dòng 23 [Bối cảnh lịch sử] Trận tập kích lựu đạn phá cuộc mít tinh của thực dân Pháp tại Đất Đỏ (1948): quá ngắn
+- tran_chien dòng 23 [Ý nghĩa lịch sử] Trận tập kích lựu đạn phá cuộc mít tinh của thực dân Pháp tại Đất Đỏ (1948): quá ngắn
+- tran_chien dòng 24 [Giới thiệu khái quát] Trận chống càn Chiến khu An Phú Đông - Vườn Cau Đỏ (1948 - 1950): quá ngắn
+- tran_chien dòng 24 [Bối cảnh lịch sử] Trận chống càn Chiến khu An Phú Đông - Vườn Cau Đỏ (1948 - 1950): quá ngắn
+- tran_chien dòng 24 [Ý nghĩa lịch sử] Trận chống càn Chiến khu An Phú Đông - Vườn Cau Đỏ (1948 - 1950): quá ngắn
+- tran_chien dòng 25 [Giới thiệu khái quát] Cuộc biểu tình lịch sử của học sinh, sinh viên Sài Gòn và đám tang trò Trần Văn Ơn (1950): quá ngắn
+- tran_chien dòng 25 [Bối cảnh lịch sử] Cuộc biểu tình lịch sử của học sinh, sinh viên Sài Gòn và đám tang trò Trần Văn Ơn (1950): quá ngắn
+- tran_chien dòng 25 [Ý nghĩa lịch sử] Cuộc biểu tình lịch sử của học sinh, sinh viên Sài Gòn và đám tang trò Trần Văn Ơn (1950): quá ngắn
+- tran_chien dòng 26 [Giới thiệu khái quát] Trận tập kích Bót Cây Trường tại Bàu Bàng (1950): quá ngắn
+- tran_chien dòng 26 [Bối cảnh lịch sử] Trận tập kích Bót Cây Trường tại Bàu Bàng (1950): quá ngắn
+- tran_chien dòng 26 [Ý nghĩa lịch sử] Trận tập kích Bót Cây Trường tại Bàu Bàng (1950): quá ngắn
+- tran_chien dòng 27 [Giới thiệu khái quát] Trận phục kích giao thông Bố Lá trên Đường 14 (1950): quá ngắn
+- tran_chien dòng 27 [Bối cảnh lịch sử] Trận phục kích giao thông Bố Lá trên Đường 14 (1950): quá ngắn
+- tran_chien dòng 27 [Ý nghĩa lịch sử] Trận phục kích giao thông Bố Lá trên Đường 14 (1950): quá ngắn
+- tran_chien dòng 28 [Giới thiệu khái quát] Cuộc đấu tranh của các chiến sĩ cách mạng tại Nhà tù Phú Lợi chống vụ đầu độc tù chính trị (1958): quá ngắn
+- tran_chien dòng 28 [Bối cảnh lịch sử] Cuộc đấu tranh của các chiến sĩ cách mạng tại Nhà tù Phú Lợi chống vụ đầu độc tù chính trị (1958): quá ngắn
+- tran_chien dòng 28 [Ý nghĩa lịch sử] Cuộc đấu tranh của các chiến sĩ cách mạng tại Nhà tù Phú Lợi chống vụ đầu độc tù chính trị (1958): quá ngắn
+- tran_chien dòng 29 [Giới thiệu khái quát] Trận đặt mìn cầu Công Lý mưu sát Bộ trưởng Quốc phòng Mỹ Robert McNamara (1964): quá ngắn
+- tran_chien dòng 29 [Bối cảnh lịch sử] Trận đặt mìn cầu Công Lý mưu sát Bộ trưởng Quốc phòng Mỹ Robert McNamara (1964): quá ngắn
+- tran_chien dòng 29 [Ý nghĩa lịch sử] Trận đặt mìn cầu Công Lý mưu sát Bộ trưởng Quốc phòng Mỹ Robert McNamara (1964): quá ngắn
+- tran_chien dòng 30 [Giới thiệu khái quát] Chiến dịch Bình Giã đánh bại chiến thuật 'Trực thăng vận', 'Thiết xa vận' (1964 - 1965): quá ngắn
+- tran_chien dòng 30 [Bối cảnh lịch sử] Chiến dịch Bình Giã đánh bại chiến thuật 'Trực thăng vận', 'Thiết xa vận' (1964 - 1965): quá ngắn
+- tran_chien dòng 30 [Ý nghĩa lịch sử] Chiến dịch Bình Giã đánh bại chiến thuật 'Trực thăng vận', 'Thiết xa vận' (1964 - 1965): quá ngắn
+- tran_chien dòng 31 [Giới thiệu khái quát] Trận thắng Bàu Bàng tiêu diệt quân viễn chinh Hoa Kỳ (1965): quá ngắn
+- tran_chien dòng 31 [Bối cảnh lịch sử] Trận thắng Bàu Bàng tiêu diệt quân viễn chinh Hoa Kỳ (1965): quá ngắn
+- tran_chien dòng 31 [Ý nghĩa lịch sử] Trận thắng Bàu Bàng tiêu diệt quân viễn chinh Hoa Kỳ (1965): quá ngắn
+- tran_chien dòng 32 [Giới thiệu khái quát] Trận chống càn Crimp tại Địa đạo Củ Chi (1966): quá ngắn
+- tran_chien dòng 32 [Bối cảnh lịch sử] Trận chống càn Crimp tại Địa đạo Củ Chi (1966): quá ngắn
+- tran_chien dòng 32 [Ý nghĩa lịch sử] Trận chống càn Crimp tại Địa đạo Củ Chi (1966): quá ngắn
+- tran_chien dòng 33 [Giới thiệu khái quát] Trận chống càn Bông Trang - Nhà Đỏ tại Bàu Bàng (1966): quá ngắn
+- tran_chien dòng 33 [Bối cảnh lịch sử] Trận chống càn Bông Trang - Nhà Đỏ tại Bàu Bàng (1966): quá ngắn
+- tran_chien dòng 33 [Ý nghĩa lịch sử] Trận chống càn Bông Trang - Nhà Đỏ tại Bàu Bàng (1966): quá ngắn
+- tran_chien dòng 34 [Giới thiệu khái quát] Trận chống càn Cedar Falls tại Củ Chi và Tam Giác Sắt (1967): quá ngắn
+- tran_chien dòng 34 [Bối cảnh lịch sử] Trận chống càn Cedar Falls tại Củ Chi và Tam Giác Sắt (1967): quá ngắn
+- tran_chien dòng 34 [Ý nghĩa lịch sử] Trận chống càn Cedar Falls tại Củ Chi và Tam Giác Sắt (1967): quá ngắn
+- tran_chien dòng 35 [Giới thiệu khái quát] Các trận đánh tàu chiến trên tuyến sông Lòng Tàu của Đoàn 10 Đặc công Rừng Sác (1966 - 1975): quá ngắn
+- tran_chien dòng 35 [Bối cảnh lịch sử] Các trận đánh tàu chiến trên tuyến sông Lòng Tàu của Đoàn 10 Đặc công Rừng Sác (1966 - 1975): quá ngắn
+- tran_chien dòng 35 [Ý nghĩa lịch sử] Các trận đánh tàu chiến trên tuyến sông Lòng Tàu của Đoàn 10 Đặc công Rừng Sác (1966 - 1975): quá ngắn
+- tran_chien dòng 36 [Giới thiệu khái quát] Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân tại Sài Gòn - Gia Định (1968): quá ngắn
+- tran_chien dòng 36 [Bối cảnh lịch sử] Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân tại Sài Gòn - Gia Định (1968): quá ngắn
+- tran_chien dòng 36 [Ý nghĩa lịch sử] Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân tại Sài Gòn - Gia Định (1968): quá ngắn
+- tran_chien dòng 37 [Giới thiệu khái quát] Trận tập kích Dinh Độc Lập của Đội 5 Biệt động Sài Gòn (1968): quá ngắn
+- tran_chien dòng 37 [Bối cảnh lịch sử] Trận tập kích Dinh Độc Lập của Đội 5 Biệt động Sài Gòn (1968): quá ngắn
+- tran_chien dòng 37 [Ý nghĩa lịch sử] Trận tập kích Dinh Độc Lập của Đội 5 Biệt động Sài Gòn (1968): quá ngắn
+- tran_chien dòng 38 [Giới thiệu khái quát] Trận tập kích Kho xăng Nhà Bè của Đoàn 10 Đặc công Rừng Sác (1973): quá ngắn
+- tran_chien dòng 38 [Bối cảnh lịch sử] Trận tập kích Kho xăng Nhà Bè của Đoàn 10 Đặc công Rừng Sác (1973): quá ngắn
+- tran_chien dòng 38 [Ý nghĩa lịch sử] Trận tập kích Kho xăng Nhà Bè của Đoàn 10 Đặc công Rừng Sác (1973): quá ngắn
+- tran_chien dòng 39 [Giới thiệu khái quát] Trận đánh Cầu Rạch Chiếc mở cửa ngõ phía Đông vào Sài Gòn (1975): quá ngắn
+- tran_chien dòng 39 [Bối cảnh lịch sử] Trận đánh Cầu Rạch Chiếc mở cửa ngõ phía Đông vào Sài Gòn (1975): quá ngắn
+- tran_chien dòng 39 [Ý nghĩa lịch sử] Trận đánh Cầu Rạch Chiếc mở cửa ngõ phía Đông vào Sài Gòn (1975): quá ngắn
+- tran_chien dòng 40 [Giới thiệu khái quát] Chiến dịch Hồ Chí Minh lịch sử giải phóng Sài Gòn - Gia Định (1975): quá ngắn
+- tran_chien dòng 40 [Bối cảnh lịch sử] Chiến dịch Hồ Chí Minh lịch sử giải phóng Sài Gòn - Gia Định (1975): quá ngắn
+- tran_chien dòng 40 [Ý nghĩa lịch sử] Chiến dịch Hồ Chí Minh lịch sử giải phóng Sài Gòn - Gia Định (1975): quá ngắn
+- tran_chien dòng 41 [Giới thiệu khái quát] Trận tập kích đồn Cần Giuộc của nghĩa quân nông dân Gia Định (1861): quá ngắn
+- tran_chien dòng 41 [Bối cảnh lịch sử] Trận tập kích đồn Cần Giuộc của nghĩa quân nông dân Gia Định (1861): quá ngắn
+- tran_chien dòng 41 [Ý nghĩa lịch sử] Trận tập kích đồn Cần Giuộc của nghĩa quân nông dân Gia Định (1861): quá ngắn
+- tran_chien dòng 42 [Giới thiệu khái quát] Trận đánh đồn Bà Rịa và tuyến phòng thủ núi Dinh - núi Thị Vải (1861 - 1862): quá ngắn
+- tran_chien dòng 42 [Bối cảnh lịch sử] Trận đánh đồn Bà Rịa và tuyến phòng thủ núi Dinh - núi Thị Vải (1861 - 1862): quá ngắn
+- tran_chien dòng 42 [Ý nghĩa lịch sử] Trận đánh đồn Bà Rịa và tuyến phòng thủ núi Dinh - núi Thị Vải (1861 - 1862): quá ngắn
+- tran_chien dòng 43 [Giới thiệu khái quát] Cuộc nổi dậy phá ngục của tù nhân chính trị Côn Đảo (1862 - 1945): quá ngắn
+- tran_chien dòng 43 [Bối cảnh lịch sử] Cuộc nổi dậy phá ngục của tù nhân chính trị Côn Đảo (1862 - 1945): quá ngắn
+- tran_chien dòng 43 [Ý nghĩa lịch sử] Cuộc nổi dậy phá ngục của tù nhân chính trị Côn Đảo (1862 - 1945): quá ngắn
+- tran_chien dòng 44 [Giới thiệu khái quát] Cao trào Mặt trận Dân chủ Đông Dương tại Sài Gòn - Chợ Lớn (1936 - 1939): quá ngắn
+- tran_chien dòng 44 [Bối cảnh lịch sử] Cao trào Mặt trận Dân chủ Đông Dương tại Sài Gòn - Chợ Lớn (1936 - 1939): quá ngắn
+- tran_chien dòng 44 [Ý nghĩa lịch sử] Cao trào Mặt trận Dân chủ Đông Dương tại Sài Gòn - Chợ Lớn (1936 - 1939): quá ngắn
+- tran_chien dòng 45 [Giới thiệu khái quát] Trận tiến công cầu Thị Nghè và phòng tuyến phía Bắc Sài Gòn (1945): quá ngắn
+- tran_chien dòng 45 [Bối cảnh lịch sử] Trận tiến công cầu Thị Nghè và phòng tuyến phía Bắc Sài Gòn (1945): quá ngắn
+- tran_chien dòng 45 [Ý nghĩa lịch sử] Trận tiến công cầu Thị Nghè và phòng tuyến phía Bắc Sài Gòn (1945): quá ngắn
+- tran_chien dòng 46 [Giới thiệu khái quát] Trận tập kích Rạp hát Majestic và các mục tiêu nội đô Sài Gòn (1948): quá ngắn
+- tran_chien dòng 46 [Bối cảnh lịch sử] Trận tập kích Rạp hát Majestic và các mục tiêu nội đô Sài Gòn (1948): quá ngắn
+- tran_chien dòng 46 [Ý nghĩa lịch sử] Trận tập kích Rạp hát Majestic và các mục tiêu nội đô Sài Gòn (1948): quá ngắn
+- tran_chien dòng 47 [Giới thiệu khái quát] Cuộc biểu tình chống tàu chiến Mỹ can thiệp tại Sài Gòn (1950): quá ngắn
+- tran_chien dòng 47 [Bối cảnh lịch sử] Cuộc biểu tình chống tàu chiến Mỹ can thiệp tại Sài Gòn (1950): quá ngắn
+- tran_chien dòng 47 [Ý nghĩa lịch sử] Cuộc biểu tình chống tàu chiến Mỹ can thiệp tại Sài Gòn (1950): quá ngắn
+- tran_chien dòng 48 [Giới thiệu khái quát] Trận tập kích Kho bom Phú Thọ Hòa của Biệt động Sài Gòn (1954): quá ngắn
+- tran_chien dòng 48 [Bối cảnh lịch sử] Trận tập kích Kho bom Phú Thọ Hòa của Biệt động Sài Gòn (1954): quá ngắn
+- tran_chien dòng 48 [Ý nghĩa lịch sử] Trận tập kích Kho bom Phú Thọ Hòa của Biệt động Sài Gòn (1954): quá ngắn
+- tran_chien dòng 49 [Giới thiệu khái quát] Trận thắng Đường 14 - Phước Thành tiêu diệt tỉnh lỵ địch (1961): quá ngắn
+- tran_chien dòng 49 [Bối cảnh lịch sử] Trận thắng Đường 14 - Phước Thành tiêu diệt tỉnh lỵ địch (1961): quá ngắn
+- tran_chien dòng 49 [Ý nghĩa lịch sử] Trận thắng Đường 14 - Phước Thành tiêu diệt tỉnh lỵ địch (1961): quá ngắn
+- tran_chien dòng 50 [Giới thiệu khái quát] Cao trào đấu tranh chính trị của học sinh, sinh viên và nhân dân đô thị Sài Gòn năm 1963: quá ngắn
+- tran_chien dòng 50 [Bối cảnh lịch sử] Cao trào đấu tranh chính trị của học sinh, sinh viên và nhân dân đô thị Sài Gòn năm 1963: quá ngắn
+- tran_chien dòng 50 [Ý nghĩa lịch sử] Cao trào đấu tranh chính trị của học sinh, sinh viên và nhân dân đô thị Sài Gòn năm 1963: quá ngắn
+- tran_chien dòng 51 [Giới thiệu khái quát] Trận đánh Cư xá sĩ quan Mỹ Brinks của Biệt động Sài Gòn (1964): quá ngắn
+- tran_chien dòng 51 [Bối cảnh lịch sử] Trận đánh Cư xá sĩ quan Mỹ Brinks của Biệt động Sài Gòn (1964): quá ngắn
+- tran_chien dòng 51 [Ý nghĩa lịch sử] Trận đánh Cư xá sĩ quan Mỹ Brinks của Biệt động Sài Gòn (1964): quá ngắn
+- tran_chien dòng 52 [Giới thiệu khái quát] Trận đánh Sứ quán Hoa Kỳ tại Sài Gòn năm 1965 của Biệt động Sài Gòn (1965): quá ngắn
+- tran_chien dòng 52 [Bối cảnh lịch sử] Trận đánh Sứ quán Hoa Kỳ tại Sài Gòn năm 1965 của Biệt động Sài Gòn (1965): quá ngắn
+- tran_chien dòng 52 [Ý nghĩa lịch sử] Trận đánh Sứ quán Hoa Kỳ tại Sài Gòn năm 1965 của Biệt động Sài Gòn (1965): quá ngắn
+- tran_chien dòng 53 [Giới thiệu khái quát] Trận tiến công Đài Phát thanh Sài Gòn trong Xuân Mậu Thân (1968): quá ngắn
+- tran_chien dòng 53 [Bối cảnh lịch sử] Trận tiến công Đài Phát thanh Sài Gòn trong Xuân Mậu Thân (1968): quá ngắn
+- tran_chien dòng 53 [Ý nghĩa lịch sử] Trận tiến công Đài Phát thanh Sài Gòn trong Xuân Mậu Thân (1968): quá ngắn
+- tran_chien dòng 54 [Giới thiệu khái quát] Trận tiến công giải phóng Đặc khu Côn Đảo hoàn thành giải phóng hoàn toàn miền Nam (1975): quá ngắn
+- tran_chien dòng 54 [Bối cảnh lịch sử] Trận tiến công giải phóng Đặc khu Côn Đảo hoàn thành giải phóng hoàn toàn miền Nam (1975): quá ngắn
+- tran_chien dòng 54 [Ý nghĩa lịch sử] Trận tiến công giải phóng Đặc khu Côn Đảo hoàn thành giải phóng hoàn toàn miền Nam (1975): quá ngắn
+- tran_chien dòng 55 [Giới thiệu khái quát] Cuộc khởi nghĩa thành Phiên An tại Sài Gòn - Gia Định (1833 - 1835): quá ngắn
+- tran_chien dòng 55 [Bối cảnh lịch sử] Cuộc khởi nghĩa thành Phiên An tại Sài Gòn - Gia Định (1833 - 1835): quá ngắn
+- tran_chien dòng 55 [Ý nghĩa lịch sử] Cuộc khởi nghĩa thành Phiên An tại Sài Gòn - Gia Định (1833 - 1835): quá ngắn
+- tran_chien dòng 56 [Giới thiệu khái quát] Cuộc biểu tình nông dân Đức Hòa - Hóc Môn - Chợ Lớn năm 1930: quá ngắn
+- tran_chien dòng 56 [Bối cảnh lịch sử] Cuộc biểu tình nông dân Đức Hòa - Hóc Môn - Chợ Lớn năm 1930: quá ngắn
+- tran_chien dòng 56 [Ý nghĩa lịch sử] Cuộc biểu tình nông dân Đức Hòa - Hóc Môn - Chợ Lớn năm 1930: quá ngắn
+- tran_chien dòng 57 [Giới thiệu khái quát] Hội nghị Trung ương 6 tại Bà Điểm - Hóc Môn chuyển hướng chỉ đạo chiến lược (1939): quá ngắn
+- tran_chien dòng 57 [Bối cảnh lịch sử] Hội nghị Trung ương 6 tại Bà Điểm - Hóc Môn chuyển hướng chỉ đạo chiến lược (1939): quá ngắn
+- tran_chien dòng 57 [Ý nghĩa lịch sử] Hội nghị Trung ương 6 tại Bà Điểm - Hóc Môn chuyển hướng chỉ đạo chiến lược (1939): quá ngắn
+- tran_chien dòng 58 [Giới thiệu khái quát] Các trận chống càn tại vùng Tam Giác Sắt Bến Cát và Địa đạo Tây Nam Bến Cát (1961 - 1967): quá ngắn
+- tran_chien dòng 58 [Bối cảnh lịch sử] Các trận chống càn tại vùng Tam Giác Sắt Bến Cát và Địa đạo Tây Nam Bến Cát (1961 - 1967): quá ngắn
+- tran_chien dòng 58 [Ý nghĩa lịch sử] Các trận chống càn tại vùng Tam Giác Sắt Bến Cát và Địa đạo Tây Nam Bến Cát (1961 - 1967): quá ngắn
+- tran_chien dòng 59 [Giới thiệu khái quát] Cuộc chiến đấu bám trụ Địa đạo Long Phước chống quân viễn chinh Mỹ - Úc (1966 - 1968): quá ngắn
+- tran_chien dòng 59 [Bối cảnh lịch sử] Cuộc chiến đấu bám trụ Địa đạo Long Phước chống quân viễn chinh Mỹ - Úc (1966 - 1968): quá ngắn
+- tran_chien dòng 59 [Ý nghĩa lịch sử] Cuộc chiến đấu bám trụ Địa đạo Long Phước chống quân viễn chinh Mỹ - Úc (1966 - 1968): quá ngắn
+- tran_chien dòng 60 [Giới thiệu khái quát] Trận tập kích Khách sạn Caravelle và các mục tiêu của quân đội Mỹ tại Sài Gòn (1964 - 1968): có viết tắt
+- tran_chien dòng 60 [Giới thiệu khái quát] Trận tập kích Khách sạn Caravelle và các mục tiêu của quân đội Mỹ tại Sài Gòn (1964 - 1968): quá ngắn
+- tran_chien dòng 60 [Bối cảnh lịch sử] Trận tập kích Khách sạn Caravelle và các mục tiêu của quân đội Mỹ tại Sài Gòn (1964 - 1968): quá ngắn
+- tran_chien dòng 60 [Ý nghĩa lịch sử] Trận tập kích Khách sạn Caravelle và các mục tiêu của quân đội Mỹ tại Sài Gòn (1964 - 1968): quá ngắn
+- tran_chien dòng 61 [Giới thiệu khái quát] Trận tiến công đánh chiếm Biệt khu Thủ đô và Tổng nha Cảnh sát Sài Gòn (30/04/1975): quá ngắn
+- tran_chien dòng 61 [Bối cảnh lịch sử] Trận tiến công đánh chiếm Biệt khu Thủ đô và Tổng nha Cảnh sát Sài Gòn (30/04/1975): quá ngắn
+- tran_chien dòng 61 [Ý nghĩa lịch sử] Trận tiến công đánh chiếm Biệt khu Thủ đô và Tổng nha Cảnh sát Sài Gòn (30/04/1975): quá ngắn
+- tran_chien dòng 62 [Giới thiệu khái quát] Trận tiến công đánh chiếm Bộ Tổng tham mưu quân đội Sài Gòn (30/04/1975): quá ngắn
+- tran_chien dòng 62 [Bối cảnh lịch sử] Trận tiến công đánh chiếm Bộ Tổng tham mưu quân đội Sài Gòn (30/04/1975): quá ngắn
+- tran_chien dòng 62 [Ý nghĩa lịch sử] Trận tiến công đánh chiếm Bộ Tổng tham mưu quân đội Sài Gòn (30/04/1975): quá ngắn
+- tran_chien dòng 63 [Giới thiệu khái quát] Trận tiến công đánh chiếm Sân bay Tân Sơn Nhất và Bộ Tư lệnh Không quân Sài Gòn (29 - 30/04/1975): quá ngắn
+- tran_chien dòng 63 [Bối cảnh lịch sử] Trận tiến công đánh chiếm Sân bay Tân Sơn Nhất và Bộ Tư lệnh Không quân Sài Gòn (29 - 30/04/1975): quá ngắn
+- tran_chien dòng 63 [Ý nghĩa lịch sử] Trận tiến công đánh chiếm Sân bay Tân Sơn Nhất và Bộ Tư lệnh Không quân Sài Gòn (29 - 30/04/1975): quá ngắn
+- tran_chien dòng 64 [Giới thiệu khái quát] Trận tập kích đồn Đất Cuốc (Chiến khu Đ - Bắc Tân Uyên): quá ngắn
+- tran_chien dòng 64 [Bối cảnh lịch sử] Trận tập kích đồn Đất Cuốc (Chiến khu Đ - Bắc Tân Uyên): quá ngắn
+- tran_chien dòng 64 [Ý nghĩa lịch sử] Trận tập kích đồn Đất Cuốc (Chiến khu Đ - Bắc Tân Uyên): quá ngắn
+- tran_chien dòng 65 [Giới thiệu khái quát] Trận đánh Bót Cầu Định (Thủ Dầu Một - Tân Uyên): quá ngắn
+- tran_chien dòng 65 [Bối cảnh lịch sử] Trận đánh Bót Cầu Định (Thủ Dầu Một - Tân Uyên): quá ngắn
+- tran_chien dòng 65 [Ý nghĩa lịch sử] Trận đánh Bót Cầu Định (Thủ Dầu Một - Tân Uyên): quá ngắn
+- tran_chien dòng 66 [Giới thiệu khái quát] Chiến dịch tiến công giải phóng tỉnh Bà Rịa - Vũng Tàu và Đặc khu Côn Đảo (Xuân 1975): quá ngắn
+- tran_chien dòng 66 [Bối cảnh lịch sử] Chiến dịch tiến công giải phóng tỉnh Bà Rịa - Vũng Tàu và Đặc khu Côn Đảo (Xuân 1975): quá ngắn
+- tran_chien dòng 66 [Ý nghĩa lịch sử] Chiến dịch tiến công giải phóng tỉnh Bà Rịa - Vũng Tàu và Đặc khu Côn Đảo (Xuân 1975): quá ngắn
+- tran_chien dòng 67 [Giới thiệu khái quát] Trận đánh đồn Thủ Thiêm và phòng tuyến sông Sài Gòn (1859): quá ngắn
+- tran_chien dòng 67 [Bối cảnh lịch sử] Trận đánh đồn Thủ Thiêm và phòng tuyến sông Sài Gòn (1859): quá ngắn
+- tran_chien dòng 67 [Ý nghĩa lịch sử] Trận đánh đồn Thủ Thiêm và phòng tuyến sông Sài Gòn (1859): quá ngắn
+- tran_chien dòng 68 [Giới thiệu khái quát] Trận đánh đồn Rừng Sác và cửa Cần Giờ (02/1859): quá ngắn
+- tran_chien dòng 68 [Bối cảnh lịch sử] Trận đánh đồn Rừng Sác và cửa Cần Giờ (02/1859): quá ngắn
+- tran_chien dòng 68 [Ý nghĩa lịch sử] Trận đánh đồn Rừng Sác và cửa Cần Giờ (02/1859): quá ngắn
+- tran_chien dòng 69 [Giới thiệu khái quát] Cuộc nổi dậy của nhân dân 18 Thôn Vườn Trầu và vùng Hóc Môn - Bà Điểm trong Khởi nghĩa Nam Kỳ (1940): quá ngắn
+- tran_chien dòng 69 [Bối cảnh lịch sử] Cuộc nổi dậy của nhân dân 18 Thôn Vườn Trầu và vùng Hóc Môn - Bà Điểm trong Khởi nghĩa Nam Kỳ (1940): quá ngắn
+- tran_chien dòng 69 [Ý nghĩa lịch sử] Cuộc nổi dậy của nhân dân 18 Thôn Vườn Trầu và vùng Hóc Môn - Bà Điểm trong Khởi nghĩa Nam Kỳ (1940): quá ngắn
+- tran_chien dòng 70 [Giới thiệu khái quát] Trận đánh bảo vệ phòng tuyến Thủ Đức - Gia Định đầu kháng chiến chống Pháp (10/1945 - 02/1946): quá ngắn
+- tran_chien dòng 70 [Bối cảnh lịch sử] Trận đánh bảo vệ phòng tuyến Thủ Đức - Gia Định đầu kháng chiến chống Pháp (10/1945 - 02/1946): quá ngắn
+- tran_chien dòng 70 [Ý nghĩa lịch sử] Trận đánh bảo vệ phòng tuyến Thủ Đức - Gia Định đầu kháng chiến chống Pháp (10/1945 - 02/1946): quá ngắn
+- tran_chien dòng 71 [Giới thiệu khái quát] Trận tập kích căn cứ hậu cần và kho tàng địch tại Nhà Bè (1968 - 1973): quá ngắn
+- tran_chien dòng 71 [Bối cảnh lịch sử] Trận tập kích căn cứ hậu cần và kho tàng địch tại Nhà Bè (1968 - 1973): quá ngắn
+- tran_chien dòng 71 [Ý nghĩa lịch sử] Trận tập kích căn cứ hậu cần và kho tàng địch tại Nhà Bè (1968 - 1973): quá ngắn
+- tran_chien dòng 72 [Giới thiệu khái quát] Trận đánh của lực lượng vũ trang Bình Chánh bảo vệ vùng ven đô và hành lang Tây Nam (1965 - 1975): quá ngắn
+- tran_chien dòng 72 [Bối cảnh lịch sử] Trận đánh của lực lượng vũ trang Bình Chánh bảo vệ vùng ven đô và hành lang Tây Nam (1965 - 1975): quá ngắn
+- tran_chien dòng 72 [Ý nghĩa lịch sử] Trận đánh của lực lượng vũ trang Bình Chánh bảo vệ vùng ven đô và hành lang Tây Nam (1965 - 1975): quá ngắn
+- tran_chien dòng 73 [Giới thiệu khái quát] Trận chống càn bảo vệ Chiến khu Thuận An Hòa (1947 - 1954): quá ngắn
+- tran_chien dòng 73 [Bối cảnh lịch sử] Trận chống càn bảo vệ Chiến khu Thuận An Hòa (1947 - 1954): quá ngắn
+- tran_chien dòng 73 [Ý nghĩa lịch sử] Trận chống càn bảo vệ Chiến khu Thuận An Hòa (1947 - 1954): quá ngắn
+- tran_chien dòng 74 [Giới thiệu khái quát] Trận đánh tại Cầu Sông Bé và tuyến đường 14 vùng Phú Giáo (1961 - 1965): quá ngắn
+- tran_chien dòng 74 [Bối cảnh lịch sử] Trận đánh tại Cầu Sông Bé và tuyến đường 14 vùng Phú Giáo (1961 - 1965): quá ngắn
+- tran_chien dòng 74 [Ý nghĩa lịch sử] Trận đánh tại Cầu Sông Bé và tuyến đường 14 vùng Phú Giáo (1961 - 1965): quá ngắn
+- tran_chien dòng 75 [Giới thiệu khái quát] Cuộc đấu tranh chống ấp chiến lược kiểu mẫu Bến Tượng (1962 - 1964): quá ngắn
+- tran_chien dòng 75 [Bối cảnh lịch sử] Cuộc đấu tranh chống ấp chiến lược kiểu mẫu Bến Tượng (1962 - 1964): quá ngắn
+- tran_chien dòng 75 [Ý nghĩa lịch sử] Cuộc đấu tranh chống ấp chiến lược kiểu mẫu Bến Tượng (1962 - 1964): quá ngắn
+- tran_chien dòng 76 [Giới thiệu khái quát] Các trận chiến đấu bảo vệ căn cứ Vườn Trầu và Rừng Kiến An - Dầu Tiếng (1946 - 1975): quá ngắn
+- tran_chien dòng 76 [Bối cảnh lịch sử] Các trận chiến đấu bảo vệ căn cứ Vườn Trầu và Rừng Kiến An - Dầu Tiếng (1946 - 1975): quá ngắn
+- tran_chien dòng 76 [Ý nghĩa lịch sử] Các trận chiến đấu bảo vệ căn cứ Vườn Trầu và Rừng Kiến An - Dầu Tiếng (1946 - 1975): quá ngắn
+- tran_chien dòng 77 [Giới thiệu khái quát] Trận đánh tại Dốc Cây Cám và vùng Đất Đỏ trong kháng chiến chống Pháp (1946 - 1954): quá ngắn
+- tran_chien dòng 77 [Bối cảnh lịch sử] Trận đánh tại Dốc Cây Cám và vùng Đất Đỏ trong kháng chiến chống Pháp (1946 - 1954): quá ngắn
+- tran_chien dòng 77 [Ý nghĩa lịch sử] Trận đánh tại Dốc Cây Cám và vùng Đất Đỏ trong kháng chiến chống Pháp (1946 - 1954): quá ngắn
+- tran_chien dòng 78 [Giới thiệu khái quát] Trận chiến đấu tại Gò Sầm và vùng Long Điền trong kháng chiến chống Mỹ (1960 - 1972): quá ngắn
+- tran_chien dòng 78 [Bối cảnh lịch sử] Trận chiến đấu tại Gò Sầm và vùng Long Điền trong kháng chiến chống Mỹ (1960 - 1972): quá ngắn
+- tran_chien dòng 78 [Ý nghĩa lịch sử] Trận chiến đấu tại Gò Sầm và vùng Long Điền trong kháng chiến chống Mỹ (1960 - 1972): quá ngắn
+- tran_chien dòng 79 [Giới thiệu khái quát] Các trận chiến đấu bảo vệ căn cứ Bàu Lâm và núi Minh Đạm - Xuyên Mộc (1946 - 1975): quá ngắn
+- tran_chien dòng 79 [Bối cảnh lịch sử] Các trận chiến đấu bảo vệ căn cứ Bàu Lâm và núi Minh Đạm - Xuyên Mộc (1946 - 1975): quá ngắn
+- tran_chien dòng 79 [Ý nghĩa lịch sử] Các trận chiến đấu bảo vệ căn cứ Bàu Lâm và núi Minh Đạm - Xuyên Mộc (1946 - 1975): quá ngắn
+- tran_chien dòng 80 [Giới thiệu khái quát] Trận giao chiến giữa quân Tây Sơn và quân Nguyễn Ánh tại Bến Nghé - Gia Định (1776 - 1783): quá ngắn
+- tran_chien dòng 80 [Bối cảnh lịch sử] Trận giao chiến giữa quân Tây Sơn và quân Nguyễn Ánh tại Bến Nghé - Gia Định (1776 - 1783): quá ngắn
+- tran_chien dòng 80 [Ý nghĩa lịch sử] Trận giao chiến giữa quân Tây Sơn và quân Nguyễn Ánh tại Bến Nghé - Gia Định (1776 - 1783): quá ngắn
+- tran_chien dòng 81 [Giới thiệu khái quát] Trận đánh đồn Kỳ Hòa (Phú Thọ) và tuyến phòng thủ Tây Bắc Sài Gòn trước Đại đồn Chí Hòa (1860 - 1861): quá ngắn
+- tran_chien dòng 81 [Bối cảnh lịch sử] Trận đánh đồn Kỳ Hòa (Phú Thọ) và tuyến phòng thủ Tây Bắc Sài Gòn trước Đại đồn Chí Hòa (1860 - 1861): quá ngắn
+- tran_chien dòng 81 [Ý nghĩa lịch sử] Trận đánh đồn Kỳ Hòa (Phú Thọ) và tuyến phòng thủ Tây Bắc Sài Gòn trước Đại đồn Chí Hòa (1860 - 1861): quá ngắn
+- tran_chien dòng 82 [Giới thiệu khái quát] Cuộc tổng bãi công của công nhân và nhân dân Sài Gòn - Chợ Lớn năm 1930 ủng hộ Xô Viết Nghệ Tĩnh: quá ngắn
+- tran_chien dòng 82 [Bối cảnh lịch sử] Cuộc tổng bãi công của công nhân và nhân dân Sài Gòn - Chợ Lớn năm 1930 ủng hộ Xô Viết Nghệ Tĩnh: quá ngắn
+- tran_chien dòng 82 [Ý nghĩa lịch sử] Cuộc tổng bãi công của công nhân và nhân dân Sài Gòn - Chợ Lớn năm 1930 ủng hộ Xô Viết Nghệ Tĩnh: quá ngắn
+- tran_chien dòng 83 [Giới thiệu khái quát] Trận đánh chiếm Khám Lớn Sài Gòn và giải thoát tù chính trị trong Cách mạng Tháng Tám (25/08/1945): quá ngắn
+- tran_chien dòng 83 [Bối cảnh lịch sử] Trận đánh chiếm Khám Lớn Sài Gòn và giải thoát tù chính trị trong Cách mạng Tháng Tám (25/08/1945): quá ngắn
+- tran_chien dòng 83 [Ý nghĩa lịch sử] Trận đánh chiếm Khám Lớn Sài Gòn và giải thoát tù chính trị trong Cách mạng Tháng Tám (25/08/1945): quá ngắn
+- tran_chien dòng 84 [Giới thiệu khái quát] Trận chiến đấu của lực lượng Tự vệ và Thanh niên Tiền phong bảo vệ Trụ sở Ủy ban Hành chính Nam Bộ (23/09/1945): quá ngắn
+- tran_chien dòng 84 [Bối cảnh lịch sử] Trận chiến đấu của lực lượng Tự vệ và Thanh niên Tiền phong bảo vệ Trụ sở Ủy ban Hành chính Nam Bộ (23/09/1945): quá ngắn
+- tran_chien dòng 84 [Ý nghĩa lịch sử] Trận chiến đấu của lực lượng Tự vệ và Thanh niên Tiền phong bảo vệ Trụ sở Ủy ban Hành chính Nam Bộ (23/09/1945): quá ngắn
+- tran_chien dòng 85 [Giới thiệu khái quát] Trận tập kích sân bay Tân Sơn Nhất và kho đạn Phú Thọ Hòa của lực lượng vũ trang Gia Định (1947 - 1948): quá ngắn
+- tran_chien dòng 85 [Bối cảnh lịch sử] Trận tập kích sân bay Tân Sơn Nhất và kho đạn Phú Thọ Hòa của lực lượng vũ trang Gia Định (1947 - 1948): quá ngắn
+- tran_chien dòng 85 [Ý nghĩa lịch sử] Trận tập kích sân bay Tân Sơn Nhất và kho đạn Phú Thọ Hòa của lực lượng vũ trang Gia Định (1947 - 1948): quá ngắn
+- tran_chien dòng 86 [Giới thiệu khái quát] Cuộc nổi dậy giành chính quyền Cách mạng Tháng Tám tại thị xã Thủ Dầu Một và các quận lỵ Bình Dương (25/08/1945): quá ngắn
+- tran_chien dòng 86 [Bối cảnh lịch sử] Cuộc nổi dậy giành chính quyền Cách mạng Tháng Tám tại thị xã Thủ Dầu Một và các quận lỵ Bình Dương (25/08/1945): quá ngắn
+- tran_chien dòng 86 [Ý nghĩa lịch sử] Cuộc nổi dậy giành chính quyền Cách mạng Tháng Tám tại thị xã Thủ Dầu Một và các quận lỵ Bình Dương (25/08/1945): quá ngắn
+- tran_chien dòng 87 [Giới thiệu khái quát] Trận phục kích đoàn tàu quân sự Pháp trên tuyến đường sắt Dĩ An - Biên Hòa (1947 - 1950): quá ngắn
+- tran_chien dòng 87 [Bối cảnh lịch sử] Trận phục kích đoàn tàu quân sự Pháp trên tuyến đường sắt Dĩ An - Biên Hòa (1947 - 1950): quá ngắn
+- tran_chien dòng 87 [Ý nghĩa lịch sử] Trận phục kích đoàn tàu quân sự Pháp trên tuyến đường sắt Dĩ An - Biên Hòa (1947 - 1950): quá ngắn
+- tran_chien dòng 88 [Giới thiệu khái quát] Cuộc khởi nghĩa giành chính quyền Cách mạng Tháng Tám tại Nhà Tròn Bà Rịa và Vũng Tàu (25 - 28/08/1945): quá ngắn
+- tran_chien dòng 88 [Bối cảnh lịch sử] Cuộc khởi nghĩa giành chính quyền Cách mạng Tháng Tám tại Nhà Tròn Bà Rịa và Vũng Tàu (25 - 28/08/1945): quá ngắn
+- tran_chien dòng 88 [Ý nghĩa lịch sử] Cuộc khởi nghĩa giành chính quyền Cách mạng Tháng Tám tại Nhà Tròn Bà Rịa và Vũng Tàu (25 - 28/08/1945): quá ngắn
+- tran_chien dòng 89 [Giới thiệu khái quát] Trận phục kích giao thông đường 2 (Bà Rịa - Long Khánh) và chiến thắng Bàu Chinh - Châu Đức (1964 - 1966): quá ngắn
+- tran_chien dòng 89 [Bối cảnh lịch sử] Trận phục kích giao thông đường 2 (Bà Rịa - Long Khánh) và chiến thắng Bàu Chinh - Châu Đức (1964 - 1966): quá ngắn
+- tran_chien dòng 89 [Ý nghĩa lịch sử] Trận phục kích giao thông đường 2 (Bà Rịa - Long Khánh) và chiến thắng Bàu Chinh - Châu Đức (1964 - 1966): quá ngắn
+- tran_chien dòng 90 [Giới thiệu khái quát] Các chuyến tàu Không số cập Bến Lộc An chi viện vũ khí cho chiến trường miền Đông Nam Bộ (1963 - 1965): quá ngắn
+- tran_chien dòng 90 [Bối cảnh lịch sử] Các chuyến tàu Không số cập Bến Lộc An chi viện vũ khí cho chiến trường miền Đông Nam Bộ (1963 - 1965): quá ngắn
+- tran_chien dòng 90 [Ý nghĩa lịch sử] Các chuyến tàu Không số cập Bến Lộc An chi viện vũ khí cho chiến trường miền Đông Nam Bộ (1963 - 1965): quá ngắn
+- tran_chien dòng 91 [Giới thiệu khái quát] Trận đánh đồn Ông Lãnh và phòng tuyến rạch Bến Nghé (1859): quá ngắn
+- tran_chien dòng 91 [Bối cảnh lịch sử] Trận đánh đồn Ông Lãnh và phòng tuyến rạch Bến Nghé (1859): quá ngắn
+- tran_chien dòng 91 [Ý nghĩa lịch sử] Trận đánh đồn Ông Lãnh và phòng tuyến rạch Bến Nghé (1859): quá ngắn
+- tran_chien dòng 92 [Giới thiệu khái quát] Cuộc biểu tình của công nhân và nhân dân Sài Gòn - Chợ Lớn nhân Ngày Quốc tế Lao động (01/05/1938): quá ngắn
+- tran_chien dòng 92 [Bối cảnh lịch sử] Cuộc biểu tình của công nhân và nhân dân Sài Gòn - Chợ Lớn nhân Ngày Quốc tế Lao động (01/05/1938): quá ngắn
+- tran_chien dòng 92 [Ý nghĩa lịch sử] Cuộc biểu tình của công nhân và nhân dân Sài Gòn - Chợ Lớn nhân Ngày Quốc tế Lao động (01/05/1938): quá ngắn
+- tran_chien dòng 93 [Giới thiệu khái quát] Trận đánh phá cầu Bình Lợi và cầu Bình Triệu bảo vệ hành lang phía Bắc Sài Gòn (12/1946 - 1947): quá ngắn
+- tran_chien dòng 93 [Bối cảnh lịch sử] Trận đánh phá cầu Bình Lợi và cầu Bình Triệu bảo vệ hành lang phía Bắc Sài Gòn (12/1946 - 1947): quá ngắn
+- tran_chien dòng 93 [Ý nghĩa lịch sử] Trận đánh phá cầu Bình Lợi và cầu Bình Triệu bảo vệ hành lang phía Bắc Sài Gòn (12/1946 - 1947): quá ngắn
+- tran_chien dòng 94 [Giới thiệu khái quát] Trận đánh của lực lượng Biệt động Sài Gòn tại Rạp Rex và các mục tiêu của quân đội Mỹ tại nội đô (1963 - 1966): quá ngắn
+- tran_chien dòng 94 [Bối cảnh lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn tại Rạp Rex và các mục tiêu của quân đội Mỹ tại nội đô (1963 - 1966): quá ngắn
+- tran_chien dòng 94 [Ý nghĩa lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn tại Rạp Rex và các mục tiêu của quân đội Mỹ tại nội đô (1963 - 1966): quá ngắn
+- tran_chien dòng 95 [Giới thiệu khái quát] Trận chiến đấu của Tiểu đoàn Quyết Thắng và du kích Củ Chi bảo vệ vùng giải phóng Bến Dược - Bến Đình (1966 - 1972): quá ngắn
+- tran_chien dòng 95 [Bối cảnh lịch sử] Trận chiến đấu của Tiểu đoàn Quyết Thắng và du kích Củ Chi bảo vệ vùng giải phóng Bến Dược - Bến Đình (1966 - 1972): quá ngắn
+- tran_chien dòng 95 [Ý nghĩa lịch sử] Trận chiến đấu của Tiểu đoàn Quyết Thắng và du kích Củ Chi bảo vệ vùng giải phóng Bến Dược - Bến Đình (1966 - 1972): quá ngắn
+- tran_chien dòng 96 [Giới thiệu khái quát] Cuộc đấu tranh của công nhân cao su đồn điền Dầu Tiếng và Bến Cát chống áp bức, bóc lột (1929 - 1945): quá ngắn
+- tran_chien dòng 96 [Bối cảnh lịch sử] Cuộc đấu tranh của công nhân cao su đồn điền Dầu Tiếng và Bến Cát chống áp bức, bóc lột (1929 - 1945): quá ngắn
+- tran_chien dòng 96 [Ý nghĩa lịch sử] Cuộc đấu tranh của công nhân cao su đồn điền Dầu Tiếng và Bến Cát chống áp bức, bóc lột (1929 - 1945): quá ngắn
+- tran_chien dòng 97 [Giới thiệu khái quát] Trận chống càn bảo vệ vùng căn cứ Lai Hưng - Bàu Bàng (1961 - 1968): quá ngắn
+- tran_chien dòng 97 [Bối cảnh lịch sử] Trận chống càn bảo vệ vùng căn cứ Lai Hưng - Bàu Bàng (1961 - 1968): quá ngắn
+- tran_chien dòng 97 [Ý nghĩa lịch sử] Trận chống càn bảo vệ vùng căn cứ Lai Hưng - Bàu Bàng (1961 - 1968): quá ngắn
+- tran_chien dòng 98 [Giới thiệu khái quát] Trận đánh chiếm Côn Đảo của tù nhân cách mạng và nhân dân địa phương trong Cách mạng Tháng Tám (22 - 23/08/1945): quá ngắn
+- tran_chien dòng 98 [Bối cảnh lịch sử] Trận đánh chiếm Côn Đảo của tù nhân cách mạng và nhân dân địa phương trong Cách mạng Tháng Tám (22 - 23/08/1945): quá ngắn
+- tran_chien dòng 98 [Ý nghĩa lịch sử] Trận đánh chiếm Côn Đảo của tù nhân cách mạng và nhân dân địa phương trong Cách mạng Tháng Tám (22 - 23/08/1945): quá ngắn
+- tran_chien dòng 99 [Giới thiệu khái quát] Trận chiến đấu của lực lượng vũ trang Vũng Tàu bảo vệ cơ sở và đánh phá hậu cứ địch trên bán đảo Vũng Tàu (1961 - 1972): quá ngắn
+- tran_chien dòng 99 [Bối cảnh lịch sử] Trận chiến đấu của lực lượng vũ trang Vũng Tàu bảo vệ cơ sở và đánh phá hậu cứ địch trên bán đảo Vũng Tàu (1961 - 1972): quá ngắn
+- tran_chien dòng 99 [Ý nghĩa lịch sử] Trận chiến đấu của lực lượng vũ trang Vũng Tàu bảo vệ cơ sở và đánh phá hậu cứ địch trên bán đảo Vũng Tàu (1961 - 1972): quá ngắn
+- tran_chien dòng 100 [Giới thiệu khái quát] Trận chống càn tại vùng Phước Long Hội và khu vực ven sông Dinh - Long Điền (1964 - 1968): quá ngắn
+- tran_chien dòng 100 [Bối cảnh lịch sử] Trận chống càn tại vùng Phước Long Hội và khu vực ven sông Dinh - Long Điền (1964 - 1968): quá ngắn
+- tran_chien dòng 100 [Ý nghĩa lịch sử] Trận chống càn tại vùng Phước Long Hội và khu vực ven sông Dinh - Long Điền (1964 - 1968): quá ngắn
+- tran_chien dòng 101 [Giới thiệu khái quát] Trận đánh đồn Chùa Cây Mai và phòng tuyến Phú Thọ - Chợ Lớn (02/1861): quá ngắn
+- tran_chien dòng 101 [Bối cảnh lịch sử] Trận đánh đồn Chùa Cây Mai và phòng tuyến Phú Thọ - Chợ Lớn (02/1861): quá ngắn
+- tran_chien dòng 101 [Ý nghĩa lịch sử] Trận đánh đồn Chùa Cây Mai và phòng tuyến Phú Thọ - Chợ Lớn (02/1861): quá ngắn
+- tran_chien dòng 102 [Giới thiệu khái quát] Cuộc nổi dậy của nghĩa quân Bình Thung và vùng Thủ Đức - Biên Hòa chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 102 [Bối cảnh lịch sử] Cuộc nổi dậy của nghĩa quân Bình Thung và vùng Thủ Đức - Biên Hòa chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 102 [Ý nghĩa lịch sử] Cuộc nổi dậy của nghĩa quân Bình Thung và vùng Thủ Đức - Biên Hòa chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 103 [Giới thiệu khái quát] Trận đánh của lực lượng Biệt động Sài Gòn tại rạp chiếu bóng Kinh Đô và câu lạc bộ sĩ quan Mỹ ở Chợ Lớn (1964 - 1965): quá ngắn
+- tran_chien dòng 103 [Bối cảnh lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn tại rạp chiếu bóng Kinh Đô và câu lạc bộ sĩ quan Mỹ ở Chợ Lớn (1964 - 1965): quá ngắn
+- tran_chien dòng 103 [Ý nghĩa lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn tại rạp chiếu bóng Kinh Đô và câu lạc bộ sĩ quan Mỹ ở Chợ Lớn (1964 - 1965): quá ngắn
+- tran_chien dòng 104 [Giới thiệu khái quát] Trận tập kích căn cứ hậu cần Sóng Thần - Thủ Đức và kho đạn Long Bình (cửa ngõ Đông Bắc Sài Gòn, 1968 - 1972): quá ngắn
+- tran_chien dòng 104 [Bối cảnh lịch sử] Trận tập kích căn cứ hậu cần Sóng Thần - Thủ Đức và kho đạn Long Bình (cửa ngõ Đông Bắc Sài Gòn, 1968 - 1972): quá ngắn
+- tran_chien dòng 104 [Ý nghĩa lịch sử] Trận tập kích căn cứ hậu cần Sóng Thần - Thủ Đức và kho đạn Long Bình (cửa ngõ Đông Bắc Sài Gòn, 1968 - 1972): quá ngắn
+- tran_chien dòng 105 [Giới thiệu khái quát] Trận đánh đồn Tân Ba và vùng ven sông Đồng Nai (Thủ Dầu Một - Tân Uyên) đầu kháng chiến chống Pháp (1946 - 1948): quá ngắn
+- tran_chien dòng 105 [Bối cảnh lịch sử] Trận đánh đồn Tân Ba và vùng ven sông Đồng Nai (Thủ Dầu Một - Tân Uyên) đầu kháng chiến chống Pháp (1946 - 1948): quá ngắn
+- tran_chien dòng 105 [Ý nghĩa lịch sử] Trận đánh đồn Tân Ba và vùng ven sông Đồng Nai (Thủ Dầu Một - Tân Uyên) đầu kháng chiến chống Pháp (1946 - 1948): quá ngắn
+- tran_chien dòng 106 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Long Nguyên - Bến Cát (1964 - 1967): quá ngắn
+- tran_chien dòng 106 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Long Nguyên - Bến Cát (1964 - 1967): quá ngắn
+- tran_chien dòng 106 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Long Nguyên - Bến Cát (1964 - 1967): quá ngắn
+- tran_chien dòng 107 [Giới thiệu khái quát] Trận đánh tiêu diệt cụm cứ điểm và chi khu Dầu Tiếng (11 - 13/03/1975): quá ngắn
+- tran_chien dòng 107 [Bối cảnh lịch sử] Trận đánh tiêu diệt cụm cứ điểm và chi khu Dầu Tiếng (11 - 13/03/1975): quá ngắn
+- tran_chien dòng 107 [Ý nghĩa lịch sử] Trận đánh tiêu diệt cụm cứ điểm và chi khu Dầu Tiếng (11 - 13/03/1975): quá ngắn
+- tran_chien dòng 108 [Giới thiệu khái quát] Trận phục kích giao thông tại Bàu Sen - Long Điền và tuyến đường Bà Rịa - Đất Đỏ (1947 - 1950): quá ngắn
+- tran_chien dòng 108 [Bối cảnh lịch sử] Trận phục kích giao thông tại Bàu Sen - Long Điền và tuyến đường Bà Rịa - Đất Đỏ (1947 - 1950): quá ngắn
+- tran_chien dòng 108 [Ý nghĩa lịch sử] Trận phục kích giao thông tại Bàu Sen - Long Điền và tuyến đường Bà Rịa - Đất Đỏ (1947 - 1950): quá ngắn
+- tran_chien dòng 109 [Giới thiệu khái quát] Trận đánh tập kích đồn Xuyên Mộc và giải phóng vùng rừng Bàu Lâm - Hòa Hiệp (1961 - 1965): quá ngắn
+- tran_chien dòng 109 [Bối cảnh lịch sử] Trận đánh tập kích đồn Xuyên Mộc và giải phóng vùng rừng Bàu Lâm - Hòa Hiệp (1961 - 1965): quá ngắn
+- tran_chien dòng 109 [Ý nghĩa lịch sử] Trận đánh tập kích đồn Xuyên Mộc và giải phóng vùng rừng Bàu Lâm - Hòa Hiệp (1961 - 1965): quá ngắn
+- tran_chien dòng 110 [Giới thiệu khái quát] Trận chiến đấu của Tiểu đoàn 445 và du kích Bà Rịa tại vùng Hắc Dịch - Tóc Tiên (1966 - 1970): quá ngắn
+- tran_chien dòng 110 [Bối cảnh lịch sử] Trận chiến đấu của Tiểu đoàn 445 và du kích Bà Rịa tại vùng Hắc Dịch - Tóc Tiên (1966 - 1970): quá ngắn
+- tran_chien dòng 110 [Ý nghĩa lịch sử] Trận chiến đấu của Tiểu đoàn 445 và du kích Bà Rịa tại vùng Hắc Dịch - Tóc Tiên (1966 - 1970): quá ngắn
+- tran_chien dòng 111 [Giới thiệu khái quát] Trận đánh của nghĩa quân Nguyễn Trung Trực và nghĩa quân Gia Định tại vùng ven sông Sài Gòn - Vàm Cỏ (1861 - 1862): quá ngắn
+- tran_chien dòng 111 [Bối cảnh lịch sử] Trận đánh của nghĩa quân Nguyễn Trung Trực và nghĩa quân Gia Định tại vùng ven sông Sài Gòn - Vàm Cỏ (1861 - 1862): quá ngắn
+- tran_chien dòng 111 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân Nguyễn Trung Trực và nghĩa quân Gia Định tại vùng ven sông Sài Gòn - Vàm Cỏ (1861 - 1862): quá ngắn
+- tran_chien dòng 112 [Giới thiệu khái quát] Cuộc bãi khóa và đấu tranh của học sinh các trường Chasseloup-Laubat, Petrus Ký, Gia Long tại Sài Gòn (1926): quá ngắn
+- tran_chien dòng 112 [Bối cảnh lịch sử] Cuộc bãi khóa và đấu tranh của học sinh các trường Chasseloup-Laubat, Petrus Ký, Gia Long tại Sài Gòn (1926): quá ngắn
+- tran_chien dòng 112 [Ý nghĩa lịch sử] Cuộc bãi khóa và đấu tranh của học sinh các trường Chasseloup-Laubat, Petrus Ký, Gia Long tại Sài Gòn (1926): quá ngắn
+- tran_chien dòng 113 [Giới thiệu khái quát] Trận đánh của Công an xung phong Sài Gòn - Chợ Lớn tại Rạp hát Nguyễn Văn Hảo và các mục tiêu nội đô (1946 - 1948): quá ngắn
+- tran_chien dòng 113 [Bối cảnh lịch sử] Trận đánh của Công an xung phong Sài Gòn - Chợ Lớn tại Rạp hát Nguyễn Văn Hảo và các mục tiêu nội đô (1946 - 1948): quá ngắn
+- tran_chien dòng 113 [Ý nghĩa lịch sử] Trận đánh của Công an xung phong Sài Gòn - Chợ Lớn tại Rạp hát Nguyễn Văn Hảo và các mục tiêu nội đô (1946 - 1948): quá ngắn
+- tran_chien dòng 114 [Giới thiệu khái quát] Cuộc tổng bãi công của công nhân Hãng dầu Caltex, Stanvac, Shell tại Nhà Bè và Sài Gòn (1950 - 1952): quá ngắn
+- tran_chien dòng 114 [Bối cảnh lịch sử] Cuộc tổng bãi công của công nhân Hãng dầu Caltex, Stanvac, Shell tại Nhà Bè và Sài Gòn (1950 - 1952): quá ngắn
+- tran_chien dòng 114 [Ý nghĩa lịch sử] Cuộc tổng bãi công của công nhân Hãng dầu Caltex, Stanvac, Shell tại Nhà Bè và Sài Gòn (1950 - 1952): quá ngắn
+- tran_chien dòng 115 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Bàu Lách - Trung Lập Thượng (Củ Chi) bảo vệ hành lang Tây Bắc Sài Gòn (1962 - 1965): quá ngắn
+- tran_chien dòng 115 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Bàu Lách - Trung Lập Thượng (Củ Chi) bảo vệ hành lang Tây Bắc Sài Gòn (1962 - 1965): quá ngắn
+- tran_chien dòng 115 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Bàu Lách - Trung Lập Thượng (Củ Chi) bảo vệ hành lang Tây Bắc Sài Gòn (1962 - 1965): quá ngắn
+- tran_chien dòng 116 [Giới thiệu khái quát] Trận phục kích giao thông tại cầu Ông Cộ và tuyến Quốc lộ 13 đoạn Thủ Dầu Một - Bến Cát (1947 - 1950): quá ngắn
+- tran_chien dòng 116 [Bối cảnh lịch sử] Trận phục kích giao thông tại cầu Ông Cộ và tuyến Quốc lộ 13 đoạn Thủ Dầu Một - Bến Cát (1947 - 1950): quá ngắn
+- tran_chien dòng 116 [Ý nghĩa lịch sử] Trận phục kích giao thông tại cầu Ông Cộ và tuyến Quốc lộ 13 đoạn Thủ Dầu Một - Bến Cát (1947 - 1950): quá ngắn
+- tran_chien dòng 117 [Giới thiệu khái quát] Trận tập kích đồn Bến Súc và đánh phá tuyến phòng thủ ven sông Sài Gòn tại Dầu Tiếng - Bến Cát (1964 - 1966): quá ngắn
+- tran_chien dòng 117 [Bối cảnh lịch sử] Trận tập kích đồn Bến Súc và đánh phá tuyến phòng thủ ven sông Sài Gòn tại Dầu Tiếng - Bến Cát (1964 - 1966): quá ngắn
+- tran_chien dòng 117 [Ý nghĩa lịch sử] Trận tập kích đồn Bến Súc và đánh phá tuyến phòng thủ ven sông Sài Gòn tại Dầu Tiếng - Bến Cát (1964 - 1966): quá ngắn
+- tran_chien dòng 118 [Giới thiệu khái quát] Trận đánh tiêu diệt tiểu đoàn địch tại Cầu Định - Tân Uyên và mở rộng vùng giải phóng Chiến khu Đ (1965): quá ngắn
+- tran_chien dòng 118 [Bối cảnh lịch sử] Trận đánh tiêu diệt tiểu đoàn địch tại Cầu Định - Tân Uyên và mở rộng vùng giải phóng Chiến khu Đ (1965): quá ngắn
+- tran_chien dòng 118 [Ý nghĩa lịch sử] Trận đánh tiêu diệt tiểu đoàn địch tại Cầu Định - Tân Uyên và mở rộng vùng giải phóng Chiến khu Đ (1965): quá ngắn
+- tran_chien dòng 119 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ An Sơn - Lái Thiêu bảo vệ cơ sở cách mạng ven sông Sài Gòn (1965 - 1968): quá ngắn
+- tran_chien dòng 119 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ An Sơn - Lái Thiêu bảo vệ cơ sở cách mạng ven sông Sài Gòn (1965 - 1968): quá ngắn
+- tran_chien dòng 119 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ An Sơn - Lái Thiêu bảo vệ cơ sở cách mạng ven sông Sài Gòn (1965 - 1968): quá ngắn
+- tran_chien dòng 120 [Giới thiệu khái quát] Cuộc đấu tranh tuyệt thực và chống chào cờ địch của tù nhân chính trị tại Trại giam Chuồng Cọp Côn Đảo (1969 - 1973): quá ngắn
+- tran_chien dòng 120 [Bối cảnh lịch sử] Cuộc đấu tranh tuyệt thực và chống chào cờ địch của tù nhân chính trị tại Trại giam Chuồng Cọp Côn Đảo (1969 - 1973): quá ngắn
+- tran_chien dòng 120 [Ý nghĩa lịch sử] Cuộc đấu tranh tuyệt thực và chống chào cờ địch của tù nhân chính trị tại Trại giam Chuồng Cọp Côn Đảo (1969 - 1973): quá ngắn
+- tran_chien dòng 121 [Giới thiệu khái quát] Trận tập kích chi khu Đất Đỏ và các đồn bốt trên tuyến tỉnh lộ 44 (1965 - 1968): quá ngắn
+- tran_chien dòng 121 [Bối cảnh lịch sử] Trận tập kích chi khu Đất Đỏ và các đồn bốt trên tuyến tỉnh lộ 44 (1965 - 1968): quá ngắn
+- tran_chien dòng 121 [Ý nghĩa lịch sử] Trận tập kích chi khu Đất Đỏ và các đồn bốt trên tuyến tỉnh lộ 44 (1965 - 1968): quá ngắn
+- tran_chien dòng 122 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Bàu Lâm - Suối Rao và khu vực rừng Xuyên Mộc chống quân đội Hoàng gia Úc (1967 - 1970): quá ngắn
+- tran_chien dòng 122 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Bàu Lâm - Suối Rao và khu vực rừng Xuyên Mộc chống quân đội Hoàng gia Úc (1967 - 1970): quá ngắn
+- tran_chien dòng 122 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Bàu Lâm - Suối Rao và khu vực rừng Xuyên Mộc chống quân đội Hoàng gia Úc (1967 - 1970): quá ngắn
+- tran_chien dòng 123 [Giới thiệu khái quát] Cuộc nổi dậy của nông dân Gia Định chống phu phen, sưu thuế thời chúa Nguyễn - Trịnh Hoài Đức ghi chép (cuối thế kỷ XVIII): quá ngắn
+- tran_chien dòng 123 [Bối cảnh lịch sử] Cuộc nổi dậy của nông dân Gia Định chống phu phen, sưu thuế thời chúa Nguyễn - Trịnh Hoài Đức ghi chép (cuối thế kỷ XVIII): quá ngắn
+- tran_chien dòng 123 [Ý nghĩa lịch sử] Cuộc nổi dậy của nông dân Gia Định chống phu phen, sưu thuế thời chúa Nguyễn - Trịnh Hoài Đức ghi chép (cuối thế kỷ XVIII): quá ngắn
+- tran_chien dòng 124 [Giới thiệu khái quát] Trận tập kích đồn Thuận Kiều và tuyến phòng thủ phía Tây Bắc Sài Gòn của nghĩa quân Trương Định - Đỗ Trình Thoại (1861): quá ngắn
+- tran_chien dòng 124 [Bối cảnh lịch sử] Trận tập kích đồn Thuận Kiều và tuyến phòng thủ phía Tây Bắc Sài Gòn của nghĩa quân Trương Định - Đỗ Trình Thoại (1861): quá ngắn
+- tran_chien dòng 124 [Ý nghĩa lịch sử] Trận tập kích đồn Thuận Kiều và tuyến phòng thủ phía Tây Bắc Sài Gòn của nghĩa quân Trương Định - Đỗ Trình Thoại (1861): quá ngắn
+- tran_chien dòng 125 [Giới thiệu khái quát] Cuộc bãi công của công nhân Hãng tàu Messageries Maritimes và bến cảng Sài Gòn (1927 - 1929): quá ngắn
+- tran_chien dòng 125 [Bối cảnh lịch sử] Cuộc bãi công của công nhân Hãng tàu Messageries Maritimes và bến cảng Sài Gòn (1927 - 1929): quá ngắn
+- tran_chien dòng 125 [Ý nghĩa lịch sử] Cuộc bãi công của công nhân Hãng tàu Messageries Maritimes và bến cảng Sài Gòn (1927 - 1929): quá ngắn
+- tran_chien dòng 126 [Giới thiệu khái quát] Trận chống càn bảo vệ căn cứ Vùng Bưng Sáu Xã (Thủ Đức) trong kháng chiến chống Pháp và chống Mỹ (1946 - 1968): quá ngắn
+- tran_chien dòng 126 [Bối cảnh lịch sử] Trận chống càn bảo vệ căn cứ Vùng Bưng Sáu Xã (Thủ Đức) trong kháng chiến chống Pháp và chống Mỹ (1946 - 1968): quá ngắn
+- tran_chien dòng 126 [Ý nghĩa lịch sử] Trận chống càn bảo vệ căn cứ Vùng Bưng Sáu Xã (Thủ Đức) trong kháng chiến chống Pháp và chống Mỹ (1946 - 1968): quá ngắn
+- tran_chien dòng 127 [Giới thiệu khái quát] Cuộc đấu tranh của phong trào 'Ký giả đi ăn mày' và giới báo chí tiến bộ Sài Gòn chống chế độ độc tài Nguyễn Văn Thiệu (10/1974): quá ngắn
+- tran_chien dòng 127 [Bối cảnh lịch sử] Cuộc đấu tranh của phong trào 'Ký giả đi ăn mày' và giới báo chí tiến bộ Sài Gòn chống chế độ độc tài Nguyễn Văn Thiệu (10/1974): quá ngắn
+- tran_chien dòng 127 [Ý nghĩa lịch sử] Cuộc đấu tranh của phong trào 'Ký giả đi ăn mày' và giới báo chí tiến bộ Sài Gòn chống chế độ độc tài Nguyễn Văn Thiệu (10/1974): quá ngắn
+- tran_chien dòng 128 [Giới thiệu khái quát] Trận đánh của Tiểu đoàn 4 Gia Định và du kích Hóc Môn tại vùng căn cứ Vườn Cau Đỏ - Thạnh Lộc (1961 - 1968): quá ngắn
+- tran_chien dòng 128 [Bối cảnh lịch sử] Trận đánh của Tiểu đoàn 4 Gia Định và du kích Hóc Môn tại vùng căn cứ Vườn Cau Đỏ - Thạnh Lộc (1961 - 1968): quá ngắn
+- tran_chien dòng 128 [Ý nghĩa lịch sử] Trận đánh của Tiểu đoàn 4 Gia Định và du kích Hóc Môn tại vùng căn cứ Vườn Cau Đỏ - Thạnh Lộc (1961 - 1968): quá ngắn
+- tran_chien dòng 129 [Giới thiệu khái quát] Trận đánh đồn Bến Cát và cuộc nổi dậy của nhân dân tổng Bình Điền chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 129 [Bối cảnh lịch sử] Trận đánh đồn Bến Cát và cuộc nổi dậy của nhân dân tổng Bình Điền chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 129 [Ý nghĩa lịch sử] Trận đánh đồn Bến Cát và cuộc nổi dậy của nhân dân tổng Bình Điền chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 130 [Giới thiệu khái quát] Cuộc biểu tình của nông dân và công nhân cao su Thủ Dầu Một - Lái Thiêu trong cao trào 1930 - 1931: quá ngắn
+- tran_chien dòng 130 [Bối cảnh lịch sử] Cuộc biểu tình của nông dân và công nhân cao su Thủ Dầu Một - Lái Thiêu trong cao trào 1930 - 1931: quá ngắn
+- tran_chien dòng 130 [Ý nghĩa lịch sử] Cuộc biểu tình của nông dân và công nhân cao su Thủ Dầu Một - Lái Thiêu trong cao trào 1930 - 1931: quá ngắn
+- tran_chien dòng 131 [Giới thiệu khái quát] Trận đánh tiêu diệt bốt Lạc An và mở rộng vùng tự do ven sông Đồng Nai (Tân Uyên, 1949 - 1951): quá ngắn
+- tran_chien dòng 131 [Bối cảnh lịch sử] Trận đánh tiêu diệt bốt Lạc An và mở rộng vùng tự do ven sông Đồng Nai (Tân Uyên, 1949 - 1951): quá ngắn
+- tran_chien dòng 131 [Ý nghĩa lịch sử] Trận đánh tiêu diệt bốt Lạc An và mở rộng vùng tự do ven sông Đồng Nai (Tân Uyên, 1949 - 1951): quá ngắn
+- tran_chien dòng 132 [Giới thiệu khái quát] Trận đánh phục kích tiêu diệt chiến đoàn địch tại vùng Bến Cát - Rạch Bắp (1964): quá ngắn
+- tran_chien dòng 132 [Bối cảnh lịch sử] Trận đánh phục kích tiêu diệt chiến đoàn địch tại vùng Bến Cát - Rạch Bắp (1964): quá ngắn
+- tran_chien dòng 132 [Ý nghĩa lịch sử] Trận đánh phục kích tiêu diệt chiến đoàn địch tại vùng Bến Cát - Rạch Bắp (1964): quá ngắn
+- tran_chien dòng 133 [Giới thiệu khái quát] Trận đánh của lực lượng vũ trang Dĩ An tập kích kho hậu cần và cụm quân Mỹ - Sài Gòn tại khu vực Sóng Thần - Bình An (1968 - 1971): quá ngắn
+- tran_chien dòng 133 [Bối cảnh lịch sử] Trận đánh của lực lượng vũ trang Dĩ An tập kích kho hậu cần và cụm quân Mỹ - Sài Gòn tại khu vực Sóng Thần - Bình An (1968 - 1971): quá ngắn
+- tran_chien dòng 133 [Ý nghĩa lịch sử] Trận đánh của lực lượng vũ trang Dĩ An tập kích kho hậu cần và cụm quân Mỹ - Sài Gòn tại khu vực Sóng Thần - Bình An (1968 - 1971): quá ngắn
+- tran_chien dòng 134 [Giới thiệu khái quát] Trận đánh đồn Phước Lễ và cuộc kháng chiến của nghĩa quân Bà Rịa chống thực dân Pháp (1861 - 1867): quá ngắn
+- tran_chien dòng 134 [Bối cảnh lịch sử] Trận đánh đồn Phước Lễ và cuộc kháng chiến của nghĩa quân Bà Rịa chống thực dân Pháp (1861 - 1867): quá ngắn
+- tran_chien dòng 134 [Ý nghĩa lịch sử] Trận đánh đồn Phước Lễ và cuộc kháng chiến của nghĩa quân Bà Rịa chống thực dân Pháp (1861 - 1867): quá ngắn
+- tran_chien dòng 135 [Giới thiệu khái quát] Cuộc đấu tranh chống chế độ khổ sai làm đường Ma Thiên Lãnh và Sở Củi của tù nhân Côn Đảo (1930 - 1945): quá ngắn
+- tran_chien dòng 135 [Bối cảnh lịch sử] Cuộc đấu tranh chống chế độ khổ sai làm đường Ma Thiên Lãnh và Sở Củi của tù nhân Côn Đảo (1930 - 1945): quá ngắn
+- tran_chien dòng 135 [Ý nghĩa lịch sử] Cuộc đấu tranh chống chế độ khổ sai làm đường Ma Thiên Lãnh và Sở Củi của tù nhân Côn Đảo (1930 - 1945): quá ngắn
+- tran_chien dòng 136 [Giới thiệu khái quát] Trận đánh phục kích trên Quốc lộ 51 (đoạn Bà Rịa - Phú Mỹ) và bảo vệ hành lang căn cứ Núi Dinh (1961 - 1968): quá ngắn
+- tran_chien dòng 136 [Bối cảnh lịch sử] Trận đánh phục kích trên Quốc lộ 51 (đoạn Bà Rịa - Phú Mỹ) và bảo vệ hành lang căn cứ Núi Dinh (1961 - 1968): quá ngắn
+- tran_chien dòng 136 [Ý nghĩa lịch sử] Trận đánh phục kích trên Quốc lộ 51 (đoạn Bà Rịa - Phú Mỹ) và bảo vệ hành lang căn cứ Núi Dinh (1961 - 1968): quá ngắn
+- tran_chien dòng 137 [Giới thiệu khái quát] Trận tập kích căn cứ hậu cần và sân bay dã chiến của quân đội Úc - Mỹ tại Núi Đất (Bà Rịa, 1968 - 1970): quá ngắn
+- tran_chien dòng 137 [Bối cảnh lịch sử] Trận tập kích căn cứ hậu cần và sân bay dã chiến của quân đội Úc - Mỹ tại Núi Đất (Bà Rịa, 1968 - 1970): quá ngắn
+- tran_chien dòng 137 [Ý nghĩa lịch sử] Trận tập kích căn cứ hậu cần và sân bay dã chiến của quân đội Úc - Mỹ tại Núi Đất (Bà Rịa, 1968 - 1970): quá ngắn
+- tran_chien dòng 138 [Giới thiệu khái quát] Trận giao chiến giữa quân nhà Nguyễn và quân Xiêm - Chân Lạp tại vùng Bến Nghé - Sài Gòn (1731 - 1732): quá ngắn
+- tran_chien dòng 138 [Bối cảnh lịch sử] Trận giao chiến giữa quân nhà Nguyễn và quân Xiêm - Chân Lạp tại vùng Bến Nghé - Sài Gòn (1731 - 1732): quá ngắn
+- tran_chien dòng 138 [Ý nghĩa lịch sử] Trận giao chiến giữa quân nhà Nguyễn và quân Xiêm - Chân Lạp tại vùng Bến Nghé - Sài Gòn (1731 - 1732): quá ngắn
+- tran_chien dòng 139 [Giới thiệu khái quát] Trận đánh đồn Rạch Cát và phòng tuyến thủy bộ phía Tây Nam Sài Gòn - Chợ Lớn (1860 - 1861): quá ngắn
+- tran_chien dòng 139 [Bối cảnh lịch sử] Trận đánh đồn Rạch Cát và phòng tuyến thủy bộ phía Tây Nam Sài Gòn - Chợ Lớn (1860 - 1861): quá ngắn
+- tran_chien dòng 139 [Ý nghĩa lịch sử] Trận đánh đồn Rạch Cát và phòng tuyến thủy bộ phía Tây Nam Sài Gòn - Chợ Lớn (1860 - 1861): quá ngắn
+- tran_chien dòng 140 [Giới thiệu khái quát] Trận đánh của nghĩa quân Lãnh Binh Thăng và lực lượng kháng chiến Gia Định tại vùng Bình Chánh - Tân Kiên (1862 - 1866): quá ngắn
+- tran_chien dòng 140 [Bối cảnh lịch sử] Trận đánh của nghĩa quân Lãnh Binh Thăng và lực lượng kháng chiến Gia Định tại vùng Bình Chánh - Tân Kiên (1862 - 1866): quá ngắn
+- tran_chien dòng 140 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân Lãnh Binh Thăng và lực lượng kháng chiến Gia Định tại vùng Bình Chánh - Tân Kiên (1862 - 1866): quá ngắn
+- tran_chien dòng 141 [Giới thiệu khái quát] Cuộc bãi công của công nhân Nhà máy đèn Chợ Quán và công nhân ngành điện - nước Sài Gòn (1936 - 1937): quá ngắn
+- tran_chien dòng 141 [Bối cảnh lịch sử] Cuộc bãi công của công nhân Nhà máy đèn Chợ Quán và công nhân ngành điện - nước Sài Gòn (1936 - 1937): quá ngắn
+- tran_chien dòng 141 [Ý nghĩa lịch sử] Cuộc bãi công của công nhân Nhà máy đèn Chợ Quán và công nhân ngành điện - nước Sài Gòn (1936 - 1937): quá ngắn
+- tran_chien dòng 142 [Giới thiệu khái quát] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ thành tại khu vực Cầu Muối - Chợ Cầu Ông Lãnh (1946 - 1949): quá ngắn
+- tran_chien dòng 142 [Bối cảnh lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ thành tại khu vực Cầu Muối - Chợ Cầu Ông Lãnh (1946 - 1949): quá ngắn
+- tran_chien dòng 142 [Ý nghĩa lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ thành tại khu vực Cầu Muối - Chợ Cầu Ông Lãnh (1946 - 1949): quá ngắn
+- tran_chien dòng 143 [Giới thiệu khái quát] Cuộc đấu tranh của sinh viên Đại học Khoa học, Đại học Văn khoa Sài Gòn và phong trào 'Hát cho đồng bào tôi nghe' (1969 - 1972): quá ngắn
+- tran_chien dòng 143 [Bối cảnh lịch sử] Cuộc đấu tranh của sinh viên Đại học Khoa học, Đại học Văn khoa Sài Gòn và phong trào 'Hát cho đồng bào tôi nghe' (1969 - 1972): quá ngắn
+- tran_chien dòng 143 [Ý nghĩa lịch sử] Cuộc đấu tranh của sinh viên Đại học Khoa học, Đại học Văn khoa Sài Gòn và phong trào 'Hát cho đồng bào tôi nghe' (1969 - 1972): quá ngắn
+- tran_chien dòng 144 [Giới thiệu khái quát] Trận đánh đồn Thủ Dầu Một và cuộc phản công của quân triều Nguyễn - nghĩa quân Bình An chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 144 [Bối cảnh lịch sử] Trận đánh đồn Thủ Dầu Một và cuộc phản công của quân triều Nguyễn - nghĩa quân Bình An chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 144 [Ý nghĩa lịch sử] Trận đánh đồn Thủ Dầu Một và cuộc phản công của quân triều Nguyễn - nghĩa quân Bình An chống thực dân Pháp (1861 - 1862): quá ngắn
+- tran_chien dòng 145 [Giới thiệu khái quát] Cuộc đấu tranh và nổi dậy của phu làm đường, công nhân đồn điền cao su Bù Đốp - Bến Cát - Dầu Tiếng (1930 - 1933): quá ngắn
+- tran_chien dòng 145 [Bối cảnh lịch sử] Cuộc đấu tranh và nổi dậy của phu làm đường, công nhân đồn điền cao su Bù Đốp - Bến Cát - Dầu Tiếng (1930 - 1933): quá ngắn
+- tran_chien dòng 145 [Ý nghĩa lịch sử] Cuộc đấu tranh và nổi dậy của phu làm đường, công nhân đồn điền cao su Bù Đốp - Bến Cát - Dầu Tiếng (1930 - 1933): quá ngắn
+- tran_chien dòng 146 [Giới thiệu khái quát] Trận phục kích giao thông tại Bàu Bàng - Lai Khê trên Quốc lộ 13 trong kháng chiến chống Pháp (1948 - 1952): quá ngắn
+- tran_chien dòng 146 [Bối cảnh lịch sử] Trận phục kích giao thông tại Bàu Bàng - Lai Khê trên Quốc lộ 13 trong kháng chiến chống Pháp (1948 - 1952): quá ngắn
+- tran_chien dòng 146 [Ý nghĩa lịch sử] Trận phục kích giao thông tại Bàu Bàng - Lai Khê trên Quốc lộ 13 trong kháng chiến chống Pháp (1948 - 1952): quá ngắn
+- tran_chien dòng 147 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Bình Mỹ - Bình Cơ (Tân Uyên) bảo vệ hành lang Chiến khu Đ (1964 - 1968): quá ngắn
+- tran_chien dòng 147 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Bình Mỹ - Bình Cơ (Tân Uyên) bảo vệ hành lang Chiến khu Đ (1964 - 1968): quá ngắn
+- tran_chien dòng 147 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Bình Mỹ - Bình Cơ (Tân Uyên) bảo vệ hành lang Chiến khu Đ (1964 - 1968): quá ngắn
+- tran_chien dòng 148 [Giới thiệu khái quát] Trận tập kích căn cứ hậu cần và sân bay dã chiến Phú Lợi của quân đội Mỹ - Sài Gòn (1968 - 1972): quá ngắn
+- tran_chien dòng 148 [Bối cảnh lịch sử] Trận tập kích căn cứ hậu cần và sân bay dã chiến Phú Lợi của quân đội Mỹ - Sài Gòn (1968 - 1972): quá ngắn
+- tran_chien dòng 148 [Ý nghĩa lịch sử] Trận tập kích căn cứ hậu cần và sân bay dã chiến Phú Lợi của quân đội Mỹ - Sài Gòn (1968 - 1972): quá ngắn
+- tran_chien dòng 149 [Giới thiệu khái quát] Trận đánh của nghĩa quân Bà Rịa - Long Điền tại vùng Long Hải - Phước Tỉnh chống thực dân Pháp (1862 - 1868): quá ngắn
+- tran_chien dòng 149 [Bối cảnh lịch sử] Trận đánh của nghĩa quân Bà Rịa - Long Điền tại vùng Long Hải - Phước Tỉnh chống thực dân Pháp (1862 - 1868): quá ngắn
+- tran_chien dòng 149 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân Bà Rịa - Long Điền tại vùng Long Hải - Phước Tỉnh chống thực dân Pháp (1862 - 1868): quá ngắn
+- tran_chien dòng 150 [Giới thiệu khái quát] Cuộc khởi nghĩa và đấu tranh của tù nhân chính trị tại Sở Lưới, Sở Muối và Bến Đầm Côn Đảo (1936 - 1945): quá ngắn
+- tran_chien dòng 150 [Bối cảnh lịch sử] Cuộc khởi nghĩa và đấu tranh của tù nhân chính trị tại Sở Lưới, Sở Muối và Bến Đầm Côn Đảo (1936 - 1945): quá ngắn
+- tran_chien dòng 150 [Ý nghĩa lịch sử] Cuộc khởi nghĩa và đấu tranh của tù nhân chính trị tại Sở Lưới, Sở Muối và Bến Đầm Côn Đảo (1936 - 1945): quá ngắn
+- tran_chien dòng 151 [Giới thiệu khái quát] Trận đánh của lực lượng vũ trang Châu Đức - Ngãi Giao tiêu diệt đồn bốt và phá ấp chiến lược dọc đường 2 (1961 - 1963): quá ngắn
+- tran_chien dòng 151 [Bối cảnh lịch sử] Trận đánh của lực lượng vũ trang Châu Đức - Ngãi Giao tiêu diệt đồn bốt và phá ấp chiến lược dọc đường 2 (1961 - 1963): quá ngắn
+- tran_chien dòng 151 [Ý nghĩa lịch sử] Trận đánh của lực lượng vũ trang Châu Đức - Ngãi Giao tiêu diệt đồn bốt và phá ấp chiến lược dọc đường 2 (1961 - 1963): quá ngắn
+- tran_chien dòng 152 [Giới thiệu khái quát] Trận đánh tàu chiến và kho xăng dầu quân sự của địch trên sông Thị Vải - Cái Mép (1967 - 1973): quá ngắn
+- tran_chien dòng 152 [Bối cảnh lịch sử] Trận đánh tàu chiến và kho xăng dầu quân sự của địch trên sông Thị Vải - Cái Mép (1967 - 1973): quá ngắn
+- tran_chien dòng 152 [Ý nghĩa lịch sử] Trận đánh tàu chiến và kho xăng dầu quân sự của địch trên sông Thị Vải - Cái Mép (1967 - 1973): quá ngắn
+- tran_chien dòng 153 [Giới thiệu khái quát] Trận giao chiến giữa quân Tây Sơn và lực lượng bảo vệ Gia Định tại vùng Sài Gòn - Bến Nghé (1777 - 1782): quá ngắn
+- tran_chien dòng 153 [Bối cảnh lịch sử] Trận giao chiến giữa quân Tây Sơn và lực lượng bảo vệ Gia Định tại vùng Sài Gòn - Bến Nghé (1777 - 1782): quá ngắn
+- tran_chien dòng 153 [Ý nghĩa lịch sử] Trận giao chiến giữa quân Tây Sơn và lực lượng bảo vệ Gia Định tại vùng Sài Gòn - Bến Nghé (1777 - 1782): quá ngắn
+- tran_chien dòng 154 [Giới thiệu khái quát] Trận đánh của nghĩa quân vùng Gò Vấp - Bình Hòa chống thực dân Pháp tại cửa ngõ phía Bắc Sài Gòn (1861 - 1862): quá ngắn
+- tran_chien dòng 154 [Bối cảnh lịch sử] Trận đánh của nghĩa quân vùng Gò Vấp - Bình Hòa chống thực dân Pháp tại cửa ngõ phía Bắc Sài Gòn (1861 - 1862): quá ngắn
+- tran_chien dòng 154 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân vùng Gò Vấp - Bình Hòa chống thực dân Pháp tại cửa ngõ phía Bắc Sài Gòn (1861 - 1862): quá ngắn
+- tran_chien dòng 155 [Giới thiệu khái quát] Cuộc bãi công của công nhân Nhà máy xay gạo và thợ thủ công Chợ Lớn (1928 - 1930): quá ngắn
+- tran_chien dòng 155 [Bối cảnh lịch sử] Cuộc bãi công của công nhân Nhà máy xay gạo và thợ thủ công Chợ Lớn (1928 - 1930): quá ngắn
+- tran_chien dòng 155 [Ý nghĩa lịch sử] Cuộc bãi công của công nhân Nhà máy xay gạo và thợ thủ công Chợ Lớn (1928 - 1930): quá ngắn
+- tran_chien dòng 156 [Giới thiệu khái quát] Trận đánh phá cầu Rạch Ông và bảo vệ hành lang phía Nam Sài Gòn (1945 - 1947): quá ngắn
+- tran_chien dòng 156 [Bối cảnh lịch sử] Trận đánh phá cầu Rạch Ông và bảo vệ hành lang phía Nam Sài Gòn (1945 - 1947): quá ngắn
+- tran_chien dòng 156 [Ý nghĩa lịch sử] Trận đánh phá cầu Rạch Ông và bảo vệ hành lang phía Nam Sài Gòn (1945 - 1947): quá ngắn
+- tran_chien dòng 157 [Giới thiệu khái quát] Cuộc đấu tranh của nhân dân và phật tử đô thị Sài Gòn chống chính quyền Ngô Đình Diệm (mùa hè 1963): quá ngắn
+- tran_chien dòng 157 [Bối cảnh lịch sử] Cuộc đấu tranh của nhân dân và phật tử đô thị Sài Gòn chống chính quyền Ngô Đình Diệm (mùa hè 1963): quá ngắn
+- tran_chien dòng 157 [Ý nghĩa lịch sử] Cuộc đấu tranh của nhân dân và phật tử đô thị Sài Gòn chống chính quyền Ngô Đình Diệm (mùa hè 1963): quá ngắn
+- tran_chien dòng 158 [Giới thiệu khái quát] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ thành tại khu vực Tân Định - Đa Kao (1964 - 1968): quá ngắn
+- tran_chien dòng 158 [Bối cảnh lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ thành tại khu vực Tân Định - Đa Kao (1964 - 1968): quá ngắn
+- tran_chien dòng 158 [Ý nghĩa lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ thành tại khu vực Tân Định - Đa Kao (1964 - 1968): quá ngắn
+- tran_chien dòng 159 [Giới thiệu khái quát] Trận đánh bảo vệ vùng Thủ Dầu Một - Lái Thiêu và đánh phá tuyến giao thông của nghĩa quân đầu kháng chiến chống Pháp (1861 - 1865): quá ngắn
+- tran_chien dòng 159 [Bối cảnh lịch sử] Trận đánh bảo vệ vùng Thủ Dầu Một - Lái Thiêu và đánh phá tuyến giao thông của nghĩa quân đầu kháng chiến chống Pháp (1861 - 1865): quá ngắn
+- tran_chien dòng 159 [Ý nghĩa lịch sử] Trận đánh bảo vệ vùng Thủ Dầu Một - Lái Thiêu và đánh phá tuyến giao thông của nghĩa quân đầu kháng chiến chống Pháp (1861 - 1865): quá ngắn
+- tran_chien dòng 160 [Giới thiệu khái quát] Cuộc bãi công của công nhân đồn điền cao su Dầu Tiếng và Bến Cát đòi quyền dân sinh, dân chủ thời Mặt trận Dân chủ (1936 - 1938): quá ngắn
+- tran_chien dòng 160 [Bối cảnh lịch sử] Cuộc bãi công của công nhân đồn điền cao su Dầu Tiếng và Bến Cát đòi quyền dân sinh, dân chủ thời Mặt trận Dân chủ (1936 - 1938): quá ngắn
+- tran_chien dòng 160 [Ý nghĩa lịch sử] Cuộc bãi công của công nhân đồn điền cao su Dầu Tiếng và Bến Cát đòi quyền dân sinh, dân chủ thời Mặt trận Dân chủ (1936 - 1938): quá ngắn
+- tran_chien dòng 161 [Giới thiệu khái quát] Trận đánh phục kích tiêu diệt đoàn xe quân sự Pháp trên tuyến đường 16 vùng Tân Uyên (1948 - 1951): quá ngắn
+- tran_chien dòng 161 [Bối cảnh lịch sử] Trận đánh phục kích tiêu diệt đoàn xe quân sự Pháp trên tuyến đường 16 vùng Tân Uyên (1948 - 1951): quá ngắn
+- tran_chien dòng 161 [Ý nghĩa lịch sử] Trận đánh phục kích tiêu diệt đoàn xe quân sự Pháp trên tuyến đường 16 vùng Tân Uyên (1948 - 1951): quá ngắn
+- tran_chien dòng 162 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Hiếu Liêm - Thường Tân (Bắc Tân Uyên) bảo vệ hành lang Chiến khu Đ (1962 - 1967): quá ngắn
+- tran_chien dòng 162 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Hiếu Liêm - Thường Tân (Bắc Tân Uyên) bảo vệ hành lang Chiến khu Đ (1962 - 1967): quá ngắn
+- tran_chien dòng 162 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Hiếu Liêm - Thường Tân (Bắc Tân Uyên) bảo vệ hành lang Chiến khu Đ (1962 - 1967): quá ngắn
+- tran_chien dòng 163 [Giới thiệu khái quát] Trận đánh phá hệ thống ấp chiến lược và mở rộng vùng giải phóng tại Bàu Bàng - Lai Hưng (1961 - 1964): quá ngắn
+- tran_chien dòng 163 [Bối cảnh lịch sử] Trận đánh phá hệ thống ấp chiến lược và mở rộng vùng giải phóng tại Bàu Bàng - Lai Hưng (1961 - 1964): quá ngắn
+- tran_chien dòng 163 [Ý nghĩa lịch sử] Trận đánh phá hệ thống ấp chiến lược và mở rộng vùng giải phóng tại Bàu Bàng - Lai Hưng (1961 - 1964): quá ngắn
+- tran_chien dòng 164 [Giới thiệu khái quát] Trận đánh của nghĩa quân vùng Xuyên Mộc - Hồ Tràm chống thực dân Pháp bảo vệ vùng ven biển phía Đông Bà Rịa (1862 - 1867): quá ngắn
+- tran_chien dòng 164 [Bối cảnh lịch sử] Trận đánh của nghĩa quân vùng Xuyên Mộc - Hồ Tràm chống thực dân Pháp bảo vệ vùng ven biển phía Đông Bà Rịa (1862 - 1867): quá ngắn
+- tran_chien dòng 164 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân vùng Xuyên Mộc - Hồ Tràm chống thực dân Pháp bảo vệ vùng ven biển phía Đông Bà Rịa (1862 - 1867): quá ngắn
+- tran_chien dòng 165 [Giới thiệu khái quát] Cuộc đấu tranh chống đàn áp và bảo vệ tổ chức Đảng của tù nhân chính trị tại Trại Phú Hải - Phú Tường Côn Đảo (1955 - 1968): quá ngắn
+- tran_chien dòng 165 [Bối cảnh lịch sử] Cuộc đấu tranh chống đàn áp và bảo vệ tổ chức Đảng của tù nhân chính trị tại Trại Phú Hải - Phú Tường Côn Đảo (1955 - 1968): quá ngắn
+- tran_chien dòng 165 [Ý nghĩa lịch sử] Cuộc đấu tranh chống đàn áp và bảo vệ tổ chức Đảng của tù nhân chính trị tại Trại Phú Hải - Phú Tường Côn Đảo (1955 - 1968): quá ngắn
+- tran_chien dòng 166 [Giới thiệu khái quát] Trận đánh của lực lượng vũ trang Vũng Tàu tập kích kho đạn, bãi đậu máy bay và căn cứ địch tại Núi Lớn - Núi Nhỏ (1965 - 1970): quá ngắn
+- tran_chien dòng 166 [Bối cảnh lịch sử] Trận đánh của lực lượng vũ trang Vũng Tàu tập kích kho đạn, bãi đậu máy bay và căn cứ địch tại Núi Lớn - Núi Nhỏ (1965 - 1970): quá ngắn
+- tran_chien dòng 166 [Ý nghĩa lịch sử] Trận đánh của lực lượng vũ trang Vũng Tàu tập kích kho đạn, bãi đậu máy bay và căn cứ địch tại Núi Lớn - Núi Nhỏ (1965 - 1970): quá ngắn
+- tran_chien dòng 167 [Giới thiệu khái quát] Trận đánh bảo vệ hành lang căn cứ Minh Đạm - Phước Hải và đánh trả các cuộc càn quét của địch (1964 - 1972): quá ngắn
+- tran_chien dòng 167 [Bối cảnh lịch sử] Trận đánh bảo vệ hành lang căn cứ Minh Đạm - Phước Hải và đánh trả các cuộc càn quét của địch (1964 - 1972): quá ngắn
+- tran_chien dòng 167 [Ý nghĩa lịch sử] Trận đánh bảo vệ hành lang căn cứ Minh Đạm - Phước Hải và đánh trả các cuộc càn quét của địch (1964 - 1972): quá ngắn
+- tran_chien dòng 168 [Giới thiệu khái quát] Trận giao chiến giữa lực lượng Nguyễn Ánh và quân Tây Sơn tại vùng Thảo Cầm Viên - Thị Nghè (1788 - 1789): quá ngắn
+- tran_chien dòng 168 [Bối cảnh lịch sử] Trận giao chiến giữa lực lượng Nguyễn Ánh và quân Tây Sơn tại vùng Thảo Cầm Viên - Thị Nghè (1788 - 1789): quá ngắn
+- tran_chien dòng 168 [Ý nghĩa lịch sử] Trận giao chiến giữa lực lượng Nguyễn Ánh và quân Tây Sơn tại vùng Thảo Cầm Viên - Thị Nghè (1788 - 1789): quá ngắn
+- tran_chien dòng 169 [Giới thiệu khái quát] Cuộc bãi công của công nhân Nhà máy đóng tàu và xưởng cơ khí Khánh Hội - Sài Gòn (1930 - 1931): quá ngắn
+- tran_chien dòng 169 [Bối cảnh lịch sử] Cuộc bãi công của công nhân Nhà máy đóng tàu và xưởng cơ khí Khánh Hội - Sài Gòn (1930 - 1931): quá ngắn
+- tran_chien dòng 169 [Ý nghĩa lịch sử] Cuộc bãi công của công nhân Nhà máy đóng tàu và xưởng cơ khí Khánh Hội - Sài Gòn (1930 - 1931): quá ngắn
+- tran_chien dòng 170 [Giới thiệu khái quát] Trận đánh bảo vệ vùng Bình Trưng - Cát Lái (Thủ Đức) và đánh phá đường thủy sông Sài Gòn - Đồng Nai (1946 - 1954): quá ngắn
+- tran_chien dòng 170 [Bối cảnh lịch sử] Trận đánh bảo vệ vùng Bình Trưng - Cát Lái (Thủ Đức) và đánh phá đường thủy sông Sài Gòn - Đồng Nai (1946 - 1954): quá ngắn
+- tran_chien dòng 170 [Ý nghĩa lịch sử] Trận đánh bảo vệ vùng Bình Trưng - Cát Lái (Thủ Đức) và đánh phá đường thủy sông Sài Gòn - Đồng Nai (1946 - 1954): quá ngắn
+- tran_chien dòng 171 [Giới thiệu khái quát] Cuộc đấu tranh của công nhân Nhà máy dệt Vinatexco, Sikovina và công nhân ngành dệt Sài Gòn - Gia Định (1955 - 1965): quá ngắn
+- tran_chien dòng 171 [Bối cảnh lịch sử] Cuộc đấu tranh của công nhân Nhà máy dệt Vinatexco, Sikovina và công nhân ngành dệt Sài Gòn - Gia Định (1955 - 1965): quá ngắn
+- tran_chien dòng 171 [Ý nghĩa lịch sử] Cuộc đấu tranh của công nhân Nhà máy dệt Vinatexco, Sikovina và công nhân ngành dệt Sài Gòn - Gia Định (1955 - 1965): quá ngắn
+- tran_chien dòng 172 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Vĩnh Lộc - Bình Hưng Hòa (Bình Chánh - Bình Tân) bảo vệ vành đai Tây Sài Gòn (1964 - 1972): quá ngắn
+- tran_chien dòng 172 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Vĩnh Lộc - Bình Hưng Hòa (Bình Chánh - Bình Tân) bảo vệ vành đai Tây Sài Gòn (1964 - 1972): quá ngắn
+- tran_chien dòng 172 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Vĩnh Lộc - Bình Hưng Hòa (Bình Chánh - Bình Tân) bảo vệ vành đai Tây Sài Gòn (1964 - 1972): quá ngắn
+- tran_chien dòng 173 [Giới thiệu khái quát] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ nội đô tại khu vực Bàn Cờ - Vườn Chuối - Hòa Hưng (1965 - 1971): quá ngắn
+- tran_chien dòng 173 [Bối cảnh lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ nội đô tại khu vực Bàn Cờ - Vườn Chuối - Hòa Hưng (1965 - 1971): quá ngắn
+- tran_chien dòng 173 [Ý nghĩa lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ nội đô tại khu vực Bàn Cờ - Vườn Chuối - Hòa Hưng (1965 - 1971): quá ngắn
+- tran_chien dòng 174 [Giới thiệu khái quát] Trận đánh của nghĩa quân vùng Tân Uyên - Thường Lang chống thực dân Pháp bảo vệ vùng thượng du sông Đồng Nai (1861 - 1865): quá ngắn
+- tran_chien dòng 174 [Bối cảnh lịch sử] Trận đánh của nghĩa quân vùng Tân Uyên - Thường Lang chống thực dân Pháp bảo vệ vùng thượng du sông Đồng Nai (1861 - 1865): quá ngắn
+- tran_chien dòng 174 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân vùng Tân Uyên - Thường Lang chống thực dân Pháp bảo vệ vùng thượng du sông Đồng Nai (1861 - 1865): quá ngắn
+- tran_chien dòng 175 [Giới thiệu khái quát] Cuộc bãi công và đấu tranh của công nhân đồn điền cao su Phú Văn - Bến Cát (1931 - 1935): quá ngắn
+- tran_chien dòng 175 [Bối cảnh lịch sử] Cuộc bãi công và đấu tranh của công nhân đồn điền cao su Phú Văn - Bến Cát (1931 - 1935): quá ngắn
+- tran_chien dòng 175 [Ý nghĩa lịch sử] Cuộc bãi công và đấu tranh của công nhân đồn điền cao su Phú Văn - Bến Cát (1931 - 1935): quá ngắn
+- tran_chien dòng 176 [Giới thiệu khái quát] Trận đánh phá đồn bốt và mở rộng vùng giải phóng tại vùng Bến Than - Định Hiệp (Dầu Tiếng, 1961 - 1965): quá ngắn
+- tran_chien dòng 176 [Bối cảnh lịch sử] Trận đánh phá đồn bốt và mở rộng vùng giải phóng tại vùng Bến Than - Định Hiệp (Dầu Tiếng, 1961 - 1965): quá ngắn
+- tran_chien dòng 176 [Ý nghĩa lịch sử] Trận đánh phá đồn bốt và mở rộng vùng giải phóng tại vùng Bến Than - Định Hiệp (Dầu Tiếng, 1961 - 1965): quá ngắn
+- tran_chien dòng 177 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Tân Lập - Phước Hòa (Phú Giáo) bảo vệ hành lang Đường 14 (1962 - 1968): quá ngắn
+- tran_chien dòng 177 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Tân Lập - Phước Hòa (Phú Giáo) bảo vệ hành lang Đường 14 (1962 - 1968): quá ngắn
+- tran_chien dòng 177 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Tân Lập - Phước Hòa (Phú Giáo) bảo vệ hành lang Đường 14 (1962 - 1968): quá ngắn
+- tran_chien dòng 178 [Giới thiệu khái quát] Trận đánh của lực lượng vũ trang Thuận An bảo vệ căn cứ ven sông Sài Gòn tại Bình Nhâm - Hưng Định (1965 - 1972): quá ngắn
+- tran_chien dòng 178 [Bối cảnh lịch sử] Trận đánh của lực lượng vũ trang Thuận An bảo vệ căn cứ ven sông Sài Gòn tại Bình Nhâm - Hưng Định (1965 - 1972): quá ngắn
+- tran_chien dòng 178 [Ý nghĩa lịch sử] Trận đánh của lực lượng vũ trang Thuận An bảo vệ căn cứ ven sông Sài Gòn tại Bình Nhâm - Hưng Định (1965 - 1972): quá ngắn
+- tran_chien dòng 179 [Giới thiệu khái quát] Trận đánh của nghĩa quân vùng Đất Đỏ - Long Điền chống thực dân Pháp bảo vệ vùng ven biển Phước Tuy (1862 - 1867): quá ngắn
+- tran_chien dòng 179 [Bối cảnh lịch sử] Trận đánh của nghĩa quân vùng Đất Đỏ - Long Điền chống thực dân Pháp bảo vệ vùng ven biển Phước Tuy (1862 - 1867): quá ngắn
+- tran_chien dòng 179 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân vùng Đất Đỏ - Long Điền chống thực dân Pháp bảo vệ vùng ven biển Phước Tuy (1862 - 1867): quá ngắn
+- tran_chien dòng 180 [Giới thiệu khái quát] Cuộc đấu tranh của tù nhân chính trị tại Trại giam Bến Đầm và các khu lao dịch Côn Đảo chống khủng bố (1960 - 1973): quá ngắn
+- tran_chien dòng 180 [Bối cảnh lịch sử] Cuộc đấu tranh của tù nhân chính trị tại Trại giam Bến Đầm và các khu lao dịch Côn Đảo chống khủng bố (1960 - 1973): quá ngắn
+- tran_chien dòng 180 [Ý nghĩa lịch sử] Cuộc đấu tranh của tù nhân chính trị tại Trại giam Bến Đầm và các khu lao dịch Côn Đảo chống khủng bố (1960 - 1973): quá ngắn
+- tran_chien dòng 181 [Giới thiệu khái quát] Trận đánh phục kích giao thông và đánh phá hệ thống ấp chiến lược tại vùng Hòa Long - Long Phước (Bà Rịa, 1961 - 1966): quá ngắn
+- tran_chien dòng 181 [Bối cảnh lịch sử] Trận đánh phục kích giao thông và đánh phá hệ thống ấp chiến lược tại vùng Hòa Long - Long Phước (Bà Rịa, 1961 - 1966): quá ngắn
+- tran_chien dòng 181 [Ý nghĩa lịch sử] Trận đánh phục kích giao thông và đánh phá hệ thống ấp chiến lược tại vùng Hòa Long - Long Phước (Bà Rịa, 1961 - 1966): quá ngắn
+- tran_chien dòng 182 [Giới thiệu khái quát] Trận đánh của lực lượng vũ trang Vũng Tàu tập kích kho hậu cần và đánh phá các mục tiêu ven biển Bãi Sau - Bãi Dâu (1966 - 1972): quá ngắn
+- tran_chien dòng 182 [Bối cảnh lịch sử] Trận đánh của lực lượng vũ trang Vũng Tàu tập kích kho hậu cần và đánh phá các mục tiêu ven biển Bãi Sau - Bãi Dâu (1966 - 1972): quá ngắn
+- tran_chien dòng 182 [Ý nghĩa lịch sử] Trận đánh của lực lượng vũ trang Vũng Tàu tập kích kho hậu cần và đánh phá các mục tiêu ven biển Bãi Sau - Bãi Dâu (1966 - 1972): quá ngắn
+- tran_chien dòng 183 [Giới thiệu khái quát] Cuộc nổi dậy của nghĩa quân Tân Bình - Phú Lâm và vùng Tây Nam Gia Định chống thực dân Pháp (1861 - 1863): quá ngắn
+- tran_chien dòng 183 [Bối cảnh lịch sử] Cuộc nổi dậy của nghĩa quân Tân Bình - Phú Lâm và vùng Tây Nam Gia Định chống thực dân Pháp (1861 - 1863): quá ngắn
+- tran_chien dòng 183 [Ý nghĩa lịch sử] Cuộc nổi dậy của nghĩa quân Tân Bình - Phú Lâm và vùng Tây Nam Gia Định chống thực dân Pháp (1861 - 1863): quá ngắn
+- tran_chien dòng 184 [Giới thiệu khái quát] Cuộc bãi công của công nhân Nhà máy rượu Bình Tây và thợ thủ công vùng Chợ Lớn - Phú Định (1930 - 1931): quá ngắn
+- tran_chien dòng 184 [Bối cảnh lịch sử] Cuộc bãi công của công nhân Nhà máy rượu Bình Tây và thợ thủ công vùng Chợ Lớn - Phú Định (1930 - 1931): quá ngắn
+- tran_chien dòng 184 [Ý nghĩa lịch sử] Cuộc bãi công của công nhân Nhà máy rượu Bình Tây và thợ thủ công vùng Chợ Lớn - Phú Định (1930 - 1931): quá ngắn
+- tran_chien dòng 185 [Giới thiệu khái quát] Trận đánh bảo vệ vùng Phú Mỹ Hưng - Tân Quy Đông và đánh phá giao thông thủy trên sông Nhà Bè - Soài Rạp (1946 - 1954): quá ngắn
+- tran_chien dòng 185 [Bối cảnh lịch sử] Trận đánh bảo vệ vùng Phú Mỹ Hưng - Tân Quy Đông và đánh phá giao thông thủy trên sông Nhà Bè - Soài Rạp (1946 - 1954): quá ngắn
+- tran_chien dòng 185 [Ý nghĩa lịch sử] Trận đánh bảo vệ vùng Phú Mỹ Hưng - Tân Quy Đông và đánh phá giao thông thủy trên sông Nhà Bè - Soài Rạp (1946 - 1954): quá ngắn
+- tran_chien dòng 186 [Giới thiệu khái quát] Cuộc đấu tranh của tiểu thương các chợ Bến Thành, Bình Tây, Cầu Ông Lãnh chống tăng thuế và khủng bố (1956 - 1963): quá ngắn
+- tran_chien dòng 186 [Bối cảnh lịch sử] Cuộc đấu tranh của tiểu thương các chợ Bến Thành, Bình Tây, Cầu Ông Lãnh chống tăng thuế và khủng bố (1956 - 1963): quá ngắn
+- tran_chien dòng 186 [Ý nghĩa lịch sử] Cuộc đấu tranh của tiểu thương các chợ Bến Thành, Bình Tây, Cầu Ông Lãnh chống tăng thuế và khủng bố (1956 - 1963): quá ngắn
+- tran_chien dòng 187 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ An Nhơn Tây - Nhuận Đức (Củ Chi) bảo vệ hành lang vượt sông Sài Gòn (1964 - 1970): quá ngắn
+- tran_chien dòng 187 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ An Nhơn Tây - Nhuận Đức (Củ Chi) bảo vệ hành lang vượt sông Sài Gòn (1964 - 1970): quá ngắn
+- tran_chien dòng 187 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ An Nhơn Tây - Nhuận Đức (Củ Chi) bảo vệ hành lang vượt sông Sài Gòn (1964 - 1970): quá ngắn
+- tran_chien dòng 188 [Giới thiệu khái quát] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ nội đô tại khu vực Phú Nhuận - Cầu Kiệu - Ngã tư Bảy Hiền (1965 - 1972): quá ngắn
+- tran_chien dòng 188 [Bối cảnh lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ nội đô tại khu vực Phú Nhuận - Cầu Kiệu - Ngã tư Bảy Hiền (1965 - 1972): quá ngắn
+- tran_chien dòng 188 [Ý nghĩa lịch sử] Trận đánh của lực lượng Biệt động Sài Gòn và Tự vệ nội đô tại khu vực Phú Nhuận - Cầu Kiệu - Ngã tư Bảy Hiền (1965 - 1972): quá ngắn
+- tran_chien dòng 189 [Giới thiệu khái quát] Trận đánh của nghĩa quân vùng Dĩ An - Bình An chống thực dân Pháp bảo vệ vùng cửa ngõ phía Nam Thủ Dầu Một (1861 - 1864): quá ngắn
+- tran_chien dòng 189 [Bối cảnh lịch sử] Trận đánh của nghĩa quân vùng Dĩ An - Bình An chống thực dân Pháp bảo vệ vùng cửa ngõ phía Nam Thủ Dầu Một (1861 - 1864): quá ngắn
+- tran_chien dòng 189 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân vùng Dĩ An - Bình An chống thực dân Pháp bảo vệ vùng cửa ngõ phía Nam Thủ Dầu Một (1861 - 1864): quá ngắn
+- tran_chien dòng 190 [Giới thiệu khái quát] Cuộc đấu tranh của công nhân xưởng cưa, lò gốm và thợ thủ công vùng Lái Thiêu - Thủ Dầu Một (1936 - 1939): quá ngắn
+- tran_chien dòng 190 [Bối cảnh lịch sử] Cuộc đấu tranh của công nhân xưởng cưa, lò gốm và thợ thủ công vùng Lái Thiêu - Thủ Dầu Một (1936 - 1939): quá ngắn
+- tran_chien dòng 190 [Ý nghĩa lịch sử] Cuộc đấu tranh của công nhân xưởng cưa, lò gốm và thợ thủ công vùng Lái Thiêu - Thủ Dầu Một (1936 - 1939): quá ngắn
+- tran_chien dòng 191 [Giới thiệu khái quát] Trận đánh tập kích đồn bốt và mở rộng vùng giải phóng tại vùng Thanh Tuyền - An Lập (Dầu Tiếng, 1962 - 1966): quá ngắn
+- tran_chien dòng 191 [Bối cảnh lịch sử] Trận đánh tập kích đồn bốt và mở rộng vùng giải phóng tại vùng Thanh Tuyền - An Lập (Dầu Tiếng, 1962 - 1966): quá ngắn
+- tran_chien dòng 191 [Ý nghĩa lịch sử] Trận đánh tập kích đồn bốt và mở rộng vùng giải phóng tại vùng Thanh Tuyền - An Lập (Dầu Tiếng, 1962 - 1966): quá ngắn
+- tran_chien dòng 192 [Giới thiệu khái quát] Trận chống càn tại vùng căn cứ Tân Định - Chánh Phú Hòa (Bến Cát) bảo vệ hành lang Quốc lộ 13 (1964 - 1968): quá ngắn
+- tran_chien dòng 192 [Bối cảnh lịch sử] Trận chống càn tại vùng căn cứ Tân Định - Chánh Phú Hòa (Bến Cát) bảo vệ hành lang Quốc lộ 13 (1964 - 1968): quá ngắn
+- tran_chien dòng 192 [Ý nghĩa lịch sử] Trận chống càn tại vùng căn cứ Tân Định - Chánh Phú Hòa (Bến Cát) bảo vệ hành lang Quốc lộ 13 (1964 - 1968): quá ngắn
+- tran_chien dòng 193 [Giới thiệu khái quát] Trận đánh tập kích căn cứ hậu cần và trận địa pháo địch tại vùng Phú Chánh - Tân Hiệp (Tân Uyên, 1968 - 1972): quá ngắn
+- tran_chien dòng 193 [Bối cảnh lịch sử] Trận đánh tập kích căn cứ hậu cần và trận địa pháo địch tại vùng Phú Chánh - Tân Hiệp (Tân Uyên, 1968 - 1972): quá ngắn
+- tran_chien dòng 193 [Ý nghĩa lịch sử] Trận đánh tập kích căn cứ hậu cần và trận địa pháo địch tại vùng Phú Chánh - Tân Hiệp (Tân Uyên, 1968 - 1972): quá ngắn
+- tran_chien dòng 194 [Giới thiệu khái quát] Trận đánh của nghĩa quân vùng Châu Pha - Hắc Dịch chống thực dân Pháp bảo vệ vùng rừng núi Tây Bắc Bà Rịa (1862 - 1867): quá ngắn
+- tran_chien dòng 194 [Bối cảnh lịch sử] Trận đánh của nghĩa quân vùng Châu Pha - Hắc Dịch chống thực dân Pháp bảo vệ vùng rừng núi Tây Bắc Bà Rịa (1862 - 1867): quá ngắn
+- tran_chien dòng 194 [Ý nghĩa lịch sử] Trận đánh của nghĩa quân vùng Châu Pha - Hắc Dịch chống thực dân Pháp bảo vệ vùng rừng núi Tây Bắc Bà Rịa (1862 - 1867): quá ngắn
+- tran_chien dòng 195 [Giới thiệu khái quát] Cuộc đấu tranh của tù nhân chính trị tại Trại giam Phú An - Phú Sơn Côn Đảo chống chế độ nhà tù khắc nghiệt (1965 - 1974): quá ngắn
+- tran_chien dòng 195 [Bối cảnh lịch sử] Cuộc đấu tranh của tù nhân chính trị tại Trại giam Phú An - Phú Sơn Côn Đảo chống chế độ nhà tù khắc nghiệt (1965 - 1974): quá ngắn
+- tran_chien dòng 195 [Ý nghĩa lịch sử] Cuộc đấu tranh của tù nhân chính trị tại Trại giam Phú An - Phú Sơn Côn Đảo chống chế độ nhà tù khắc nghiệt (1965 - 1974): quá ngắn
+- tran_chien dòng 196 [Giới thiệu khái quát] Trận đánh phá hệ thống ấp chiến lược và mở rộng vùng giải phóng tại vùng Bình Ba - Suối Nghệ (Châu Đức, 1961 - 1964): quá ngắn
+- tran_chien dòng 196 [Bối cảnh lịch sử] Trận đánh phá hệ thống ấp chiến lược và mở rộng vùng giải phóng tại vùng Bình Ba - Suối Nghệ (Châu Đức, 1961 - 1964): quá ngắn
+- tran_chien dòng 196 [Ý nghĩa lịch sử] Trận đánh phá hệ thống ấp chiến lược và mở rộng vùng giải phóng tại vùng Bình Ba - Suối Nghệ (Châu Đức, 1961 - 1964): quá ngắn
+- tran_chien dòng 197 [Giới thiệu khái quát] Trận đánh chống càn tại vùng căn cứ Long Tân - Đất Đỏ và đánh trả quân đội Hoàng gia Úc (1966 - 1969): quá ngắn
+- tran_chien dòng 197 [Bối cảnh lịch sử] Trận đánh chống càn tại vùng căn cứ Long Tân - Đất Đỏ và đánh trả quân đội Hoàng gia Úc (1966 - 1969): quá ngắn
+- tran_chien dòng 197 [Ý nghĩa lịch sử] Trận đánh chống càn tại vùng căn cứ Long Tân - Đất Đỏ và đánh trả quân đội Hoàng gia Úc (1966 - 1969): quá ngắn
+- su_kien dòng 8 [Địa chỉ] Lễ dâng hương tưởng niệm các Anh hùng liệt sĩ Sài Gòn - Chợ Lớn - Gia Định tại Đền Bến Dược: địa chỉ chưa khớp
+- su_kien dòng 25 [Địa chỉ] Lễ kỷ niệm Ngày Thành lập Đảng Cộng sản Việt Nam (03/02) & Tri ân các đồng chí lãnh đạo tiền bối Xứ ủy Nam Kỳ: địa chỉ chưa khớp
+- su_kien dòng 27 [Địa chỉ] Lễ kỷ niệm Chiến thắng Bông Trang - Nhà Đỏ & Truyền thống Sư đoàn 9 anh hùng: địa chỉ chưa khớp
+- su_kien dòng 31 [Địa chỉ] Lễ giỗ Đức Ông Trần Thượng Xuyên & Lễ hội truyền thống vùng đất Biên Hòa - Gia Định: địa chỉ chưa khớp
+- su_kien dòng 37 [Địa chỉ] Lễ kỷ niệm Ngày thành lập Đảng Cộng sản Việt Nam (03/02) & Tri ân Chiến khu Đ - Dầu Tiếng: địa chỉ chưa khớp
+- su_kien dòng 39 [Địa chỉ] Lễ hội Dinh Cô Long Hải (Di sản văn hóa phi vật thể quốc gia): địa chỉ chưa khớp
+- su_kien dòng 40 [Địa chỉ] Lễ hội Kỳ Yên Đình Tân An (Di sản văn hóa phi vật thể quốc gia khu vực Bình Dương cũ): địa chỉ chưa khớp
+- ve dòng 5 [Lịch sử hình thành] Di tích lịch sử Dinh Độc Lập (Hội trường Thống Nhất; tên cũ: Dinh Norodom): quá ngắn
+- ve dòng 6 [Lịch sử hình thành] Di tích lịch sử Địa đạo Củ Chi (Khu Bến Dược và Khu Bến Đình): quá ngắn
+- ve dòng 7 [Lịch sử hình thành] Di tích lịch sử Nhà tù Côn Đảo (Hệ thống trại giam Phú Hải, Phú Sơn, Chuồng Cọp Pháp - Mỹ, Nghĩa trang Hàng Dương...): quá ngắn
+- ve dòng 8 [Lịch sử hình thành] Nhà hát Thành phố Hồ Chí Minh: quá ngắn
+- ve dòng 9 [Lịch sử hình thành] Bảo tàng Lịch sử Thành phố Hồ Chí Minh (Bảo tàng Blanchard de la Brosse): quá ngắn
+- ve dòng 10 [Lịch sử hình thành] Bảo tàng Thành phố Hồ Chí Minh (Dinh Gia Long): quá ngắn
+- ve dòng 11 [Lịch sử hình thành] Đền thờ Vua Hùng (trong Thảo Cầm Viên Sài Gòn): quá ngắn
+- ve dòng 12 [Lịch sử hình thành] Cơ sở giấu vũ khí của Biệt động Sài Gòn đánh Dinh Độc Lập năm 1968: quá ngắn
+- ve dòng 13 [Lịch sử hình thành] Chiến khu Rừng Sác Cần Giờ: quá ngắn
+- ve dòng 14 [Lịch sử hình thành] Bạch Dinh (Villa Blanche): quá ngắn
+- ve dòng 15 [Lịch sử hình thành] Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh: quá ngắn
+- ve dòng 16 [Lịch sử hình thành] Cơ sở giấu vũ khí của Biệt động Sài Gòn (Số 183/4 đường 3/2 - hầm phụ): quá ngắn
+- ve dòng 17 [Lịch sử hình thành] Suối nước nóng Bình Châu: quá ngắn
+- ve dòng 18 [Lịch sử hình thành] Di tích lịch sử Địa điểm lưu niệm Chủ tịch Hồ Chí Minh - Bến Nhà Rồng (Bảo tàng Hồ Chí Minh - Chi nhánh Thành phố Hồ Chí Minh; tên cũ: Messageries Impériales): quá ngắn
+- ve dòng 19 [Lịch sử hình thành] Trụ sở Ủy ban nhân dân Thành phố Hồ Chí Minh (Dinh Xã Tây): quá ngắn
+- ve dòng 20 [Lịch sử hình thành] Trụ sở Báo Dân Chúng: quá ngắn
+- ve dòng 21 [Lịch sử hình thành] Cơ sở ấn loát của Xứ ủy Nam Bộ: quá ngắn
+- ve dòng 22 [Lịch sử hình thành] Địa điểm lưu niệm Chủ tịch Tôn Đức Thắng tại khu vực Ba Son: quá ngắn
+- ve dòng 23 [Lịch sử hình thành] Sở chỉ huy tiền phương Phân khu 6 trong chiến dịch Mậu Thân 1968 (Quán Phở Bình): quá ngắn
+- ve dòng 24 [Lịch sử hình thành] Trụ sở Phái đoàn liên lạc Bộ Tổng tư lệnh Quân đội nhân dân Việt Nam (1955 - 1958): quá ngắn
+- ve dòng 25 [Lịch sử hình thành] Cơ sở Ban Tuyên huấn Xứ ủy Nam Bộ: quá ngắn
+- ve dòng 26 [Lịch sử hình thành] Hầm bí mật in tài liệu của Ban Tuyên huấn Hoa vận: quá ngắn
+- ve dòng 27 [Lịch sử hình thành] Khu trại giam Bệnh viện Chợ Quán (Nơi đồng chí Trần Phú hy sinh): quá ngắn
+- ve dòng 28 [Lịch sử hình thành] Hầm chứa vũ khí bí mật của Biệt động Sài Gòn (Quận 10 cũ): quá ngắn
+- ve dòng 29 [Lịch sử hình thành] Lăng Tả quân Lê Văn Duyệt (Lăng Ông Bà Chiểu): quá ngắn
+- ve dòng 30 [Lịch sử hình thành] Lò gốm cổ Hưng Lợi: quá ngắn
+- ve dòng 31 [Lịch sử hình thành] Địa đạo Phú Thọ Hòa: quá ngắn
+- ve dòng 32 [Lịch sử hình thành] Khu di tích lịch sử Ngã Ba Giồng: quá ngắn
+- ve dòng 33 [Lịch sử hình thành] Dinh Quận Hóc Môn: quá ngắn
+- ve dòng 34 [Lịch sử hình thành] Di tích Nơi họp Hội nghị Xứ ủy Nam Kỳ tháng 9/1940: quá ngắn
+- ve dòng 35 [Lịch sử hình thành] Khu di tích lịch sử Khu trại giam Bệnh viện Chợ Quán / Ngã Ba Tân Kiên (Di tích Mậu Thân 1968 Bình Chánh): quá ngắn
+- ve dòng 36 [Lịch sử hình thành] Di tích khảo cổ học Giồng Cá Vồ: quá ngắn
+- ve dòng 37 [Lịch sử hình thành] Mộ Tiền quân Nguyễn Văn Thành: quá ngắn
+- ve dòng 38 [Lịch sử hình thành] Bót Dây Thép (Khu di tích lịch sử cách mạng Thủ Đức): quá ngắn
+- ve dòng 39 [Lịch sử hình thành] Khu di tích lịch sử Vùng Bưng Sáu Xã: quá ngắn
+- ve dòng 40 [Lịch sử hình thành] Ngọn Hải đăng Vũng Tàu: quá ngắn
+- ve dòng 41 [Lịch sử hình thành] Trụ sở Ủy ban Việt Minh tỉnh Bà Rịa (Số 1 Ba Cu): quá ngắn
+- ve dòng 42 [Lịch sử hình thành] Nhà Má Tám Nhung: quá ngắn
+- ve dòng 43 [Lịch sử hình thành] Linh Sơn Cổ Tự: quá ngắn
+- ve dòng 44 [Lịch sử hình thành] Nhà Tròn Bà Rịa: quá ngắn
+- ve dòng 45 [Địa chỉ] Địa đạo Long Phước: địa chỉ chưa khớp
+- ve dòng 45 [Lịch sử hình thành] Địa đạo Long Phước: quá ngắn
+- ve dòng 46 [Lịch sử hình thành] Khu căn cứ cách mạng Minh Đạm: quá ngắn
+- ve dòng 47 [Lịch sử hình thành] Nhà lưu niệm và Tượng đài Anh hùng liệt sĩ Võ Thị Sáu: quá ngắn
+- ve dòng 48 [Lịch sử hình thành] Đền thờ liệt sĩ Rừng Sác - Minh Đạm: quá ngắn
+- ve dòng 49 [Lịch sử hình thành] Địa đạo Kim Long: quá ngắn
+- ve dòng 50 [Lịch sử hình thành] Tượng đài Chiến thắng Bình Giã: quá ngắn
+- ve dòng 51 [Địa chỉ] Bến Lộc An - Đường Hồ Chí Minh trên biển: địa chỉ chưa khớp
+- ve dòng 51 [Lịch sử hình thành] Bến Lộc An - Đường Hồ Chí Minh trên biển: quá ngắn
+- ve dòng 52 [Lịch sử hình thành] Di chỉ khảo cổ học Bưng Bạc: quá ngắn
+- ve dòng 53 [Lịch sử hình thành] Di chỉ khảo cổ học Giồng Lớn (Long Sơn): quá ngắn
+- ve dòng 54 [Lịch sử hình thành] Nhà tù Phú Lợi: quá ngắn
+- ve dòng 55 [Lịch sử hình thành] Nhà cổ Trần Văn Hổ: quá ngắn
+- ve dòng 56 [Lịch sử hình thành] Nhà cổ Trần Công Vàng: quá ngắn
+- ve dòng 57 [Địa chỉ] Địa đạo Tây Nam Bến Cát (Địa đạo Tam Giác Sắt): địa chỉ chưa khớp
+- ve dòng 57 [Lịch sử hình thành] Địa đạo Tây Nam Bến Cát (Địa đạo Tam Giác Sắt): quá ngắn
+- ve dòng 58 [Địa chỉ] Chiến khu Đ: địa chỉ chưa khớp
+- ve dòng 58 [Lịch sử hình thành] Chiến khu Đ: quá ngắn
+- ve dòng 59 [Lịch sử hình thành] Di chỉ khảo cổ học Dốc Chùa: quá ngắn
+- ve dòng 60 [Lịch sử hình thành] Di chỉ khảo cổ học Cù Lao Rùa: quá ngắn
+- ve dòng 61 [Lịch sử hình thành] Sở chỉ huy tiền phương Chiến dịch Hồ Chí Minh (Căm Xe - Minh Tân): quá ngắn
+- ve dòng 62 [Lịch sử hình thành] Cột cờ Thủ Ngữ: quá ngắn
+- ve dòng 63 [Lịch sử hình thành] Cầu Mống: quá ngắn
+- ve dòng 64 [Lịch sử hình thành] Bệnh viện Nhi Đồng 2 (Bệnh viện Grall cũ): quá ngắn
+- ve dòng 65 [Lịch sử hình thành] Trường Trung học phổ thông Chuyên Lê Hồng Phong (Trường Pétrus Ký): quá ngắn
+- ve dòng 66 [Lịch sử hình thành] Trường Trung học phổ thông Nguyễn Thị Minh Khai (Trường Áo Tím): quá ngắn
+- ve dòng 67 [Lịch sử hình thành] Trường Trung học phổ thông Trưng Vương: quá ngắn
+- ve dòng 68 [Lịch sử hình thành] Trường Trung học phổ thông Marie Curie: quá ngắn
+- ve dòng 69 [Lịch sử hình thành] Chợ Bình Tây: quá ngắn
+- ve dòng 70 [Lịch sử hình thành] Khu di tích lịch sử Vườn Cau Đỏ: quá ngắn
+- ve dòng 71 [Địa chỉ] Khu tưởng niệm liệt sĩ Bến Dược - Củ Chi: địa chỉ chưa khớp
+- ve dòng 71 [Lịch sử hình thành] Khu tưởng niệm liệt sĩ Bến Dược - Củ Chi: quá ngắn
+- ve dòng 72 [Lịch sử hình thành] Khu di tích lịch sử Dân công hỏa tuyến Vĩnh Lộc Mậu Thân 1968: quá ngắn
+- ve dòng 73 [Lịch sử hình thành] Cơ sở bí mật của Thành ủy Sài Gòn - Gia Định tại số 499/20 Cách Mạng Tháng Tám: quá ngắn
+- ve dòng 74 [Lịch sử hình thành] Cơ sở bí mật của Biệt động Sài Gòn tại số 113A Đặng Dung: quá ngắn
+- ve dòng 75 [Lịch sử hình thành] Quán Nhan Hương (Cơ sở Biệt động Sài Gòn): quá ngắn
+- ve dòng 76 [Lịch sử hình thành] Hầm vũ khí Biệt động Sài Gòn tại đường Trần Quang Khải: quá ngắn
+- ve dòng 77 [Lịch sử hình thành] Đài tưởng niệm Bồ tát Thích Quảng Đức: quá ngắn
+- ve dòng 78 [Lịch sử hình thành] Cơ sở in tài liệu của Thành ủy tại Bàn Cờ: quá ngắn
+- ve dòng 79 [Lịch sử hình thành] Nhà cổ số 224 Hải Thượng Lãn Ông: quá ngắn
+- ve dòng 80 [Lịch sử hình thành] Cơ sở cách mạng tại Phú Lâm (Quận 6 cũ): quá ngắn
+- ve dòng 81 [Lịch sử hình thành] Khu di tích Gò Ô Môi: quá ngắn
+- ve dòng 82 [Lịch sử hình thành] Căn cứ Rạch Già (Quận 8 cũ): quá ngắn
+- ve dòng 83 [Lịch sử hình thành] Nhà truyền thống Chiến khu An Phú Đông: quá ngắn
+- ve dòng 84 [Lịch sử hình thành] Cơ sở Ban Binh vận Trung ương Cục tại Phú Nhuận: quá ngắn
+- ve dòng 85 [Lịch sử hình thành] Khu di tích lịch sử Ngã Tư Bốn Xã: quá ngắn
+- ve dòng 86 [Lịch sử hình thành] Bia chiến thắng Cầu Rạch Chiếc: quá ngắn
+- ve dòng 87 [Lịch sử hình thành] Khu di tích lịch sử Giồng Cá Trê: quá ngắn
+- ve dòng 88 [Lịch sử hình thành] Khu di tích lịch sử Bến Đình: quá ngắn
+- ve dòng 89 [Lịch sử hình thành] Di tích lịch sử Mũi tên đồng Tân Phú Trung: quá ngắn
+- ve dòng 90 [Lịch sử hình thành] Khu tưởng niệm liệt sĩ Vườn Trầu Bà Điểm: quá ngắn
+- ve dòng 91 [Lịch sử hình thành] Khu di tích lịch sử Khu trại giam và căn cứ Vườn Thơm: quá ngắn
+- ve dòng 92 [Lịch sử hình thành] Khu di tích lịch sử Cầu Xáng - Bình Lợi: quá ngắn
+- ve dòng 93 [Lịch sử hình thành] Khu di tích lịch sử Kho xăng Nhà Bè: quá ngắn
+- ve dòng 94 [Lịch sử hình thành] Di chỉ khảo cổ học Giồng Phệt: quá ngắn
+- ve dòng 95 [Lịch sử hình thành] Di chỉ khảo cổ học Giồng Am: quá ngắn
+- ve dòng 96 [Lịch sử hình thành] Chiến thắng Bàu Bàng: quá ngắn
+- ve dòng 97 [Lịch sử hình thành] Chiến thắng Bông Trang - Nhà Đỏ: quá ngắn
+- ve dòng 98 [Lịch sử hình thành] Danh thắng Núi Cậu - Lòng hồ Dầu Tiếng: quá ngắn
+- ve dòng 99 [Lịch sử hình thành] Ấp chiến lược kiểu mẫu Bến Tượng: quá ngắn
+- ve dòng 100 [Lịch sử hình thành] Chiến thắng Bót Cây Trường: quá ngắn
+- ve dòng 101 [Lịch sử hình thành] Mộ cổ Đức ông Trần Thượng Xuyên: quá ngắn
+- ve dòng 102 [Lịch sử hình thành] Căn cứ cách mạng Rừng Kiến An: quá ngắn
+- ve dòng 103 [Lịch sử hình thành] Khu căn cứ Vườn Trầu (Dầu Tiếng): quá ngắn
+- ve dòng 104 [Địa chỉ] Chiến khu Long Nguyên: địa chỉ chưa khớp
+- ve dòng 104 [Lịch sử hình thành] Chiến khu Long Nguyên: quá ngắn
+- ve dòng 105 [Địa chỉ] Địa điểm lần đầu tiên Mỹ rải bom B52 tại Việt Nam: địa chỉ chưa khớp
+- ve dòng 105 [Lịch sử hình thành] Địa điểm lần đầu tiên Mỹ rải bom B52 tại Việt Nam: quá ngắn
+- ve dòng 106 [Lịch sử hình thành] Vườn cây cao su thời Pháp thuộc (Dầu Tiếng): quá ngắn
+- ve dòng 107 [Địa chỉ] Vòng thành đất họ Võ: địa chỉ chưa khớp
+- ve dòng 107 [Lịch sử hình thành] Vòng thành đất họ Võ: quá ngắn
+- ve dòng 108 [Lịch sử hình thành] Căn cứ cách mạng Hố Lang: quá ngắn
+- ve dòng 109 [Lịch sử hình thành] Nhà máy xe lửa Dĩ An (Đề pô xe lửa Dĩ An): quá ngắn
+- ve dòng 110 [Lịch sử hình thành] Chiến khu Vĩnh Lợi: quá ngắn
+- ve dòng 111 [Lịch sử hình thành] Chiến thắng tháp canh Cầu Bà Kiên: quá ngắn
+- ve dòng 112 [Lịch sử hình thành] Dinh Tỉnh trưởng tỉnh Phước Thành: quá ngắn
+- ve dòng 113 [Lịch sử hình thành] Di tích Cầu Sông Bé: quá ngắn
+- ve dòng 114 [Lịch sử hình thành] Bót Cầu Định: quá ngắn
+- ve dòng 115 [Địa chỉ] Nhà cổ Nguyễn Tri Quang: địa chỉ chưa khớp
+- ve dòng 115 [Lịch sử hình thành] Nhà cổ Nguyễn Tri Quang: quá ngắn
+- ve dòng 116 [Địa chỉ] Trường Kỹ thuật Bình Dương (Trường Bá Nghệ Thủ Dầu Một): địa chỉ chưa khớp
+- ve dòng 116 [Lịch sử hình thành] Trường Kỹ thuật Bình Dương (Trường Bá Nghệ Thủ Dầu Một): quá ngắn
+- ve dòng 117 [Địa chỉ] Nhà cổ Đỗ Cao Thứa: địa chỉ chưa khớp
+- ve dòng 117 [Lịch sử hình thành] Nhà cổ Đỗ Cao Thứa: quá ngắn
+- ve dòng 118 [Địa chỉ] Nhà cổ Dương Văn Hổ: địa chỉ chưa khớp
+- ve dòng 118 [Lịch sử hình thành] Nhà cổ Dương Văn Hổ: quá ngắn
+- ve dòng 119 [Địa chỉ] Lò lu Đại Hưng: địa chỉ chưa khớp
+- ve dòng 119 [Lịch sử hình thành] Lò lu Đại Hưng: quá ngắn
+- ve dòng 120 [Lịch sử hình thành] Khu di tích lịch sử Suối Mạch Máng: quá ngắn
+- ve dòng 121 [Địa chỉ] Khu di tích lịch sử Rừng Lịch sử Kiến An: địa chỉ chưa khớp
+- ve dòng 121 [Lịch sử hình thành] Khu di tích lịch sử Rừng Lịch sử Kiến An: quá ngắn
+- ve dòng 122 [Lịch sử hình thành] Tượng đài Chiến thắng Đường 14 - Phước Thành: quá ngắn
+- ve dòng 123 [Lịch sử hình thành] Bàu Thành: quá ngắn
+- ve dòng 124 [Lịch sử hình thành] Trường Văn Lương: quá ngắn
+- ve dòng 125 [Lịch sử hình thành] Đồn điền cao su Bình Ba: quá ngắn
+- ve dòng 126 [Lịch sử hình thành] Bia tưởng niệm Chiến thắng Gò Sầm: quá ngắn
+- ve dòng 127 [Lịch sử hình thành] Khu di tích lịch sử Dốc Cây Cám: quá ngắn
+- ve dòng 128 [Lịch sử hình thành] Chiến khu Thuận An Hòa: quá ngắn
+- ve dòng 129 [Lịch sử hình thành] Khu di tích lịch sử Địa điểm thành lập Chi bộ Đảng đầu tiên tại Dầu Tiếng (Làng 14): quá ngắn
+- ve dòng 130 [Lịch sử hình thành] Khu di tích lịch sử Chiến thắng Bố Lá: quá ngắn
+- ve dòng 131 [Địa chỉ] Nhà cổ Ông Biện (Nhà cổ Đỗ Văn Biên): địa chỉ chưa khớp
+- ve dòng 131 [Lịch sử hình thành] Nhà cổ Ông Biện (Nhà cổ Đỗ Văn Biên): quá ngắn
