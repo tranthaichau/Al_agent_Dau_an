@@ -63,9 +63,11 @@ class GeminiClient:
     def __init__(self, model: str | None = None, api_key: str | None = None):
         from google import genai  # noqa: WPS433
 
-        key = api_key or os.environ.get("GEMINI_API_KEY")
+        # GEMINI_API_KEY (CLI, GitHub Actions) hoặc khóa đầu tiên của GEMINI_API_KEYS (server.py)
+        multi = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", "").split(",") if k.strip()]
+        key = api_key or os.environ.get("GEMINI_API_KEY") or (multi[0] if multi else None)
         if not key:
-            raise RuntimeError("Thiếu GEMINI_API_KEY")
+            raise RuntimeError("Thiếu GEMINI_API_KEY (hoặc GEMINI_API_KEYS)")
         self._client = genai.Client(api_key=key)
         self.model = model or config.GEMINI_MODEL
         self.limiter = RateLimiter(config.REQUEST_DELAY_SECONDS)

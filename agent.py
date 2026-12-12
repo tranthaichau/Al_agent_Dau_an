@@ -16,6 +16,7 @@ from pathlib import Path
 import openpyxl
 
 import config
+import findings
 import prompts
 import retriever
 import validator
@@ -335,6 +336,7 @@ def run(args) -> int:
                 entries.append(entry)
                 if entry.new is not None and not dry:
                     safe_write_cells(t.file, [(t.sheet_name, t.row, t.col_index, entry.new)], out_dir)
+                    findings.record_cell_updates([entry])
             if not (mock or dry):
                 progress[src] = {"next_row": next_start}
                 save_progress(progress)

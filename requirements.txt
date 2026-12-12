@@ -1,5 +1,11 @@
+# Pipeline dòng lệnh (agent.py, discover.py)
 openpyxl>=3.1
 requests>=2.31
 google-genai>=1.0
 ddgs>=9.0
+# Máy chủ giao diện (server.py)
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+# Kiểm thử
 pytest>=8.0

@@ -1,0 +1,20 @@
+[Unit]
+Description=Agent cập nhật dữ liệu lịch sử (chạy liên tục)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Sửa đường dẫn và tên người dùng cho đúng máy của bạn
+User=agent
+WorkingDirectory=/opt/lich-su
+EnvironmentFile=/opt/lich-su/.env
+ExecStart=/opt/lich-su/.venv/bin/python -u run_forever.py --groups all --limit 25
+Restart=always
+RestartSec=30
+# Cho phép dừng sạch, kịp ghi xong tệp Excel đang dở
+TimeoutStopSec=300
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

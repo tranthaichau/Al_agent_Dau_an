@@ -16,7 +16,7 @@ class ValidationResult:
 _ABBR_RE = [re.compile(p) for p in config.ABBREVIATIONS]
 _DASH_RE = re.compile("[\u2013\u2014]")  # en dash, em dash
 _PLACEHOLDER_RE = re.compile(
-    r"(đang cập nhật|\bN/A\b|\bTBD\b|\?\?\?|^#|\*\*|`|^\s*[-*]\s)",
+    r"(đang cập nhật|\bN/A\b|\bTBD\b|\?\?\?|^#|\*\*|`|^\s*[-*]\s|^[=@])",  # ^[=@]: chặn công thức Excel
     re.IGNORECASE | re.MULTILINE,
 )
 
@@ -69,7 +69,10 @@ def check_placeholder(text: str) -> list[str]:
     return [f"chứa giữ chỗ hoặc markdown: '{m.group(0)}'"] if m else []
 
 
-def check_description(text: str) -> list[str]:
+def check_description(text: str, rules: dict | None = None) -> list[str]:
+    """Số câu lấy từ config.DESCRIPTION_RULES của từng cột; không truyền thì dùng 3-5."""
+    rules = rules or {}
+    min_s, max_s = rules.get("min_sentences", 3), rules.get("max_sentences", 5)
     reasons = []
     words = count_words(text)
     lo = config.DESCRIPTION_MIN_WORDS * (1 - config.WORD_TOLERANCE)
@@ -77,8 +80,8 @@ def check_description(text: str) -> list[str]:
     if not (lo <= words <= hi):
         reasons.append(f"số từ {words} ngoài khoảng {int(lo)}-{int(hi)}")
     sents = count_sentences(text)
-    if not (3 <= sents <= 5):
-        reasons.append(f"số câu {sents} ngoài khoảng 3-5")
+    if not (min_s <= sents <= max_s):
+        reasons.append(f"số câu {sents} ngoài khoảng {min_s}-{max_s}")
     return reasons
 
 
@@ -124,11 +127,7 @@ def check_source(text: str, backend: str, source_info: dict | None) -> list[str]
 
 
 def _is_trusted(url: str) -> bool:
-    m = re.match(r"https?://([^/]+)", url or "")
-    if not m:
-        return False
-    host = m.group(1).lower().split(":")[0]
-    return any(host == s or host.endswith("." + s) for s in config.TRUSTED_DOMAIN_SUFFIXES)
+    return config.is_trusted_url(url)
 
 
 def validate_value(
@@ -152,7 +151,7 @@ def validate_value(
     fmt_reasons += check_placeholder(value)
 
     if column in config.DESCRIPTION_RULES:
-        fmt_reasons += check_description(value)
+        fmt_reasons += check_description(value, config.DESCRIPTION_RULES[column])
     if is_address:
         addr_reasons = check_address(value, valid_units)
     else:

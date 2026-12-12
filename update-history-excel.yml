@@ -1,0 +1,96 @@
+name: Cập nhật dữ liệu lịch sử Excel
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # 4 lần mỗi ngày (02:00, 08:00, 14:00, 20:00 giờ Việt Nam)
+  workflow_dispatch:
+    inputs:
+      sheet:
+        description: "Nhóm cần chạy (all, ban_do, dia_danh_binh_duong, dia_danh_ba_ria, dia_danh_tphcm, nhan_vat, tran_chien, su_kien, ve)"
+        default: "all"
+      limit:
+        description: "Số dòng tối đa mỗi nguồn"
+        default: "5"
+      backend:
+        description: "auto | gemini_grounding | ddgs"
+        default: "auto"
+      model:
+        description: "Tên model Gemini (để trống dùng mặc định)"
+        default: ""
+      discover:
+        description: "Chạy thêm discover.py: tìm và thêm mục mới (tối đa 25 dòng mỗi nhóm). Lịch tự động luôn chạy bước này"
+        type: boolean
+        default: true
+      dry_run:
+        description: "Chỉ tạo báo cáo, không ghi tệp"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-history-excel
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Kiểm thử ngoại tuyến
+        run: |
+          if [ -f tests/test_offline.py ]; then python -m pytest tests/test_offline.py -q; else echo "Chưa có tests/test_offline.py, bỏ qua"; fi
+
+      - name: Chạy agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ github.event.inputs.model || vars.GEMINI_MODEL }}
+          IN_SHEET: ${{ github.event.inputs.sheet || 'all' }}
+          IN_LIMIT: ${{ github.event.inputs.limit || '5' }}
+          IN_BACKEND: ${{ github.event.inputs.backend || 'auto' }}
+          IN_DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS="--sheet $IN_SHEET --limit $IN_LIMIT --backend $IN_BACKEND"
+          if [ "$IN_DRY" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python agent.py $ARGS
+
+      - name: Khám phá mục mới
+        if: github.event_name == 'schedule' || github.event.inputs.discover == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ github.event.inputs.model || vars.GEMINI_MODEL }}
+          IN_DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS="--group all"
+          if [ "$IN_DRY" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python discover.py $ARGS
+
+      - name: Tóm tắt báo cáo
+        if: always()
+        run: |
+          if [ -f logs/update_report.md ]; then cat logs/update_report.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f logs/discovery_log.md ]; then tail -n 60 logs/discovery_log.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Commit kết quả
+        if: always()
+        run: |
+          git config user.name "lich-su-agent[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ logs/
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi"
+          else
+            git commit -m "Agent cập nhật dữ liệu $(date +'%Y-%m-%d %H:%M')"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi

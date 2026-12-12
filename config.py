@@ -1,10 +1,15 @@
 """Cấu hình trung tâm: nguồn dữ liệu, hạn mức, quy tắc kiểm duyệt, nguồn tin cậy."""
 import os
 from pathlib import Path
+from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 REFERENCE_DIR = DATA_DIR / "reference"
+# Ô đầu của hàng tiêu đề trong mọi tệp Excel; agent.py, discover.py và server.py cùng dùng giá trị này
+HEADER_MARKER = "Số thứ tự"
+PRIVATE_DIR = BASE_DIR / "private"  # sổ ghi nhận chỉ dành cho quản trị viên; KHÔNG nằm trong data/ hay static/ nên không bị tải công khai
+BACKUP_DIR = BASE_DIR / "backup"  # sao lưu trước mỗi lần ghi (discover.py và server.py dùng chung)
 NEW_UNIT_COLUMN = "Phường/Xã mới (từ 1/7/2025)"
 LOGS_DIR = BASE_DIR / "logs"
 REPORT_PATH = LOGS_DIR / "update_report.md"
@@ -12,8 +17,8 @@ AUDIT_REPORT_PATH = LOGS_DIR / "audit_report.md"
 PROGRESS_PATH = LOGS_DIR / "progress.json"
 
 # ---- Model và tra cứu ----
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-SEARCH_BACKEND = os.environ.get("SEARCH_BACKEND", "auto")  # auto | gemini_grounding | ddgs
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+SEARCH_BACKEND = os.environ.get("SEARCH_BACKEND") or "auto"  # auto | gemini_grounding | ddgs
 MAX_RETRIES = int(os.environ.get("MAX_RETRIES", "3"))
 REQUEST_DELAY_SECONDS = float(os.environ.get("REQUEST_DELAY_SECONDS", "7"))
 BATCH_SIZE = int(os.environ.get("BATCH_SIZE", "5"))
@@ -24,42 +29,42 @@ MAX_PAGE_CHARS = 12000  # giới hạn văn bản trang đưa cho model
 SOURCES = {
     # Tên cột khớp theo tiền tố (không phân biệt hoa thường), vì tiêu đề thật dài hơn.
     "ban_do": {
-        "file": "ban_do.xlsx", "sheet": None, "header_marker": "Số thứ tự",
+        "file": "ban_do.xlsx", "sheet": None, "header_marker": HEADER_MARKER,
         "prompt_key": "ban_do", "name_col": "Tên con đường lịch sử",
     },
     # dia_danh.xlsx có 6 sheet. Ba sheet theo khu vực là nguồn chính; ba sheet theo cấp là bản sao.
     "dia_danh_binh_duong": {
-        "file": "dia_danh.xlsx", "sheet": "4_Tron_Bo_66_DT_Binh_Duong", "header_marker": "Số thứ tự",
+        "file": "dia_danh.xlsx", "sheet": "4_Tron_Bo_66_DT_Binh_Duong", "header_marker": HEADER_MARKER,
         "prompt_key": "dia_danh", "name_col": "Tên địa danh đầy đủ", "primary": True,
     },
     "dia_danh_ba_ria": {
-        "file": "dia_danh.xlsx", "sheet": "5_Tron_Bo_49_DT_BR_VT", "header_marker": "Số thứ tự",
+        "file": "dia_danh.xlsx", "sheet": "5_Tron_Bo_49_DT_BR_VT", "header_marker": HEADER_MARKER,
         "prompt_key": "dia_danh", "name_col": "Tên địa danh đầy đủ", "primary": True,
     },
     "dia_danh_tphcm": {
-        "file": "dia_danh.xlsx", "sheet": "6_Tron_Bo_219_DT_TPHCM_Cu", "header_marker": "Số thứ tự",
+        "file": "dia_danh.xlsx", "sheet": "6_Tron_Bo_219_DT_TPHCM_Cu", "header_marker": HEADER_MARKER,
         "prompt_key": "dia_danh", "name_col": "Tên địa danh đầy đủ", "primary": True,
     },
     "nhan_vat": {
-        "file": "nhan_vat.xlsx", "sheet": None, "header_marker": "Số thứ tự",
+        "file": "nhan_vat.xlsx", "sheet": None, "header_marker": HEADER_MARKER,
         "prompt_key": "nhan_vat", "name_col": "Tên nhân vật lịch sử",
     },
     "tran_chien": {
-        "file": "tran_chien.xlsx", "sheet": None, "header_marker": "Số thứ tự",
+        "file": "tran_chien.xlsx", "sheet": None, "header_marker": HEADER_MARKER,
         "prompt_key": "tran_chien", "name_col": "Tên trận chiến",
     },
     "su_kien": {
-        "file": "su_kien.xlsx", "sheet": None, "header_marker": "Số thứ tự",
+        "file": "su_kien.xlsx", "sheet": None, "header_marker": HEADER_MARKER,
         "prompt_key": "su_kien", "name_col": "Tên sự kiện kỷ niệm",
     },
     "ve": {
-        "file": "ve.xlsx", "sheet": None, "header_marker": "Số thứ tự",
+        "file": "ve.xlsx", "sheet": None, "header_marker": HEADER_MARKER,
         "prompt_key": "ve", "name_col": "Tên địa danh đầy đủ",
     },
 }
 
 # Cột chỉ được đọc để làm ngữ cảnh, không bao giờ bị ghi (khớp theo tiền tố)
-PROTECTED_COLUMNS = {"Số thứ tự"}
+PROTECTED_COLUMNS = {HEADER_MARKER}
 
 # Cột cần kiểm chứng: tên chuẩn -> tiền tố tiêu đề thật trong Excel
 TARGET_PREFIXES = {
@@ -111,3 +116,9 @@ VERIFICATION_STATUSES = [
     "Giữ nguyên (đề xuất không đạt kiểm duyệt)",
     "Giữ nguyên (lỗi khi gọi dịch vụ)",
 ]
+
+
+def is_trusted_url(url: str) -> bool:
+    """Một nơi duy nhất quyết định tên miền tin cậy (retriever.py và validator.py cùng gọi)."""
+    host = (urlparse(url or "").hostname or "").lower()
+    return any(host == s or host.endswith("." + s) for s in TRUSTED_DOMAIN_SUFFIXES)

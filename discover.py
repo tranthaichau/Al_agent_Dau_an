@@ -20,6 +20,7 @@ from pathlib import Path
 import openpyxl
 
 import config
+import findings
 import prompts
 import retriever
 import validator
@@ -27,7 +28,7 @@ from agent import find_header, match_header
 from llm import FakeClient, GeminiClient, QuotaExhausted, ServiceError, parse_json_response
 
 LIMIT_PER_GROUP = 25
-BACKUP_DIR = config.BASE_DIR / "backup"
+BACKUP_DIR = config.BACKUP_DIR
 DISCOVERY_LOG = config.LOGS_DIR / "discovery_log.md"
 
 REGIONS = ["Thành phố Hồ Chí Minh", "Bình Dương", "Bà Rịa - Vũng Tàu"]
@@ -155,7 +156,7 @@ def load_workbook_info(path: Path, group: Group):
     name_field = group.fields[0]
     known: set[str] = set()
     for ws in wb.worksheets:
-        hr, headers = find_header(ws, "Số thứ tự")
+        hr, headers = find_header(ws, config.HEADER_MARKER)
         if not hr:
             continue
         nh = match_header(headers, name_field.header)
@@ -174,7 +175,7 @@ def ticket_values(wb, group: Group) -> set[str]:
         return set()
     vals = set()
     for ws in wb.worksheets:
-        hr, headers = find_header(ws, "Số thứ tự")
+        hr, headers = find_header(ws, config.HEADER_MARKER)
         if not hr:
             continue
         h = match_header(headers, ticket_f.header)
@@ -250,10 +251,10 @@ def append_rows(path: Path, group: Group, accepted: list[dict]):
     wb = openpyxl.load_workbook(path)
     for sheet_name in dict.fromkeys(item["_sheet"] for item in accepted):
         ws = wb[sheet_name]
-        hr, headers = find_header(ws, "Số thứ tự")
+        hr, headers = find_header(ws, config.HEADER_MARKER)
         if not hr:
             raise RuntimeError(f"{path.name}/{sheet_name}: không tìm thấy hàng tiêu đề")
-        num_col = headers[match_header(headers, "Số thứ tự")]
+        num_col = headers[match_header(headers, config.HEADER_MARKER)]
         cols = {}
         for f in group.fields:
             h = match_header(headers, f.header)
@@ -349,6 +350,7 @@ def discover_group(client, group: Group, data_dir: Path, limit: int, dry_run: bo
                                             "url": doc.url, "reasons": reasons})
                             continue
                         item["_sheet"] = _sheet_for(group, sheetnames, region)
+                        item["_url"] = doc.url
                         accepted.append(item)
                         known.add(normalize_name(label))
                         entries.append({"status": "added", "name": label, "url": doc.url})
@@ -357,10 +359,14 @@ def discover_group(client, group: Group, data_dir: Path, limit: int, dry_run: bo
     except ServiceError as exc:
         entries.append({"status": "dừng", "name": "-", "reasons": [f"Lỗi dịch vụ: {exc}"]})
 
-    if not dry_run and accepted:
-        backup = backup_file(path)
-        append_rows(path, group, accepted)
-        entries.append({"status": "sao lưu", "name": backup.name, "reasons": []})
+    if not dry_run:
+        if accepted:
+            backup = backup_file(path)
+            append_rows(path, group, accepted)
+            entries.append({"status": "sao lưu", "name": backup.name, "reasons": []})
+        # Sổ quản trị riêng (private/phat_hien.xlsx): mọi mục đã ghi, kèm nguồn và đoạn trích, cùng các mục bị loại
+        findings.record_new_rows(group.name, [(f.key, f.header) for f in group.fields], accepted)
+        findings.record_rejected(group.name, [e for e in entries if e["status"] == "bị loại"])
     return entries
 
 

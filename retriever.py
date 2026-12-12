@@ -5,7 +5,6 @@ Nếu bị giới hạn tốc độ hoặc không tải được trang, trả v�
 """
 import re
 from dataclasses import dataclass
-from urllib.parse import urlparse
 
 import requests
 
@@ -22,8 +21,7 @@ class Document:
 
 
 def is_trusted(url: str) -> bool:
-    host = (urlparse(url).hostname or "").lower()
-    return any(host == s or host.endswith("." + s) for s in config.TRUSTED_DOMAIN_SUFFIXES)
+    return config.is_trusted_url(url)
 
 
 def search_trusted(query: str, max_results: int = 8) -> list[dict]:
